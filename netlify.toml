@@ -50,3 +50,131 @@
   to = "/sitemap-index.xml"
   status = 301
 
+
+# Old tag URLs that contained spaces (e.g. /tags/Public%20Safety/ and the
+# /tags/public%20safety/ path Netlify lowercases it to) -> hyphenated slugs.
+# Case-only variants (e.g. /tags/AI/ -> /tags/ai/) are intentionally NOT listed:
+# Netlify already 301s mixed-case static paths to their lowercase file in one
+# hop (platform behaviour, cannot be disabled), so a case-only rule would be
+# redundant and, if the lowercase normalization and the rule ever interacted,
+# could loop. Both the Title Case and lowercased spellings are listed below
+# because rule matching on `from` is case-sensitive.
+[[redirects]]
+  from = "/tags/Agent%20UX"
+  to = "/tags/agent-ux/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/agent%20ux"
+  to = "/tags/agent-ux/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Automation%20Framework"
+  to = "/tags/automation-framework/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/automation%20framework"
+  to = "/tags/automation-framework/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Business%20Analysis"
+  to = "/tags/business-analysis/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/business%20analysis"
+  to = "/tags/business-analysis/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Claude%20Agent%20Teams"
+  to = "/tags/claude-agent-teams/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/claude%20agent%20teams"
+  to = "/tags/claude-agent-teams/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Cross%20Browser%20Testing"
+  to = "/tags/cross-browser-testing/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/cross%20browser%20testing"
+  to = "/tags/cross-browser-testing/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Future%20of%20Work"
+  to = "/tags/future-of-work/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/future%20of%20work"
+  to = "/tags/future-of-work/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Game%20Dev"
+  to = "/tags/game-dev/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/game%20dev"
+  to = "/tags/game-dev/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Product%20Management"
+  to = "/tags/product-management/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/product%20management"
+  to = "/tags/product-management/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Public%20Safety"
+  to = "/tags/public-safety/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/public%20safety"
+  to = "/tags/public-safety/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Side%20Projects"
+  to = "/tags/side-projects/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/side%20projects"
+  to = "/tags/side-projects/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Software%20Engineering"
+  to = "/tags/software-engineering/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/software%20engineering"
+  to = "/tags/software-engineering/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Test%20Automation"
+  to = "/tags/test-automation/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/test%20automation"
+  to = "/tags/test-automation/"
+  status = 301

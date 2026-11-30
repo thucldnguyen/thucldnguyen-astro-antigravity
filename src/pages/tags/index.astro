@@ -7,11 +7,14 @@ import AnalyticsScripts from "../../components/AnalyticsScripts.astro";
 import { getCollection } from "astro:content";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
 
+import { groupByTag } from "../../utils/tags";
+
 const allPosts = await getCollection("blog");
-const allTags = allPosts
-    .map((post) => post.data.tags)
-    .flat()
-    .filter((tag): tag is string => !!tag);
+// Tags that differ only by case, spaces or hyphens are merged into one entry.
+const allTags = groupByTag(allPosts, (post) => post.data.tags).map((group) => ({
+    label: group.label,
+    count: group.items.length,
+}));
 ---
 
 <!doctype html>
