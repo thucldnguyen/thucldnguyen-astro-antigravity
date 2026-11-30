@@ -1,10 +1,13 @@
 ---
+import { tagUrl, uniqueTagsBySlug } from "../utils/tags";
+
 interface Props {
     tags: string[];
     clickable?: boolean;
 }
 
-const { tags, clickable = true } = Astro.props;
+const { tags: rawTags, clickable = true } = Astro.props;
+const tags = uniqueTagsBySlug(rawTags ?? []);
 ---
 
 {
@@ -13,7 +16,7 @@ const { tags, clickable = true } = Astro.props;
             {tags.map((tag) =>
                 clickable ? (
                     <a
-                        href={`/tags/${tag}`}
+                        href={tagUrl(tag)}
                         class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
                     >
                         #{tag}
