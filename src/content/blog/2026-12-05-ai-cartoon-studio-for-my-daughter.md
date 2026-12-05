@@ -72,21 +72,19 @@ The parallel with product management is hard to miss: **when production becomes 
 
 ## Lesson 3: Visual fidelity is not entertainment value.
 
-In episode four, *Mira and the Wind Thief*, Mommy and Grandma transform into superheroes to defeat Captain Wah and restore the wind so everyone can fly their kites again.
+In episode four, *Mira and the Wind Thief*, Mommy and Grandma transform into superheroes to defeat Captain Quạ and restore the wind so everyone can fly their kites again.
 
 The initial storyboard had 12 frames. Beautiful illustrations, but too much action happened between them. I asked for more frames, a visible transformation, and a satisfying defeat and apology from the villain.
 
-![Storyboard panels showing the superhero transformation and encounter with Captain Wah](../../assets/ai-cartoon-studio-for-my-daughter/wind-thief-storyboard.webp)
+![Storyboard panels showing the superhero transformation and encounter with Captain Quạ](../../assets/ai-cartoon-studio-for-my-daughter/wind-thief-storyboard.webp)
 
-![Continuation storyboard: the superheroes chase Captain Wah and his airship](../../assets/ai-cartoon-studio-for-my-daughter/wind-thief-action.webp)
+![Continuation storyboard: the superheroes chase Captain Quạ and his airship](../../assets/ai-cartoon-studio-for-my-daughter/wind-thief-action.webp)
 
-Mira jumped on the sofa when she saw Mommy and Grandma turn into superheroes. She wanted to be one too.
-
-That's my success metric. Not resolution, frame count, or animation sophistication.
+Mira loved seeing Mommy and Grandma turn into superheroes. The next morning, she told me she wanted to be one too.
 
 ## Lesson 4: Use generative AI for ambiguity. Use code for predictability.
 
-For episode five, Mira wanted to fly and shoot lightning. I gave her a Thor-like hammer.
+For episode five, Mira picked the superpowers: flying and shooting lightning. I gave her a Thor-like hammer.
 
 ![Mira's superhero character reference sheet with hammer and lightning](../../assets/ai-cartoon-studio-for-my-daughter/superhero-mira.webp)
 
@@ -106,16 +104,16 @@ AI can generate a thousand stories about a three-year-old girl. It takes a fathe
 
 ## From content consumers to content creators
 
-Yesterday morning, Mira tried to squash a spider. I explained that spiders help catch flies and mosquitoes. She immediately asked about big spiders — she meant tarantulas.
+I used to look on YouTube for a cartoon that taught the lesson I had in mind, in Vietnamese, and was fun enough that Mira would actually watch it. I could usually find a cartoon. Finding the *right* cartoon was another matter.
 
-Another episode idea: appreciating helpful creatures while keeping a safe distance from unfamiliar ones.
+The morning after she watched Mommy and Grandma become superheroes, I asked what powers she'd want. Flying and lightning. Then I asked what she wanted to happen. She wanted to beat the bad guy. What did the bad guy do?
 
-Previously, I'd have to find an existing cartoon that taught the right lesson, in Vietnamese, and was entertaining enough for Mira. Now I can make one specifically for her, inspired by something that happened that morning.
+“bắt cóc á,” she said. Kidnapping.
 
-The economics of personalized content have changed. Producing something for an audience of one used to be impractical. Now it's a perfectly reasonable side project for a dad.
+That was the whole brief. She gave it to me in the morning. By the afternoon, she was watching herself fly, shoot lightning from her hammer, and beat the bad guy. She jumped up and down and yelled “Yay!” That warmed my heart.
 
-We talk a lot about AI transforming enterprises and democratizing software development. All incredibly exciting.
+That's the moment I knew I wanted to write about this. I could make a cartoon on demand, with the powers she picked and the lesson I wanted to teach. When she tried to squash a spider another morning and asked me about tarantulas, I didn't have to hope someone had made a good Vietnamese cartoon about giving unfamiliar spiders space. I had the next episode idea.
 
-But sometimes, my daughter just wants to be a superhero. And her dad gets to make that happen.
+AI makes it cheap enough to create something for an audience of one. For me, that means I get to pick the lesson, Mira gets to pick the superpowers, and neither of us has to settle for whatever YouTube has.
 
 That's a pretty damn good use of AI.
