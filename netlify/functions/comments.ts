@@ -2,13 +2,19 @@ import type { Context } from '@netlify/functions';
 import { getStore } from '@netlify/blobs';
 import { jsonResponse, optionsResponse } from './http';
 
-interface Comment {
+interface PublicComment {
     id: string;
-    thoughtId: string;
     name: string;
     text: string;
     timestamp: string;
-    ip: string;
+}
+
+interface StoredComment extends PublicComment {
+    thoughtId: string;
+}
+
+function toPublicComment({ id, name, text, timestamp }: PublicComment): PublicComment {
+    return { id, name, text, timestamp };
 }
 
 interface RateLimitData {
@@ -47,9 +53,9 @@ export default async (req: Request, context: Context) => {
             }
 
             const commentsKey = `comments:${thoughtId}`;
-            const comments = await store.get(commentsKey, { type: 'json' }) as Comment[] | null;
+            const comments = await store.get(commentsKey, { type: 'json' }) as StoredComment[] | null;
 
-            return jsonResponse({ comments: comments || [] }, 200);
+            return jsonResponse({ comments: (comments ?? []).map(toPublicComment) }, 200);
         }
 
         if (req.method === 'POST') {
@@ -59,7 +65,6 @@ export default async (req: Request, context: Context) => {
 
             // Honeypot check
             if (website) {
-                console.log('Honeypot triggered:', clientIP);
                 return jsonResponse({ error: 'Invalid submission' }, 400);
             }
 
@@ -91,18 +96,17 @@ export default async (req: Request, context: Context) => {
             }
 
             // Create comment
-            const comment: Comment = {
+            const comment: StoredComment = {
                 id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
                 thoughtId,
                 name: name.trim(),
                 text: text.trim(),
                 timestamp: new Date().toISOString(),
-                ip: clientIP,
             };
 
             // Get existing comments
             const commentsKey = `comments:${thoughtId}`;
-            const existingComments = await store.get(commentsKey, { type: 'json' }) as Comment[] | null;
+            const existingComments = await store.get(commentsKey, { type: 'json' }) as StoredComment[] | null;
             const comments = existingComments || [];
             comments.push(comment);
 
@@ -118,12 +122,7 @@ export default async (req: Request, context: Context) => {
 
             return jsonResponse(
                 {
-                    comment: {
-                        id: comment.id,
-                        name: comment.name,
-                        text: comment.text,
-                        timestamp: comment.timestamp,
-                    },
+                    comment: toPublicComment(comment),
                     message: 'Comment added',
                 },
                 201
