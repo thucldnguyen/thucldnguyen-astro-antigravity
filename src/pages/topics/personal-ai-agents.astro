@@ -1,0 +1,64 @@
+---
+import BaseHead from "../../components/BaseHead.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import AnalyticsScripts from "../../components/AnalyticsScripts.astro";
+
+const title = "Personal AI Agents: Self-Hosted vs. Managed | Thuc Nguyen";
+const description = "Should you self-host an AI assistant or use a managed one? Read Thuc Nguyen’s firsthand experiments with OpenClaw, Grok Bot, and GPT Dot.";
+const stories = [
+    {
+        href: "/blog/openclaw-riofarm-demo/",
+        title: "How I rebuilt a family farm website with OpenClaw",
+        description: "Start here if you want to see what a self-hosted agent can do. I briefed OpenClaw over Telegram, then tested on my phone and caught what the automated tests missed.",
+    },
+    {
+        href: "/blog/the-cart-was-already-full/",
+        title: "What changed when I stopped maintaining the assistant",
+        description: "Grok Bot filled my Shopee cart from its cloud computer. GPT Dot picked up a project from past conversations. I didn’t have to set up either one, but I still checked the work.",
+    },
+    {
+        href: "/blog/ai-cartoon-studio-for-my-daughter/",
+        title: "How I built an AI cartoon studio for my daughter",
+        description: "See how I turned a one-off experiment into a repeatable workflow while keeping the story and creative decisions in my hands.",
+    },
+];
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+    <head><BaseHead title={title} description={description} preloadImage={false} /></head>
+    <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <Header />
+        <main class="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+            <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Personal AI Agents</h1>
+            <p class="mt-4 text-xl font-semibold text-slate-800 dark:text-slate-200">Should you self-host an AI assistant or use a managed one?</p>
+            <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+                I still use OpenClaw for projects where I want control over the setup. But upgrades and model swaps take time. I reach for a managed assistant when I want to hand it a task without maintaining the tools that make it work.
+            </p>
+            <section class="mt-10 grid gap-4 sm:grid-cols-2" aria-label="Self-hosted and managed assistants">
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <h2 class="font-bold">Self-host for control</h2>
+                    <p class="mt-2 leading-relaxed text-slate-700 dark:text-slate-300">Choose what runs and where. Budget time for updates, model configuration, and troubleshooting.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <h2 class="font-bold">Go managed to skip upkeep</h2>
+                    <p class="mt-2 leading-relaxed text-slate-700 dark:text-slate-300">Start with the task rather than the setup. Check what the assistant can access, and keep the final call on anything that matters.</p>
+                </div>
+            </section>
+            <section class="mt-12" aria-labelledby="reading-path">
+                <h2 id="reading-path" class="text-2xl font-bold">Three projects to start with</h2>
+                <ol class="mt-5 space-y-3">
+                    {stories.map((story) => (
+                        <li class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                            <h3 class="text-lg font-bold"><a class="text-violet-700 underline decoration-violet-300 underline-offset-4 hover:decoration-current dark:text-violet-300" href={story.href}>{story.title}</a></h3>
+                            <p class="mt-2 leading-relaxed text-slate-700 dark:text-slate-300">{story.description}</p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+        </main>
+        <Footer />
+        <AnalyticsScripts />
+    </body>
+</html>

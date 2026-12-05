@@ -12,6 +12,8 @@ tags: ["AI", "Product Management", "Personal AI Assistants"]
 
 I opened the Shopee app on my Android phone and my cart was already full. I hadn't put anything in it. A black belt, boxers and thin bamboo socks for my Seattle trip were sitting there, picked by an assistant that had logged into my account from its own browser.
 
+Back in February, I [rebuilt my family’s farm website with OpenClaw](/blog/openclaw-riofarm-demo/). I already knew agents could do real work. What surprised me this time was getting useful work done without maintaining the assistants myself. I still use OpenClaw, but upgrades and model changes take time. I’ve collected both approaches in my [personal AI agents guide](/topics/personal-ai-agents/).
+
 That was the first surprise this week. This morning I got a second one, from a different assistant, and it was just as real.
 
 I know the limits of chat assistants. When I ask ChatGPT, Claude or Gemini in chat mode about a product, they do a web search and summarize what they find. As far as I've seen, that's the ceiling: a price from a search result, not what the shop is showing right now.

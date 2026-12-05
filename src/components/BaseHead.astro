@@ -5,6 +5,7 @@ import "../styles/global.css";
 import type { ImageMetadata } from "astro";
 import { ClientRouter } from "astro:transitions";
 import { SITE_TITLE } from "../consts";
+import { canonicalPageUrl } from "../utils/publishedUrls";
 
 import favicon from "../assets/favicon.png";
 import newThumbnail from "../assets/new-thumbnail.jpg";
@@ -17,7 +18,7 @@ interface Props {
 	ogType?: string;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = canonicalPageUrl(Astro.url.pathname, Astro.site ?? Astro.url);
 
 const {
 	title,
@@ -151,7 +152,7 @@ const {
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={ogType} />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta
@@ -165,7 +166,7 @@ const {
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
+<meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta
