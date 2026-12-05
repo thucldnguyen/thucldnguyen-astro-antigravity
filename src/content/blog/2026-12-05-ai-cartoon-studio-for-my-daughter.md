@@ -30,6 +30,10 @@ The second option sounded a lot more fun.
 
 I initially asked an AI coding agent to build a cartoon using HTML, SVG, CSS, and JavaScript. Animated characters, facial expressions, speech bubbles, Vietnamese narration. It worked, but the characters didn't quite resemble my kids, the visuals were underwhelming, and getting the result onto my phone was unnecessarily cumbersome.
 
+![Screenshot of the original HTML cartoon prototype, with simple illustrations of Mira and Mino beside a tower of blocks](../../assets/ai-cartoon-studio-for-my-daughter/episode-1-html-prototype.webp)
+
+*The first prototype running in my phone’s browser.*
+
 I changed the architecture:
 
 - **ChatGPT:** script, storyboard, character designs, and illustrations.
