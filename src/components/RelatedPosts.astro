@@ -1,6 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import PostCard from "./PostCard.astro";
+import { blogSlug } from "../utils/publishedUrls";
+import { slugifyTag } from "../utils/tags";
 
 interface Props {
     currentSlug: string;
@@ -12,23 +14,11 @@ const { currentSlug, tags } = Astro.props;
 // 1. Get all blog posts
 const allPosts = await getCollection("blog");
 
-// 2. Filter out current post
-const otherPosts = allPosts.filter((post) => {
-    // Handle different slug formats (with or without /blog/ prefix)
-    const postSlug = (post.data.slug || post.id)
-        .replace(/^\/?blog\//, "")
-        .replace(/^\//, "");
-    return postSlug !== currentSlug;
-});
-
-// 3. Score posts based on matching tags
+const otherPosts = allPosts.filter((post) => blogSlug(post) !== currentSlug);
+const currentTags = new Set(tags.map(slugifyTag).filter(Boolean));
 const scoredPosts = otherPosts.map((post) => {
-    let score = 0;
-    if (post.data.tags && tags) {
-        const matchingTags = post.data.tags.filter((tag) => tags.includes(tag));
-        score = matchingTags.length;
-    }
-    return { post, score };
+    const postTags = new Set((post.data.tags ?? []).map(slugifyTag));
+    return { post, score: [...postTags].filter((tag) => currentTags.has(tag)).length };
 });
 
 // 4. Filter posts with at least one matching tag and sort by score (desc) then date (desc)

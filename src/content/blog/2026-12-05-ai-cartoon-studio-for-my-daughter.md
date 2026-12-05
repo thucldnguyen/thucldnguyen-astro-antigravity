@@ -121,3 +121,5 @@ That's the moment I knew I wanted to write about this. I could make a cartoon on
 AI makes it cheap enough to create something for an audience of one. For me, that means I get to pick the lesson, Mira gets to pick the superpowers, and neither of us has to settle for whatever YouTube has.
 
 That's a pretty damn good use of AI.
+
+This is one of the projects in my [personal AI agents guide](/topics/personal-ai-agents/), alongside experiments with OpenClaw and managed assistants.

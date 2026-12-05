@@ -1,9 +1,12 @@
 import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { blogPath } from '../utils/publishedUrls';
 
 export async function GET(context) {
-	const posts = await getCollection('blog');
+	const posts = (await getCollection('blog')).sort(
+		(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+	);
 	return rss({
 		title: SITE_TITLE,
 		description: SITE_DESCRIPTION,
@@ -11,7 +14,7 @@ export async function GET(context) {
 		items: posts.map((post) => ({
 			...post.data,
 			pubDate: post.data.date,
-			link: `/blog/${post.id}/`,
+			link: blogPath(post),
 		})),
 	});
 }

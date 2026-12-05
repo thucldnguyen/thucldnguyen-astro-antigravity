@@ -4,6 +4,7 @@ import { type CollectionEntry } from "astro:content";
 import FormattedDate from "./FormattedDate.astro";
 import { getReadingTime } from "../utils/readingTime";
 import TagList from "./TagList.astro";
+import { blogPath } from "../utils/publishedUrls";
 
 import placeholderImage from "../assets/placeholder-blog.jpg";
 
@@ -12,9 +13,6 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const slug = (post.data.slug || post.id)
-    .replace(/^\/?blog\//, "")
-    .replace(/^\//, "");
 
 // Resolve featured image
 const heroImage =
@@ -60,7 +58,7 @@ const heroImage =
         <h3
             class="text-xl font-bold text-slate-900 dark:text-white mb-2 line-clamp-2 transition-colors group-hover:text-primary"
         >
-            <a href={`/blog/${slug}/`}>
+            <a href={blogPath(post)}>
                 <span class="absolute inset-0"></span>
                 {post.data.title}
             </a>
