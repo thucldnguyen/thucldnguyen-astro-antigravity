@@ -28,7 +28,11 @@ That's the beauty of it. No export, no pasted links, no "trust me, I did it." We
 
 It did something similar with flights. I wanted the real-time price of a specific flight. The chat answers I was getting didn’t give me a price I could verify on the booking site. Grok Bot opened a browser and did the price research for me. I love that. It's the difference between "here's how flight prices usually work" and "here's what this flight costs right now."
 
-I don't want to oversell it. It's early, and I still verify everything. At one point it suggested reordering the white Old Spice deodorant. I corrected it to the blue one, because the white is too sticky and marks my shirts. A small miss, caught only because I was the one looking. The assistant did the legwork. The judgment about what's right for me was still mine.
+Grok Bot got the boxers right and the size wrong. It picked L without checking the listing's size chart. When I checked it myself, I needed XXL for that pair. That's not a close call.
+
+I corrected it and gave it a rule for next time: **For any clothing purchase, check the size chart for that exact item. Use my height and weight to choose a size; don't assume the label carries over from one item to the next.**
+
+An agent with hands can save me the legwork, but it can still be wrong. Checking caught this mistake. Turning the correction into a rule gave it something better than a guess next time.
 
 The second surprise came from GPT dot, my other AI assistant, built on ChatGPT. I've had so many conversations with ChatGPT over time that it already knows a lot about me and my projects, especially my video production pipeline. This morning I simply told it to write about my cartoon-making experience, and I didn't give it any other context.
 
@@ -47,7 +51,7 @@ If a friend asked me how to try this, here's what I'd say:
 - Start with the kind of task each assistant is actually good at. If the answer lives behind a login or changes by the minute, you need a real browser, not a search summary.
 - Let the work happen somewhere you can see it too. A shared cart made checking quick. A long history of conversations made a one-line ask possible.
 - Keep the final click. I reviewed the products and pressed buy myself. I'll do the same with a draft that sounds like me.
-- Expect to correct it. The blue-versus-white deodorant mix-up was small, but it's why I look.
+- Turn mistakes into rules. I don’t want to catch the same sizing mistake on every order. I want the assistant to check the chart every time.
 - Judge it by a simple question: did it find something I actually wanted, or say something I actually meant?
 
 I'm a dad of two with a full calendar, so anything that gives me back an evening gets my attention. What stayed with me this week wasn't the saved time. It was watching two very different assistants do real work — one with hands, one with memory — and hand it back in a place where I could check it with my own eyes.
