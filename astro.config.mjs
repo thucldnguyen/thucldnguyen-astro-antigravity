@@ -2,6 +2,7 @@
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
 import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
@@ -16,14 +17,14 @@ import keystatic from '@keystatic/astro';
 export default defineConfig({
   site: 'https://thucldnguyen.com',
   output: 'static', // Static by default, Keystatic routes handled by adapter
-  integrations: [mdx({
-    rehypePlugins: [rehypeLazyImg],
-  }), sitemap(), react(), markdoc(), keystatic()],
+  integrations: [mdx(), sitemap(), react(), markdoc(), keystatic()],
 
   markdown: {
-    rehypePlugins: [rehypeLazyImg],
+    processor: unified({ rehypePlugins: [rehypeLazyImg] }),
   },
 
+  // Preserve the Astro 5 output's existing whitespace behavior.
+  compressHTML: true,
   prefetch: true,
 
   vite: {
@@ -37,6 +38,7 @@ export default defineConfig({
     devFeatures: {
       images: false,
       environmentVariables: false,
+      edgeFunctions: false,
     },
   }),
 });
