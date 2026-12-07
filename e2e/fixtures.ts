@@ -30,8 +30,9 @@ export const test = base.extend<Fixtures>({
     await use(browser);
     await browser.close();
   },
-  context: async ({ browser }, use) => {
+  context: async ({ browser, baseURL }, use) => {
     const context = await browser.newContext({
+      baseURL,
       viewport: { width: 1440, height: 900 },
     });
     await use(context);

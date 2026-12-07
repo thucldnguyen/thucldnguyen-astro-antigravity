@@ -1,9 +1,10 @@
 import { test, expect } from './fixtures';
+import type { Page } from '@playwright/test';
 
 const THOUGHTS_API = '**/api/comments**';
 const REACTIONS_API = '**/api/reactions**';
 
-async function assertNoBrokenImages(page: Parameters<typeof test>[0]['page'], brokenResponses: string[]) {
+async function assertNoBrokenImages(page: Page, brokenResponses: string[]) {
   expect(
     brokenResponses,
     `Broken image responses encountered:\n${brokenResponses.join('\n')}`,
@@ -21,7 +22,7 @@ async function assertNoBrokenImages(page: Parameters<typeof test>[0]['page'], br
   ).toHaveLength(0);
 }
 
-async function getQuestionSrc(page: Parameters<typeof test>[0]['page']) {
+async function getQuestionSrc(page: Page) {
   return (await page.locator('#flag-img').getAttribute('src')) ?? '';
 }
 

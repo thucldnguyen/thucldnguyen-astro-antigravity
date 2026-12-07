@@ -6,7 +6,7 @@ type Props = HTMLAttributes<'a'>;
 const { href, class: className, ...props } = Astro.props;
 const normalize = (path: string) => path.replace(/^\/+|\/+$/g, "");
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
-const target = normalize(href ?? "");
+const target = normalize(typeof href === "string" ? href : href?.pathname ?? "");
 const current = normalize(pathname);
 const isActive = target === current || (!!target && current.startsWith(`${target}/`));
 ---
