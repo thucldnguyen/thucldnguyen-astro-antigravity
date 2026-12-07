@@ -29,7 +29,7 @@ if (typeof src === "object" && "width" in src && "height" in src) {
 }
 
 {
-    isVertical ? (
+    typeof src !== "string" && isVertical ? (
         <div class="flex justify-center my-8">
             <Image
                 src={src}
