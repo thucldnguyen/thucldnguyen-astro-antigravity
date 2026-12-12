@@ -18,7 +18,7 @@ Last week I wrote about [letting an AI assistant fill my shopping cart](/blog/th
 
 I arrived at the Axon office in Seattle. I got stuck in the lobby because nothing was arranged to get me upstairs. The travel guide from our Vietnam office admin team says to request a MetPark building access card through ServiceNow and pick it up at the MetPark office in the lobby. It takes one to two days. I hadn’t read the guide or asked the assistant that could access it to look.
 
-My pre-trip routine now starts with the guide: **What do I need to request before I show up, and by when?** If the assistant can’t open it, I want to know while there’s still time to read it myself.
+I’m turning this trip into a template for the next one. Say I’m headed to Axon HQ in Scottsdale, or to Las Vegas to meet customers at Axon Week. I don’t want the assistant to copy my Seattle checklist. I want it to run the same checks against the new trip: What do I need to arrange before I show up? Who owns it, and when is it due? It should pull up the guide for that office or event while there’s still time to act. The point is to carry the questions forward, not the answers.
 
 ## “Same terminal” isn’t a walking time
 
