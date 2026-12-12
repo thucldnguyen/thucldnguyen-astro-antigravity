@@ -10,26 +10,22 @@ description: "I handed my Seattle work trip to two AI assistants, and twice the 
 tags: ["AI", "Product Management", "Personal AI Assistants"]
 ---
 
-By the time I got to Incheon, my work assistant had already checked me in for the flight I was about to miss.
+I was buying my wife lipstick at Incheon while the flight I’d already checked in for was getting ready to leave. I missed it. I rebooked myself, spent the night in the airport’s Nap Zone, and flew home the next morning.
 
-Last week, I wrote about [letting an AI assistant fill my shopping cart](/blog/the-cart-was-already-full/). For Seattle, I handed off more. Chief of Staff, my work assistant, did most of the trip admin: check-in, flight alerts, lounge tips, and the expense log. Miri, my personal assistant, helped with the rest. They saved me time. I still got stuck twice.
+Last week I wrote about [letting an AI assistant fill my shopping cart](/blog/the-cart-was-already-full/). For Seattle, I handed off more: check-in, flight alerts, lounge tips, and the expense log. Chief of Staff, my work assistant, did most of it. Miri, my personal assistant, helped with the rest. They saved me time. I took that as a sign I could stop checking the details myself.
 
-## Stuck in the lobby
+## “Same terminal” isn’t a walking time
 
-I got to our Seattle office and couldn't get upstairs. I needed a building access card, and it takes a day or two to get one. I hadn't asked for it.
+I’d set Grok Bot to check my flights every 30 minutes. Next time I have a tight international connection, I’ll set it to 15 during the transfer. But twice as many flight updates wouldn’t have told me what I needed to know at the cosmetics shop: **Can I still get to gate 231 before boarding closes?**
 
-That was in the internal travel guide. Miri couldn't read it. Chief of Staff could, but it never looked. I saw my flight, hotel, and office address in the plan and figured the logistics were covered. I hadn't opened the guide either.
+The bot knew the gate. It didn’t know where I was. I’d ask it to check in with me during the transfer, then use my actual location and the airport map to estimate the walk. If it can’t get a reliable estimate, say so. And if the walk is eating into my buffer, tell me to head to the gate now, even if the flight is still on time.
 
-## Gate 252 to gate 231
+I didn’t need another update about where the plane was. I needed one about where I was.
 
-My flight parked at gate 252 in Incheon. My connection left from gate 231. Both were in Terminal 2. I read “same terminal” and figured I had enough time.
+## The badge was already in the guide
 
-I hadn't checked how long it would take to get from one gate to the other. I missed the flight, rebooked myself, and spent the night in the Nap Zone. I flew home the next morning.
+I’d made the same kind of mistake in Seattle. I got to the Axon office and couldn’t get upstairs. The travel guide from our Vietnam office admin team says to request an elevator badge two days before visiting. I hadn’t read the guide or asked the assistant that could access it to look. The address was right there in the itinerary, so I assumed getting inside was sorted.
 
-## What I still own
+Next time, my pre-trip routine will start with the guide: **What do I need to request before I show up, and by when?** If the assistant can’t open the guide, I want it to tell me while there’s still time to read it myself.
 
-I’d checked what was in the plan. I hadn’t asked what was missing.
-
-I'm keeping the check-ins, alerts, and expense logs with the assistants. Next time, I'll ask the work assistant to check the internal guide for what I need to do before I show up. And I'll check the actual walk between gates myself.
-
-Last week, the last inch was pressing Buy. This time it was a badge I hadn’t requested and a walk I hadn’t timed.
+I’m still handing off trip admin. I’m just going to be more specific about the job: find the thing I need to do before it’s too late to do it.
