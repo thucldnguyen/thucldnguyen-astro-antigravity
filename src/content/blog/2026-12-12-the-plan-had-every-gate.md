@@ -10,22 +10,24 @@ description: "I handed my Seattle work trip to two AI assistants, and twice the 
 tags: ["AI", "Product Management", "Personal AI Assistants"]
 ---
 
-I was buying my wife lipstick at Incheon while the flight I’d already checked in for was getting ready to leave. I missed it. I rebooked myself, spent the night in the airport’s Nap Zone, and flew home the next morning.
+I was buying my wife lipstick at Incheon while the flight I’d already checked in for was getting ready to leave. I missed it.
 
 Last week I wrote about [letting an AI assistant fill my shopping cart](/blog/the-cart-was-already-full/). For Seattle, I handed off more: check-in, flight alerts, lounge tips, and the expense log. Chief of Staff, my work assistant, did most of it. Miri, my personal assistant, helped with the rest. They saved me time. I took that as a sign I could stop checking the details myself.
 
 ## “Same terminal” isn’t a walking time
 
-I’d set Grok Bot to check my flights every 30 minutes. Next time I have a tight international connection, I’ll set it to 15 during the transfer. But twice as many flight updates wouldn’t have told me what I needed to know at the cosmetics shop: **Can I still get to gate 231 before boarding closes?**
+Delta DL197 was due into Incheon at 17:45. Korean Air KE475 was due out at 18:50. That gave me 65 minutes on paper, and less than that to get to gate 231 before boarding closed. The cosmetics stop cost me time I didn’t have.
 
-The bot knew the gate. It didn’t know where I was. I’d ask it to check in with me during the transfer, then use my actual location and the airport map to estimate the walk. If it can’t get a reliable estimate, say so. And if the walk is eating into my buffer, tell me to head to the gate now, even if the flight is still on time.
+I’d set Chief of Staff, my work assistant, to check my flights every 30 minutes. Next time I have a tight international connection, I’ll make it 15 during the transfer. But it was watching delays, gates, and terminals. It never checked where I was.
 
-I didn’t need another update about where the plane was. I needed one about where I was.
+Next time, I want it to ask where I’m standing, use the airport map to estimate how far the gate is and how long it’ll take to walk there, and tell me whether I have time to shop or stop at the lounge before boarding closes.
+
+I rebooked myself on Asiana OZ 731. The transfer desk was closed until 5:40 AM and the transfer hotel was sold out, so I slept in the Nap Zone. With the desk closed, Chief of Staff checked me in online. Seat 7A. My bags were never retagged for Asiana. They kept their original Delta tags, and Delta loaded them onto the Asiana flight at Incheon.
 
 ## The badge was already in the guide
 
-I’d made the same kind of mistake in Seattle. I got to the Axon office and couldn’t get upstairs. The travel guide from our Vietnam office admin team says to request an elevator badge two days before visiting. I hadn’t read the guide or asked the assistant that could access it to look. The address was right there in the itinerary, so I assumed getting inside was sorted.
+I’d already had a similar problem at the Axon office in Seattle. I got stuck in the lobby because nothing was arranged to get me upstairs. The travel guide from our Vietnam office admin team says to request a MetPark building access card through ServiceNow and pick it up at the MetPark office in the lobby. It takes one to two days. I hadn’t read the guide or asked the assistant that could access it to look.
 
-Next time, my pre-trip routine will start with the guide: **What do I need to request before I show up, and by when?** If the assistant can’t open the guide, I want it to tell me while there’s still time to read it myself.
+Next time, my pre-trip routine starts with the guide: **What do I need to request before I show up, and by when?** If the assistant can’t open it, I want to know while there’s still time to read it myself.
 
-I’m still handing off trip admin. I’m just going to be more specific about the job: find the thing I need to do before it’s too late to do it.
+I’m still handing off trip admin. I just need to be clearer about what the assistant should check. The plan had every gate, but not where I was standing.
