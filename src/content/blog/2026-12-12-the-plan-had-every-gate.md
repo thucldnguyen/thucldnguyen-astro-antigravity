@@ -1,6 +1,6 @@
 ---
 template: blog-post
-title: "The Plan Had Every Gate. I Still Slept in the Airport."
+title: "Grokbot Failed Me Twice, Here's the lessons learned"
 slug: the-plan-had-every-gate
 date: 2026-12-12
 pubDate: 2026-12-12
