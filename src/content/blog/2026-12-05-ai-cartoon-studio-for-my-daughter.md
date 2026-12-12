@@ -122,4 +122,4 @@ AI makes it cheap enough to create something for an audience of one. For me, tha
 
 That's a pretty damn good use of AI.
 
-This is one of the projects in my [personal AI agents guide](/topics/personal-ai-agents/), alongside experiments with OpenClaw and managed assistants.
+This is one of the projects in my [personal AI agents guide](/topics/personal-ai-agents/), alongside experiments with OpenClaw and managed assistants. I also wrote about [how GPT Dot drafted this post from a one-line ask](/blog/grok-bot-shopping-gpt-dot-blog/).

@@ -44,6 +44,17 @@
     Cache-Control = "public, max-age=86400"
     Content-Type = "text/plain; charset=utf-8"
 
+# Preserve links shared before the Grok Bot posts were renamed.
+[[redirects]]
+  from = "/blog/the-plan-had-every-gate"
+  to = "/blog/grok-bot-missed-flight/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/the-cart-was-already-full"
+  to = "/blog/grok-bot-shopping-gpt-dot-blog/"
+  status = 301
+
 # Redirect sitemap.xml to sitemap-index.xml
 [[redirects]]
   from = "/sitemap.xml"

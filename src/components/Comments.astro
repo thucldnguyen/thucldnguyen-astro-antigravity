@@ -1,10 +1,15 @@
 ---
 // Giscus comments component
-// Configuration should be updated with actual repo details
+// Keep comment threads keyed to the original canonical paths of renamed posts.
+const legacyDiscussionTerms: Record<string, string> = {
+    "/blog/grok-bot-missed-flight": "blog/the-plan-had-every-gate/",
+    "/blog/grok-bot-shopping-gpt-dot-blog": "blog/the-cart-was-already-full/",
+};
+const discussionTerm = legacyDiscussionTerms[Astro.url.pathname.replace(/\/$/, "")];
 ---
 
 <section class="mt-16 w-full glass-comment-card">
-    <div id="giscus-container"></div>
+    <div id="giscus-container" data-discussion-term={discussionTerm}></div>
 
     <script>
         function getGiscusTheme() {
@@ -13,13 +18,16 @@
                 : "light";
         }
 
+        const giscusContainer = document.getElementById("giscus-container");
+        const discussionTerm = giscusContainer?.dataset.discussionTerm;
         const giscusAttributes = {
             src: "https://giscus.app/client.js",
             "data-repo": "thucldnguyen/thucldnguyen-astro-antigravity",
             "data-repo-id": "R_kgDONq8jOQ",
             "data-category": "Announcements",
             "data-category-id": "DIC_kwDONq8jOc4Cl5rY",
-            "data-mapping": "pathname",
+            "data-mapping": discussionTerm ? "specific" : "pathname",
+            ...(discussionTerm ? { "data-term": discussionTerm } : {}),
             "data-strict": "0",
             "data-reactions-enabled": "1",
             "data-emit-metadata": "0",
@@ -31,7 +39,6 @@
             async: "",
         };
 
-        const giscusContainer = document.getElementById("giscus-container");
         const script = document.createElement("script");
 
         Object.entries(giscusAttributes).forEach(([key, value]) => {
