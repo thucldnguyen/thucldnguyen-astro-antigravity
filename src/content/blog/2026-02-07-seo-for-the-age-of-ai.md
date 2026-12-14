@@ -82,7 +82,7 @@ The bar to get started is surprisingly low. You don't need to be a frontend engi
 ---
 ## The AI-first PM pattern
 
-This is the same pattern from my [AI-first PM workflow](/blog/ai-first-pm): identify work that a human shouldn't be doing manually, then design a system where AI handles it.
+This is the same pattern from my [AI-first PM workflow](/blog/ai-first-pm/): identify work that a human shouldn't be doing manually, then design a system where AI handles it.
 
 Writing JSON-LD by hand? Tedious. Figuring out which AI crawlers exist and their exact `User-agent` strings? Annoying. Generating a plain-text version of your entire blog for LLM consumption? Nobody wants to maintain that.
 

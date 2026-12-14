@@ -9,7 +9,7 @@ interface Props {
 
 const { thought, showFullContent = true } = Astro.props;
 const { title, content, image, publishedAt } = thought.data;
-const thoughtUrl = `/thoughts/${thought.id}`;
+const thoughtUrl = `/thoughts/${thought.id}/`;
 
 // Auto-detect links in content
 const contentWithLinks = content.replace(

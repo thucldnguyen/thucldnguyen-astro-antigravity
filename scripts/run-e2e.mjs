@@ -226,7 +226,7 @@ if (instanceCount === 1) {
       console.log(`[distributed] starting shared dev server at ${distributedBaseURL}`);
       devServer = spawn(
         process.platform === 'win32' ? 'npm.cmd' : 'npm',
-        ['run', 'dev', '--', '--host', '127.0.0.1', '--port', String(freePort)],
+        ['run', 'dev', '--', '--ignore-lock', '--host', '127.0.0.1', '--port', String(freePort)],
         {
           stdio: 'inherit',
           env: {
