@@ -37,7 +37,8 @@ export default defineConfig({
   ],
   webServer: !skipWebServer && isLocalTarget
     ? {
-        command: 'npm run dev -- --host 127.0.0.1 --port 4321',
+        // Astro may detach under agent runners; Playwright needs the foreground process.
+        command: 'npm run dev -- --ignore-lock --host 127.0.0.1 --port 4321',
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,

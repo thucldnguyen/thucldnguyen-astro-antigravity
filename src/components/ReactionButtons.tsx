@@ -69,7 +69,7 @@ export default function ReactionButtons({ thoughtId, compact = false }: Props) {
     };
 
     const handleShare = async () => {
-        const url = `${window.location.origin}/thoughts/${thoughtId}`;
+        const url = `${window.location.origin}/thoughts/${thoughtId}/`;
         const title = 'Check out this thought';
 
         if (navigator.share) {
