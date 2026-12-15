@@ -18,6 +18,12 @@ export default config({
         template: fields.text({ label: 'Template' }),
         slug: fields.text({ label: 'URL Slug Override' }),
         date: fields.text({ label: 'Date' }),
+        featured: fields.checkbox({
+          label: 'Featured',
+          description:
+            'Show this post in Featured writings on the homepage. The section lists at most the three newest featured posts.',
+          defaultValue: false,
+        }),
         description: fields.text({ label: 'Description', multiline: true }),
         heroImage: fields.text({ label: 'Hero Image' }),
         featuredImage: fields.text({ label: 'Featured Image' }),

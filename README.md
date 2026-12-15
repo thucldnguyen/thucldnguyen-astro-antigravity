@@ -73,6 +73,25 @@ Visit `http://localhost:4321` to see the site.
 
 Access Keystatic CMS at `http://localhost:4321/keystatic` (local mode, no auth required in development).
 
+### Featuring a post on the homepage
+
+The homepage has two writing sections:
+
+- **Featured writings** lists posts you hand-pick, up to 3. If more than 3 posts are flagged, it shows the 3 with the newest publish dates. If none are flagged, the section is hidden.
+- **Latest posts** always lists the 6 newest published posts, newest first. A featured post still appears here when it is one of those 6.
+
+To feature a post, set `featured: true` in its frontmatter (the field defaults to `false` when omitted):
+
+```yaml
+---
+title: "Your post title"
+date: 2026-12-12
+featured: true
+---
+```
+
+In Keystatic, turn on the **Featured** checkbox for that blog post. Leave it off, or set `featured: false`, to remove the post from Featured writings. Both sections use the same blog collection as the blog index. This site does not hide future-dated posts or filenames that start with `_`.
+
 ## 📝 Available Commands
 
 | Command           | Action                                                      |
@@ -80,6 +99,7 @@ Access Keystatic CMS at `http://localhost:4321/keystatic` (local mode, no auth r
 | `npm install`     | Install dependencies                                        |
 | `npm run dev`     | Start dev server at `localhost:4321`                        |
 | `npm run build`   | Build production site to `./dist/`                          |
+| `npm run test:homepage` | Check latest and featured homepage selection        |
 | `npm run preview` | Preview production build locally                            |
 | `netlify dev`     | Run with Netlify functions (for testing reactions/comments) |
 | `npm run test:e2e` | Run Playwright E2E tests (headed by default)              |

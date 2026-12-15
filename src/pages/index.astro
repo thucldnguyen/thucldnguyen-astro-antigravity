@@ -15,10 +15,10 @@ import GameCTA from "../components/GameCTA.astro";
 import JsonLd from "../components/JsonLd.astro";
 import AnimateOnScroll from "../components/AnimateOnScroll.astro";
 import AnalyticsScripts from "../components/AnalyticsScripts.astro";
+import { selectHomepagePosts } from "../utils/homepagePosts";
 
-const posts = (await getCollection("blog"))
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-    .slice(0, 3);
+// Same published collection as the blog index, tags, related posts, and RSS.
+const { featured, latest } = selectHomepagePosts(await getCollection("blog"));
 const avatar = await getImage({
     src: ava3,
     width: 320,
@@ -220,20 +220,40 @@ const avatar = await getImage({
                 </div>
             </section>
 
-            <!-- Featured Posts -->
+            {
+                featured.length > 0 && (
+                    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 animate-on-scroll">
+                        <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-10 text-center">
+                            Featured writings
+                        </h2>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {featured.map((post) => (
+                                <li>
+                                    <PostCard post={post} />
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )
+            }
+
+            <!-- Latest Posts -->
             <section
-                class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 animate-on-scroll"
+                class:list={[
+                    "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 animate-on-scroll",
+                    featured.length > 0 ? "pt-16 pb-20" : "py-20",
+                ]}
             >
                 <h2
                     class="text-3xl font-bold text-slate-900 dark:text-white mb-10 text-center"
                 >
-                    Featured Writings
+                    Latest posts
                 </h2>
                 <ul
                     class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
                 >
                     {
-                        posts.map((post) => (
+                        latest.map((post) => (
                             <li>
                                 <PostCard post={post} />
                             </li>
