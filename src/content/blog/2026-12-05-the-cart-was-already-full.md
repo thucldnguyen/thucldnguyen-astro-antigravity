@@ -4,6 +4,7 @@ title: "Grok Bot Filled My Cart. GPT Dot Wrote My Blog Post."
 slug: grok-bot-shopping-gpt-dot-blog
 date: 2026-12-05
 pubDate: 2026-12-05
+featured: true
 heroImage: ../../assets/the-cart-was-already-full/hero.webp
 heroImageAlt: "A hand holding a phone with a filled shopping cart, between a cloud browser and a glow of past chat bubbles."
 description: "Grok Bot filled my Shopee cart from its own browser. GPT Dot wrote the post about my daughter Mira’s AI cartoons from a one-line ask."
