@@ -4,6 +4,7 @@ title: "I Built an AI Cartoon Studio for My 3-Year-Old. Generating Cartoons Was 
 slug: ai-cartoon-studio-for-my-daughter
 date: 2026-12-05
 pubDate: 2026-12-05
+featured: true
 heroImage: ../../assets/ai-cartoon-studio-for-my-daughter/episode-5-lightning-strike.webp
 heroImageAlt: "Mira flies toward Linh Dương’s balloon and fires a bolt of lightning from her hammer."
 description: "I built a reusable AI cartoon production pipeline for my three-year-old daughter using ChatGPT, ElevenLabs, Codex, and Remotion. The hardest problems weren't technical. They were storytelling, consistency, and creative judgment."
