@@ -1,12 +1,9 @@
 ---
 template: blog-post
-title: Best Alternatives to Selenium WebDriver for Web Testing
+title: "Alternatives to Selenium: Cypress, Tosca, Mabl & More"
 slug: /blog/web-automation-testing/best-alternatives-to-selenium/
 date: 2019-03-08 07:00
-description: Web automation testing for web apps is in huge demand. The global
-  test automation market is expected to reach USD 54.98 billion by 2022
-  according to Zion Market Research (source). And no other tools have outshone
-  Selenium in terms of fame and adoption so far. But, that’s about to change.
+description: "Pros and cons of Cypress, TestArchitect, Tosca, Mabl, and TestProject as Selenium alternatives, including a no-code option for non-technical testers."
 featuredImage: ../../assets/best-alternatives-to-selenium-webdriver.png
 tags: ["Testing", "Selenium", "Cypress", "Automation"]
 ---
