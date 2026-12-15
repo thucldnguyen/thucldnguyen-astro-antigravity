@@ -1,5 +1,6 @@
 ---
 import BaseHead from "../../components/BaseHead.astro";
+import geoGuruImg from "../../assets/GeoGuru.png";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import AnalyticsScripts from "../../components/AnalyticsScripts.astro";
@@ -13,7 +14,8 @@ import GameComponent from "../../components/GeoGuru/Game.astro";
         <BaseHead
             title={`GeoGuru - ${SITE_TITLE}`}
             description="Test your geography knowledge!"
-            image="/assets/geoguru/GeoGuru.png"
+            image={geoGuruImg}
+            imageAlt="GeoGuru"
         />
     </head>
     <body

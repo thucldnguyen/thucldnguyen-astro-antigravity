@@ -10,13 +10,16 @@ import placeholderImage from "../assets/placeholder-blog.jpg";
 
 interface Props {
     post: CollectionEntry<"blog">;
+    loading?: "eager" | "lazy";
+    fetchpriority?: "high" | "low" | "auto";
 }
 
-const { post } = Astro.props;
+const { post, loading = "lazy", fetchpriority } = Astro.props;
 
 // Resolve featured image
 const heroImage =
     post.data.heroImage || post.data.featuredImage || placeholderImage;
+const imageAlt = post.data.heroImageAlt || post.data.title;
 ---
 
 <article
@@ -29,19 +32,22 @@ const heroImage =
             typeof heroImage === "string" ? (
                 <img
                     src={heroImage}
-                    alt=""
-                    loading="lazy"
+                    alt={imageAlt}
+                    loading={loading}
+                    fetchpriority={fetchpriority}
                     width={720}
                     height={480}
+                    decoding="async"
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
             ) : (
                 <Image
                     src={heroImage}
-                    alt=""
+                    alt={imageAlt}
                     width={720}
                     height={480}
-                    loading="lazy"
+                    loading={loading}
+                    fetchpriority={fetchpriority}
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
             )

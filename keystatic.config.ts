@@ -52,8 +52,12 @@ export default config({
         }),
         image: fields.image({
           label: 'Image (optional)',
-          directory: 'public/images/thoughts',
-          publicPath: '/images/thoughts/'
+          directory: 'src/assets/thoughts',
+          publicPath: '../../assets/thoughts/',
+        }),
+        imageAlt: fields.text({
+          label: 'Image description',
+          description: 'Shown to screen readers and used as the share-image alt text.',
         }),
         publishedAt: fields.datetime({
           label: 'Published At',

@@ -1,7 +1,10 @@
----
-// Analytics scripts loaded at the bottom of <body> for better performance
-// Moved from BaseHead.astro to unblock critical rendering path
----
+<!--
+  GTM (GTM-TCPCLWKL) and direct GA4 (G-WBEHL329W9) both load.
+  The container config is not in this repo, so either one may be the property
+  that records visits. Keep both until that is confirmed in the GTM UI.
+  gtag config already sends the first page_view; the listener below only
+  sends page_view for later view transitions.
+-->
 
 <!-- Google Tag Manager -->
 <script is:inline>
@@ -23,41 +26,51 @@
 	data-key="HmvZGorC9yvQSMOnmhYSWA"
 	defer></script>
 
-<!-- Google Analytics (optimized for view transitions) -->
-<script is:inline>
-	// Only initialize GA once, even across view transitions
-	if (!window.gaInitialized) {
-		window.dataLayer = window.dataLayer || [];
-		function gtag() {
-			dataLayer.push(arguments);
+<script>
+	import { createPageViewTracker } from "../utils/analyticsPageView.mjs";
+
+	const tracker = createPageViewTracker();
+	const GA_ID = "G-WBEHL329W9";
+	const w = window as Window & {
+		dataLayer?: unknown[];
+		gaInitialized?: boolean;
+		tnAnalyticsBound?: boolean;
+	};
+
+	if (!w.tnAnalyticsBound) {
+		w.tnAnalyticsBound = true;
+		w.dataLayer = w.dataLayer || [];
+		function gtag(..._args: unknown[]) {
+			// gtag.js reads an Arguments object. A plain array is ignored.
+			w.dataLayer?.push(arguments);
 		}
 
 		function loadGA() {
-			if (window.gaInitialized) return; // Prevent double-loading
-			var s = document.createElement("script");
-			s.async = true;
-			s.src =
-				"https://www.googletagmanager.com/gtag/js?id=G-WBEHL329W9";
-			document.head.appendChild(s);
+			if (w.gaInitialized) return;
+			const script = document.createElement("script");
+			script.async = true;
+			script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+			document.head.appendChild(script);
 			gtag("js", new Date());
-			gtag("config", "G-WBEHL329W9");
-			window.gaInitialized = true;
+			gtag("config", GA_ID);
+			tracker.markInitialPageView(window.location.pathname);
+			w.gaInitialized = true;
 		}
 
-		// Load after page is fully ready
 		if (document.readyState === "complete") {
 			loadGA();
 		} else {
 			window.addEventListener("load", loadGA);
 		}
 
-		// Track page views on view transitions
 		document.addEventListener("astro:page-load", () => {
-			if (window.gaInitialized && typeof gtag === "function") {
-				gtag("event", "page_view", {
-					page_path: window.location.pathname,
-				});
-			}
+			const payload = tracker.onPageLoad(window.location.pathname);
+			if (!payload) return;
+			gtag("event", "page_view", {
+				...payload,
+				page_location: window.location.href,
+				page_title: document.title,
+			});
 		});
 	}
 </script>

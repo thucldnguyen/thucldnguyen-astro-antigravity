@@ -1,5 +1,7 @@
 # build output
 dist/
+# share images generated in dev
+public/og/
 # generated types
 .astro/
 

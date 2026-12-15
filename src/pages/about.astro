@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/BlogPost.astro";
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import childhoodCollage from "../assets/childhood-collage.png";
 import intel386 from "../assets/intel-386.jpg";
 import prizeCollage from "../assets/prize-collage.png";
@@ -10,6 +10,13 @@ import axonPerfPng from "../assets/axon-perf.png";
 import ridealongCollage from "../assets/ridealong-collage.png";
 import banner from "../assets/banner.jpg";
 import JsonLd from "../components/JsonLd.astro";
+
+const profileImage = await getImage({
+	src: banner,
+	width: 1200,
+	format: "webp",
+	quality: 75,
+});
 ---
 
 <Layout
@@ -25,7 +32,7 @@ import JsonLd from "../components/JsonLd.astro";
 			"@type": "Person",
 			"name": "Thuc Nguyen",
 			"url": "https://thucldnguyen.com",
-			"image": new URL(banner.src, "https://thucldnguyen.com").href,
+			"image": new URL(profileImage.src, "https://thucldnguyen.com").href,
 			"jobTitle": "Senior Product Manager",
 			"worksFor": {
 				"@type": "Organization",

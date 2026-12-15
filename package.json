@@ -13,7 +13,7 @@
     "test:e2e:distributed": "node scripts/run-e2e.mjs --instances 3",
     "check:urls": "node scripts/check-published-urls.mjs",
     "postbuild": "npm run test:comments && npm run check:urls",
-    "test:comments": "node --test tests/comments-privacy.test.mjs"
+    "test:comments": "node --test tests/comments-privacy.test.mjs tests/audit-fixes.test.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
