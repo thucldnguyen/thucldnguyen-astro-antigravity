@@ -71,9 +71,19 @@ test("share meta uses jpeg dimensions and twitter name attributes", async () => 
 	assert.equal(byKey["og:image:height"].content, "630");
 	assert.equal(byKey["og:image:alt"].content, "Example scene");
 	assert.equal(byKey["og:image:type"].content, "image/jpeg");
-	for (const key of ["twitter:card", "twitter:title", "twitter:description", "twitter:image", "twitter:image:alt"]) {
+	for (const key of [
+		"twitter:card",
+		"twitter:site",
+		"twitter:creator",
+		"twitter:title",
+		"twitter:description",
+		"twitter:image",
+		"twitter:image:alt",
+	]) {
 		assert.equal(byKey[key].attr, "name", key);
 	}
+	assert.equal(byKey["twitter:site"].content, "@thucldnguyen");
+	assert.equal(byKey["twitter:creator"].content, "@thucldnguyen");
 	assert.equal(byKey["twitter:card"].content, "summary_large_image");
 	assert.equal(tags.some((tag) => tag.attr === "property" && tag.key.startsWith("twitter:")), false);
 });

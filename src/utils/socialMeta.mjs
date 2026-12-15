@@ -26,6 +26,8 @@ export function socialMetaTags({
 		{ attr: "property", key: "og:image:type", content: type },
 		{ attr: "property", key: "og:site_name", content: siteName },
 		{ attr: "name", key: "twitter:card", content: "summary_large_image" },
+		{ attr: "name", key: "twitter:site", content: "@thucldnguyen" },
+		{ attr: "name", key: "twitter:creator", content: "@thucldnguyen" },
 		{ attr: "name", key: "twitter:url", content: url },
 		{ attr: "name", key: "twitter:title", content: title },
 		{ attr: "name", key: "twitter:description", content: description },
