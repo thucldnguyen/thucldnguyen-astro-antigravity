@@ -1,9 +1,9 @@
 ---
 template: blog-post
-title: "The Future of Police Investigation: Verify AI"
+title: "Who Investigates the Future? Humans Verifying AI Findings"
 slug: /blog/future-of-police-investigation
 date: 2026-04-20 08:30
-description: "The next leap in police investigation is not better evidence collection and storage. It is AI that helps humans decide what matters, what connects, and what to verify first."
+description: "Future police investigators will not watch everything. They verify AI findings: what to watch first, what connects, and what humans still must decide."
 heroImage: ../../assets/police-investigator.png
 tags: ["Public Safety", "AI", "Product Management", "Evidence"]
 ---
