@@ -5,28 +5,18 @@ import ThemeIcon from "./ThemeIcon.astro";
 import LiquidBackground from "./LiquidBackground.astro";
 ---
 
-<!-- Google Tag Manager (noscript) -->
-<noscript
-	><iframe
-		src="https://www.googletagmanager.com/ns.html?id=GTM-TCPCLWKL"
-		height="0"
-		width="0"
-		style="display:none;visibility:hidden"></iframe></noscript
->
-<!-- End Google Tag Manager (noscript) -->
-
 <header class="glass-header">
 	<nav
 		class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
 	>
-		<h2 class="text-2xl font-bold tracking-tight">
+		<div class="text-2xl font-bold tracking-tight">
 			<a
 				href="/"
 				class="text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400 transition-colors flex items-center gap-2"
 			>
 				{SITE_TITLE}
 			</a>
-		</h2>
+		</div>
 		<div class="hidden md:flex gap-8 text-sm font-medium">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog/">Blog</HeaderLink>

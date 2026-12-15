@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
@@ -19,6 +19,12 @@ import { selectHomepagePosts } from "../utils/homepagePosts";
 
 // Same published collection as the blog index, tags, related posts, and RSS.
 const { featured, latest } = selectHomepagePosts(await getCollection("blog"));
+const avatar = await getImage({
+    src: ava3,
+    width: 320,
+    height: 320,
+    format: "webp",
+});
 ---
 
 <!doctype html>
@@ -28,8 +34,7 @@ const { featured, latest } = selectHomepagePosts(await getCollection("blog"));
             title="Thuc Nguyen — AI-First Product Manager"
             description={SITE_DESCRIPTION}
         />
-        <!-- Preload LCP image (hero avatar) on homepage -->
-        <link rel="preload" as="image" href={ava3.src} />
+        <link rel="preload" as="image" href={avatar.src} type="image/webp" fetchpriority="high" />
         <JsonLd
             data={{
                 "@context": "https://schema.org",
@@ -50,7 +55,7 @@ const { featured, latest } = selectHomepagePosts(await getCollection("blog"));
                 "@type": "Person",
                 name: "Thuc Nguyen",
                 url: "https://thucldnguyen.com",
-                image: new URL(ava3.src, "https://thucldnguyen.com").href,
+                image: new URL(avatar.src, "https://thucldnguyen.com").href,
                 jobTitle: "AI-First Product Manager",
                 worksFor: {
                     "@type": "Organization",
@@ -200,13 +205,14 @@ const { featured, latest } = selectHomepagePosts(await getCollection("blog"));
                                 class="absolute inset-0 bg-violet-600 rounded-3xl rotate-6 opacity-20"
                             >
                             </div>
-                            <Image
-                                src={ava3}
+                            <img
+                                src={avatar.src}
                                 alt="Thuc Nguyen"
-                                width={320}
-                                height={320}
+                                width={avatar.attributes.width}
+                                height={avatar.attributes.height}
                                 loading="eager"
                                 fetchpriority="high"
+                                decoding="async"
                                 class="relative w-full h-full object-cover rounded-3xl shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500"
                             />
                         </div>

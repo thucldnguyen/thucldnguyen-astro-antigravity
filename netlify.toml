@@ -44,6 +44,28 @@
     Cache-Control = "public, max-age=86400"
     Content-Type = "text/plain; charset=utf-8"
 
+# Paths from the previous site that Search Console still reports.
+# The posts now live under /blog/. The old author archive is the about page.
+[[redirects]]
+  from = "/web-automation-testing/cypress-pitfalls/"
+  to = "/blog/web-automation-testing/cypress-pitfalls/"
+  status = 301
+
+[[redirects]]
+  from = "/web-automation-testing/best-alternatives-to-selenium/"
+  to = "/blog/web-automation-testing/best-alternatives-to-selenium/"
+  status = 301
+
+[[redirects]]
+  from = "/career-advice/tester-to-business-analyst-guide/"
+  to = "/blog/career-advice/tester-to-business-analyst-guide/"
+  status = 301
+
+[[redirects]]
+  from = "/author/thucnguyen/"
+  to = "/about/"
+  status = 301
+
 # Preserve links shared before the Grok Bot posts were renamed.
 [[redirects]]
   from = "/blog/the-plan-had-every-gate"

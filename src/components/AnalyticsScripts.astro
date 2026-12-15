@@ -1,20 +1,24 @@
----
-// Analytics scripts loaded at the bottom of <body> for better performance
-// Moved from BaseHead.astro to unblock critical rendering path
----
-
-<!-- Google Tag Manager -->
+<!--
+  One GA4 tag (G-G0PBB91Q24). gtag("config") sends the first page_view.
+  The inline snippet is guarded so view transitions do not configure GA again.
+  astro:page-load also fires on the first load; the listener skips that one
+  and sends page_view only for later navigations.
+-->
 <script is:inline>
-	(function (w, d, s, l, i) {
-		w[l] = w[l] || [];
-		w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-		var f = d.getElementsByTagName(s)[0],
-			j = d.createElement(s),
-			dl = l != "dataLayer" ? "&l=" + l : "";
-		j.async = true;
-		j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-		f.parentNode.insertBefore(j, f);
-	})(window, document, "script", "dataLayer", "GTM-TCPCLWKL");
+	if (!window.__tnGaLoaded) {
+		window.__tnGaLoaded = true;
+		window.dataLayer = window.dataLayer || [];
+		function gtag() {
+			window.dataLayer.push(arguments);
+		}
+		window.gtag = gtag;
+		var script = document.createElement("script");
+		script.async = true;
+		script.src = "https://www.googletagmanager.com/gtag/js?id=G-G0PBB91Q24";
+		document.head.appendChild(script);
+		gtag("js", new Date());
+		gtag("config", "G-G0PBB91Q24");
+	}
 </script>
 
 <!-- Ahrefs Web Analytics -->
@@ -23,41 +27,27 @@
 	data-key="HmvZGorC9yvQSMOnmhYSWA"
 	defer></script>
 
-<!-- Google Analytics (optimized for view transitions) -->
-<script is:inline>
-	// Only initialize GA once, even across view transitions
-	if (!window.gaInitialized) {
-		window.dataLayer = window.dataLayer || [];
-		function gtag() {
-			dataLayer.push(arguments);
-		}
+<script>
+	import { createPageViewTracker } from "../utils/analyticsPageView.mjs";
 
-		function loadGA() {
-			if (window.gaInitialized) return; // Prevent double-loading
-			var s = document.createElement("script");
-			s.async = true;
-			s.src =
-				"https://www.googletagmanager.com/gtag/js?id=G-WBEHL329W9";
-			document.head.appendChild(s);
-			gtag("js", new Date());
-			gtag("config", "G-WBEHL329W9");
-			window.gaInitialized = true;
-		}
+	const tracker = createPageViewTracker();
+	const w = window as Window & {
+		gtag?: (...args: unknown[]) => void;
+		tnAnalyticsBound?: boolean;
+	};
 
-		// Load after page is fully ready
-		if (document.readyState === "complete") {
-			loadGA();
-		} else {
-			window.addEventListener("load", loadGA);
-		}
+	if (!w.tnAnalyticsBound) {
+		w.tnAnalyticsBound = true;
+		tracker.markInitialPageView(window.location.pathname);
 
-		// Track page views on view transitions
 		document.addEventListener("astro:page-load", () => {
-			if (window.gaInitialized && typeof gtag === "function") {
-				gtag("event", "page_view", {
-					page_path: window.location.pathname,
-				});
-			}
+			const payload = tracker.onPageLoad(window.location.pathname);
+			if (!payload || typeof w.gtag !== "function") return;
+			w.gtag("event", "page_view", {
+				...payload,
+				page_location: window.location.href,
+				page_title: document.title,
+			});
 		});
 	}
 </script>

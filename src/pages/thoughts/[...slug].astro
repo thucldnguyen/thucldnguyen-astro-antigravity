@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import BaseHead from "../../components/BaseHead.astro";
@@ -9,6 +10,7 @@ import ReactionButtons from "../../components/ReactionButtons";
 import CommentSection from "../../components/CommentSection";
 import CommentForm from "../../components/CommentForm";
 import { SITE_TITLE } from "../../consts";
+import AnalyticsScripts from "../../components/AnalyticsScripts.astro";
 
 export async function getStaticPaths() {
     const thoughts = await getCollection("thoughts");
@@ -23,7 +25,11 @@ interface Props {
 }
 
 const { thought } = Astro.props;
-const { title, content, image, publishedAt } = thought.data;
+const { title, content, image, imageAlt, publishedAt } = thought.data;
+const picture = image
+    ? await getImage({ src: image, width: 1200, format: "webp", quality: 75 })
+    : undefined;
+const pictureAlt = imageAlt || title || "Thought image";
 
 // Auto-detect links in content
 const contentWithLinks = content.replace(
@@ -43,7 +49,10 @@ const pageDescription = content.substring(0, 160);
             title={`${pageTitle} | ${SITE_TITLE}`}
             description={pageDescription}
             image={image}
+            imageAlt={pictureAlt}
+            preloadImage={false}
         />
+        {picture && <link rel="preload" as="image" href={picture.src} type="image/webp" />}
     </head>
     <body
         class="bg-gradient-to-br from-slate-50 via-violet-50 to-fuchsia-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 min-h-screen flex flex-col"
@@ -68,13 +77,17 @@ const pageDescription = content.substring(0, 160);
                 </div>
 
                 {
-                    image && (
+                    picture && (
                         <div class="thought-image mb-6">
                             <img
-                                src={image}
-                                alt=""
+                                src={picture.src}
+                                alt={pictureAlt}
+                                width={picture.attributes.width}
+                                height={picture.attributes.height}
                                 class="rounded-lg w-full object-cover"
                                 loading="eager"
+                                fetchpriority="high"
+                                decoding="async"
                             />
                         </div>
                     )
@@ -102,6 +115,7 @@ const pageDescription = content.substring(0, 160);
         </main>
 
         <Footer />
+        <AnalyticsScripts />
     </body>
 </html>
 

@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import FormattedDate from "./FormattedDate.astro";
 
@@ -8,7 +9,7 @@ interface Props {
 }
 
 const { thought, showFullContent = true } = Astro.props;
-const { title, content, image, publishedAt } = thought.data;
+const { title, content, image, imageAlt, publishedAt } = thought.data;
 const thoughtUrl = `/thoughts/${thought.id}/`;
 
 // Auto-detect links in content
@@ -30,9 +31,10 @@ const contentWithLinks = content.replace(
                         />
                     </div>
                     <div class="thought-image flex-grow overflow-hidden">
-                        <img
+                        <Image
                             src={image}
-                            alt=""
+                            alt={imageAlt || title || "Thought image"}
+                            width={720}
                             class="rounded-lg w-full h-full object-cover"
                             loading="lazy"
                         />
