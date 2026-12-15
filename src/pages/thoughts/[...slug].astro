@@ -10,6 +10,7 @@ import ReactionButtons from "../../components/ReactionButtons";
 import CommentSection from "../../components/CommentSection";
 import CommentForm from "../../components/CommentForm";
 import { SITE_TITLE } from "../../consts";
+import AnalyticsScripts from "../../components/AnalyticsScripts.astro";
 
 export async function getStaticPaths() {
     const thoughts = await getCollection("thoughts");
@@ -114,6 +115,7 @@ const pageDescription = content.substring(0, 160);
         </main>
 
         <Footer />
+        <AnalyticsScripts />
     </body>
 </html>
 

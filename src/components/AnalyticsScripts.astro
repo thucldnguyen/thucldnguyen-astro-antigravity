@@ -1,23 +1,24 @@
 <!--
-  GTM (GTM-TCPCLWKL) and direct GA4 (G-WBEHL329W9) both load.
-  The container config is not in this repo, so either one may be the property
-  that records visits. Keep both until that is confirmed in the GTM UI.
-  gtag config already sends the first page_view; the listener below only
-  sends page_view for later view transitions.
+  One GA4 tag (G-G0PBB91Q24). gtag("config") sends the first page_view.
+  The inline snippet is guarded so view transitions do not configure GA again.
+  astro:page-load also fires on the first load; the listener skips that one
+  and sends page_view only for later navigations.
 -->
-
-<!-- Google Tag Manager -->
 <script is:inline>
-	(function (w, d, s, l, i) {
-		w[l] = w[l] || [];
-		w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-		var f = d.getElementsByTagName(s)[0],
-			j = d.createElement(s),
-			dl = l != "dataLayer" ? "&l=" + l : "";
-		j.async = true;
-		j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-		f.parentNode.insertBefore(j, f);
-	})(window, document, "script", "dataLayer", "GTM-TCPCLWKL");
+	if (!window.__tnGaLoaded) {
+		window.__tnGaLoaded = true;
+		window.dataLayer = window.dataLayer || [];
+		function gtag() {
+			window.dataLayer.push(arguments);
+		}
+		window.gtag = gtag;
+		var script = document.createElement("script");
+		script.async = true;
+		script.src = "https://www.googletagmanager.com/gtag/js?id=G-G0PBB91Q24";
+		document.head.appendChild(script);
+		gtag("js", new Date());
+		gtag("config", "G-G0PBB91Q24");
+	}
 </script>
 
 <!-- Ahrefs Web Analytics -->
@@ -30,43 +31,19 @@
 	import { createPageViewTracker } from "../utils/analyticsPageView.mjs";
 
 	const tracker = createPageViewTracker();
-	const GA_ID = "G-WBEHL329W9";
 	const w = window as Window & {
-		dataLayer?: unknown[];
-		gaInitialized?: boolean;
+		gtag?: (...args: unknown[]) => void;
 		tnAnalyticsBound?: boolean;
 	};
 
 	if (!w.tnAnalyticsBound) {
 		w.tnAnalyticsBound = true;
-		w.dataLayer = w.dataLayer || [];
-		function gtag(..._args: unknown[]) {
-			// gtag.js reads an Arguments object. A plain array is ignored.
-			w.dataLayer?.push(arguments);
-		}
-
-		function loadGA() {
-			if (w.gaInitialized) return;
-			const script = document.createElement("script");
-			script.async = true;
-			script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-			document.head.appendChild(script);
-			gtag("js", new Date());
-			gtag("config", GA_ID);
-			tracker.markInitialPageView(window.location.pathname);
-			w.gaInitialized = true;
-		}
-
-		if (document.readyState === "complete") {
-			loadGA();
-		} else {
-			window.addEventListener("load", loadGA);
-		}
+		tracker.markInitialPageView(window.location.pathname);
 
 		document.addEventListener("astro:page-load", () => {
 			const payload = tracker.onPageLoad(window.location.pathname);
-			if (!payload) return;
-			gtag("event", "page_view", {
+			if (!payload || typeof w.gtag !== "function") return;
+			w.gtag("event", "page_view", {
 				...payload,
 				page_location: window.location.href,
 				page_title: document.title,

@@ -158,6 +158,17 @@ test("every built page has a compact jpeg share image and correct twitter tags",
 				failures.push(`${label} ${tag.key} uses ${tag.attr}`);
 			}
 		}
+		if (!html.includes("G-G0PBB91Q24")) {
+			failures.push(`${label} missing GA4 id G-G0PBB91Q24`);
+		}
+		const retiredGa = ["G-WBEHL", "329W9"].join("");
+		const retiredGtm = ["GTM-", "TCPCLWKL"].join("");
+		if (html.includes(retiredGa) || html.includes(retiredGtm)) {
+			failures.push(`${label} still has an old analytics id`);
+		}
+		if (html.includes("gtm.js?id=")) {
+			failures.push(`${label} still loads Google Tag Manager`);
+		}
 	}
 	assert.deepEqual(failures, []);
 });
