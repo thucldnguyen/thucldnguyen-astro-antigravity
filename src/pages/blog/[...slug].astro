@@ -1,6 +1,8 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import BlogPost from "../../layouts/BlogPost.astro";
+import AuthorCard from "../../components/AuthorCard.astro";
+import NewsletterSignup from "../../components/NewsletterSignup.astro";
 import { blogSlug } from "../../utils/publishedUrls";
 
 export async function getStaticPaths() {
@@ -22,4 +24,6 @@ import BlogImage from "../../components/BlogImage.astro";
 
 <BlogPost {...post.data} body={post.body}>
 	<Content components={{ img: BlogImage }} />
+	<AuthorCard />
+	<NewsletterSignup />
 </BlogPost>
