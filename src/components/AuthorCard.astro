@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import avatar from "../assets/ava3.jpg";
+
+const linkedInUrl = "https://linkedin.com/in/thucldnguyen";
+const xUrl = "https://x.com/thucldnguyen";
+---
+
+<aside
+	id="post-author-card"
+	aria-label="About the author"
+	class="not-prose mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8 dark:border-slate-700 dark:bg-slate-800/50"
+>
+	<div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+		<Image
+			src={avatar}
+			alt="Thuc Nguyen"
+			width={192}
+			height={192}
+			widths={[96, 192]}
+			sizes="96px"
+			loading="lazy"
+			decoding="async"
+			class="no-lightbox h-24 w-24 shrink-0 rounded-full object-cover shadow-sm ring-1 ring-slate-200 dark:ring-slate-700"
+		/>
+		<div class="min-w-0">
+			<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+				Thuc Nguyen
+			</h2>
+			<p class="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+				AI-first Senior Product Manager at Axon. I write about AI product
+				management, public safety tech, and being a dad of two.
+			</p>
+			<ul class="mt-4 flex flex-wrap gap-2">
+				<li>
+					<a
+						href="/about/"
+						class="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-violet-700 hover:bg-violet-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 dark:text-violet-300 dark:hover:bg-violet-500/15"
+					>
+						About
+					</a>
+				</li>
+				<li>
+					<a
+						href={linkedInUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-violet-700 hover:bg-violet-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 dark:text-violet-300 dark:hover:bg-violet-500/15"
+					>
+						LinkedIn
+						<span class="sr-only"> (opens in a new tab)</span>
+					</a>
+				</li>
+				<li>
+					<a
+						href={xUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-violet-700 hover:bg-violet-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 dark:text-violet-300 dark:hover:bg-violet-500/15"
+					>
+						X
+						<span class="sr-only"> (opens in a new tab)</span>
+					</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</aside>
+
+<style>
+	/* Article images use `.prose img { rounded-2xl }`, which beats `rounded-full`. */
+	:global(#post-author-card img) {
+		border-radius: 9999px;
+		border: 0;
+		box-shadow: 0 1px 2px rgb(15 23 42 / 0.12);
+	}
+</style>

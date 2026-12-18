@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+// Loaded here so `npm run build` runs these cases without editing package.json
+// (that script line is also changed on the open share-image pull request).
+import './post-end-matter.test.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const { outputFiles } = await build({
