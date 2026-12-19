@@ -199,6 +199,67 @@ test("blog index eager-loads the first card and post heroes do not preload origi
 	assert.doesNotMatch(thought, /\/images\/thoughts\/2026-02-14-portfolio-beat-resume\/image\.png/);
 });
 
+function headerValues(toml, path) {
+	const escaped = path.replaceAll("/", "\\/").replaceAll("*", "\\*");
+	const match = toml.match(
+		new RegExp(
+			`\\[\\[headers\\]\\]\\s+for = "${escaped}"\\s+\\[headers\\.values\\]([^\\[]*)`,
+		),
+	);
+	assert.ok(match, `missing [[headers]] block for ${path}`);
+	const values = {};
+	for (const line of match[1].split("\n")) {
+		const kv = line.match(/^\s+([A-Za-z0-9-]+)\s*=\s*"(.*)"\s*$/);
+		if (kv) values[kv[1]] = kv[2];
+	}
+	return values;
+}
+
+test("static responses declare baseline security headers and no CSP", async () => {
+	const toml = await readFile(resolve(root, "netlify.toml"), "utf8");
+	const headers = headerValues(toml, "/*");
+	assert.equal(headers["Cache-Control"], "public, max-age=0, must-revalidate");
+	assert.equal(headers["X-Content-Type-Options"], "nosniff");
+	assert.equal(headers["Referrer-Policy"], "strict-origin-when-cross-origin");
+	assert.equal(headers["X-Frame-Options"], "SAMEORIGIN");
+	assert.equal(
+		headers["Permissions-Policy"],
+		[
+			"camera=()",
+			"microphone=()",
+			"geolocation=()",
+			"payment=()",
+			"usb=()",
+			"bluetooth=()",
+			"hid=()",
+			"serial=()",
+			"midi=()",
+			"magnetometer=()",
+			"display-capture=()",
+			"xr-spatial-tracking=()",
+			"ambient-light-sensor=()",
+			"screen-wake-lock=()",
+			"idle-detection=()",
+			"clipboard-read=()",
+		].join(", "),
+	);
+	assert.equal(headers["Content-Security-Policy"], undefined);
+	assert.doesNotMatch(toml, /^\s*Content-Security-Policy\s*=/im);
+});
+
+test("blog index title is distinct from the site title", async () => {
+	const src = await readFile(resolve(root, "src/pages/blog/index.astro"), "utf8");
+	assert.match(src, /title=\{`Blog \| \$\{SITE_TITLE\}`\}/);
+	assert.doesNotMatch(src, /title=\{SITE_TITLE\}/);
+});
+
+test("built blog index title and social titles name the blog", async () => {
+	const blog = await readFile(resolve(root, "dist/blog/index.html"), "utf8");
+	assert.match(blog, /<title>Blog \| Thuc Nguyen<\/title>/);
+	assert.match(blog, /property="og:title" content="Blog \| Thuc Nguyen"/);
+	assert.match(blog, /name="twitter:title" content="Blog \| Thuc Nguyen"/);
+});
+
 test("homepage headings start at h1 and the dismiss control has a name", async () => {
 	const home = await readFile(resolve(root, "dist/index.html"), "utf8");
 	const headings = [...home.matchAll(/<h([1-6])\b/g)].map((match) => Number(match[1]));
