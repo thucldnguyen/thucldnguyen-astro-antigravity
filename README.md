@@ -90,7 +90,7 @@ featured: true
 ---
 ```
 
-In Keystatic, turn on the **Featured** checkbox for that blog post. Leave it off, or set `featured: false`, to remove the post from Featured writings. Both sections use the same blog collection as the blog index. This site does not hide future-dated posts or filenames that start with `_`.
+In Keystatic, turn on the **Featured** checkbox for that blog post. Leave it off, or set `featured: false`, to remove the post from Featured writings. Both sections use the same published blog entries as the blog index, tags, RSS, and raw Markdown endpoints (`/blog/<slug>.md`). Set `draft: true` to hide a post from those surfaces. This site does not hide future-dated posts or filenames that start with `_`.
 
 ## 📝 Available Commands
 

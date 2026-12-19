@@ -8,8 +8,9 @@ import { getCollection } from "astro:content";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
 
 import { groupByTag } from "../../utils/tags";
+import { isPublishedBlogPost } from "../../utils/publishedUrls";
 
-const allPosts = await getCollection("blog");
+const allPosts = (await getCollection("blog")).filter(isPublishedBlogPost);
 // Tags that differ only by case, spaces or hyphens are merged into one entry.
 const allTags = groupByTag(allPosts, (post) => post.data.tags).map((group) => ({
     label: group.label,

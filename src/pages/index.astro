@@ -16,9 +16,12 @@ import JsonLd from "../components/JsonLd.astro";
 import AnimateOnScroll from "../components/AnimateOnScroll.astro";
 import AnalyticsScripts from "../components/AnalyticsScripts.astro";
 import { selectHomepagePosts } from "../utils/homepagePosts";
+import { isPublishedBlogPost } from "../utils/publishedUrls";
 
 // Same published collection as the blog index, tags, related posts, and RSS.
-const { featured, latest } = selectHomepagePosts(await getCollection("blog"));
+const { featured, latest } = selectHomepagePosts(
+	(await getCollection("blog")).filter(isPublishedBlogPost),
+);
 const avatar = await getImage({
     src: ava3,
     width: 320,

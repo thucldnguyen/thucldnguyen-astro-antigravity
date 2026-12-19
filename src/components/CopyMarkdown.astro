@@ -1,0 +1,59 @@
+---
+interface Props {
+	path: string;
+}
+
+const { path } = Astro.props;
+---
+
+<div class="flex flex-wrap items-center gap-3 text-sm">
+	<button
+		type="button"
+		data-copy-markdown={path}
+		class="rounded-full bg-slate-100 px-3 py-1.5 font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 dark:bg-slate-800 dark:text-slate-300 dark:hover:text-white dark:focus-visible:outline-slate-500"
+	>
+		Copy as Markdown
+	</button>
+	<a
+		href={path}
+		class="text-slate-500 underline-offset-4 hover:text-slate-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 dark:text-slate-400 dark:hover:text-slate-200 dark:focus-visible:outline-slate-500"
+	>
+		View Markdown
+	</a>
+	<span class="sr-only" aria-live="polite" data-copy-markdown-status></span>
+</div>
+
+<script>
+	const LABEL = "Copy as Markdown";
+
+	function bindCopyMarkdown(root: ParentNode) {
+		const buttons = root.querySelectorAll("[data-copy-markdown]");
+		for (const node of buttons) {
+			if (!(node instanceof HTMLButtonElement)) continue;
+			if (node.dataset.copyBound === "true") continue;
+			node.dataset.copyBound = "true";
+			node.addEventListener("click", async () => {
+				const url = node.dataset.copyMarkdown;
+				const status = node.parentElement?.querySelector("[data-copy-markdown-status]");
+				if (!url) return;
+				try {
+					const response = await fetch(url);
+					if (!response.ok) throw new Error(String(response.status));
+					await navigator.clipboard.writeText(await response.text());
+					node.textContent = "Copied";
+					if (status) status.textContent = "Copied Markdown";
+				} catch {
+					node.textContent = "Copy failed";
+					if (status) status.textContent = "Could not copy Markdown";
+				}
+				window.setTimeout(() => {
+					node.textContent = LABEL;
+					if (status) status.textContent = "";
+				}, 2000);
+			});
+		}
+	}
+
+	bindCopyMarkdown(document);
+	document.addEventListener("astro:page-load", () => bindCopyMarkdown(document));
+</script>

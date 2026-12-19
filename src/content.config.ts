@@ -23,6 +23,8 @@ const blog = defineCollection({
 			tags: z.array(z.string()).optional(),
 			slug: z.string().optional(),
 			template: z.string().optional(),
+			// Unpublished. Hidden from pages, RSS, and raw Markdown.
+			draft: z.boolean().optional(),
 		}),
 });
 

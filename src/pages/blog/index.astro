@@ -8,8 +8,9 @@ import Header from "../../components/Header.astro";
 import PostCard from "../../components/PostCard.astro";
 import AnalyticsScripts from "../../components/AnalyticsScripts.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
+import { isPublishedBlogPost } from "../../utils/publishedUrls";
 
-const posts = (await getCollection("blog")).sort(
+const posts = (await getCollection("blog")).filter(isPublishedBlogPost).sort(
 	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 ---
