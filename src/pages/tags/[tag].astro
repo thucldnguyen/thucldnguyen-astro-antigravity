@@ -7,9 +7,10 @@ import AnalyticsScripts from "../../components/AnalyticsScripts.astro";
 import { getCollection } from "astro:content";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
 import { groupByTag } from "../../utils/tags";
+import { isPublishedBlogPost } from "../../utils/publishedUrls";
 
 export async function getStaticPaths() {
-    const allPosts = await getCollection("blog");
+    const allPosts = (await getCollection("blog")).filter(isPublishedBlogPost);
 
     // One page per tag slug (lowercase, hyphenated). Variants that differ only
     // by case, spaces or hyphens ("AI"/"ai", "Public Safety"/"public-safety")

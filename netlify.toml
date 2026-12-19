@@ -56,6 +56,26 @@
     Cache-Control = "public, max-age=86400"
     Content-Type = "text/plain; charset=utf-8"
 
+# Raw Markdown for readers and AI tools. Netlify * matches one path segment,
+# so /blog/post.md and /blog/section/post.md are separate rules.
+[[headers]]
+  for = "/blog/*.md"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Type = "text/markdown; charset=utf-8"
+
+[[headers]]
+  for = "/blog/*/*.md"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Type = "text/markdown; charset=utf-8"
+
+[[headers]]
+  for = "/thoughts/*.md"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Type = "text/markdown; charset=utf-8"
+
 # Paths from the previous site that Search Console still reports.
 # The posts now live under /blog/. The old author archive is the about page.
 [[redirects]]

@@ -12,7 +12,8 @@
     "test:e2e:headless": "node scripts/run-e2e.mjs --mode headless",
     "test:e2e:distributed": "node scripts/run-e2e.mjs --instances 3",
     "check:urls": "node scripts/check-published-urls.mjs",
-    "postbuild": "npm run test:comments && npm run test:homepage && npm run check:urls",
+    "test:markdown": "node --experimental-strip-types --test tests/markdown-export.test.ts",
+    "postbuild": "npm run test:comments && npm run test:homepage && npm run test:markdown && node --experimental-strip-types --test tests/markdown-build.test.ts && npm run check:urls",
     "test:comments": "node --test tests/comments-privacy.test.mjs tests/audit-fixes.test.mjs",
     "test:homepage": "node --experimental-strip-types --test tests/homepage-posts.test.ts"
   },

@@ -2,10 +2,10 @@
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import BlogPost from "../../layouts/BlogPost.astro";
 import AuthorCard from "../../components/AuthorCard.astro";
-import { blogSlug } from "../../utils/publishedUrls";
+import { blogSlug, isPublishedBlogPost } from "../../utils/publishedUrls";
 
 export async function getStaticPaths() {
-	const posts = await getCollection("blog");
+	const posts = (await getCollection("blog")).filter(isPublishedBlogPost);
 	return posts.map((post) => ({
 		params: {
 			slug: blogSlug(post),

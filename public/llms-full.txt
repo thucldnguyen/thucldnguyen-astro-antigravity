@@ -32,6 +32,7 @@ Before Axon, he was a Product Manager at LogiGear for a test automation platform
 - LinkedIn: https://linkedin.com/in/thucldnguyen
 - X: https://x.com/thucldnguyen
 - GitHub: https://github.com/thucldnguyen
+- Article Markdown: published posts at https://thucldnguyen.com/blog/<slug>.md (for example https://thucldnguyen.com/blog/ai-first-pm.md)
 
 ---
 
