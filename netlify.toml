@@ -7,11 +7,23 @@
 [images]
   remote_images = []
 
-# Default: short cache for HTML pages (later rules override for specific paths)
+# Default: short cache for HTML pages (later rules override for specific paths).
+# Security headers apply to every static file. Netlify adds HSTS itself.
+# Permissions-Policy turns off hardware, payment, and clipboard-read features
+# this site does not use. Autoplay, accelerometer, gyroscope, encrypted-media,
+# picture-in-picture, fullscreen, clipboard-write, and web-share stay at the
+# browser default: the Cypress post embeds YouTube, GeoGuru plays audio, and
+# the share button uses Web Share with a clipboard-write fallback.
+# No Content-Security-Policy here. Inline scripts plus GA4, Ahrefs, and
+# Web3Forms need a policy Thuc chooses.
 [[headers]]
   for = "/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), hid=(), serial=(), midi=(), magnetometer=(), display-capture=(), xr-spatial-tracking=(), ambient-light-sensor=(), screen-wake-lock=(), idle-detection=(), clipboard-read=()"
 
 # Long-lived cache for hashed static assets (immutable)
 [[headers]]
