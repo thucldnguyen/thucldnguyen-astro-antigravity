@@ -62,6 +62,13 @@
     Cache-Control = "public, max-age=86400"
     Content-Type = "text/plain; charset=utf-8"
 
+# Feed readers import this file. .opml is not a default Netlify media type,
+# and X-Content-Type-Options: nosniff means the browser will not guess.
+[[headers]]
+  for = "/blogroll.opml"
+  [headers.values]
+    Content-Type = "text/x-opml; charset=utf-8"
+
 # Paths from the previous site that Search Console still reports.
 # The posts now live under /blog/. The old author archive is the about page.
 [[redirects]]
