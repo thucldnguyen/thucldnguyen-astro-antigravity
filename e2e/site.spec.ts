@@ -86,7 +86,7 @@ test.describe('personal site e2e', () => {
   test('happy path: visitors can play geoguru through both levels', async ({ page, checkpoint }) => {
     test.setTimeout(150_000);
 
-    await page.goto('/game');
+    await page.goto('/game/geoguru');
     await expect(page.getByRole('heading', { name: 'GeoGuru' })).toBeVisible();
     await expect(page.locator('#start-btn')).toBeVisible();
     await checkpoint('geoguru-intro');
