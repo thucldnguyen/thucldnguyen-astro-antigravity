@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="356" viewBox="0 0 270 89">
+<defs>
+<pattern id="cloth" width="16" height="16" patternUnits="userSpaceOnUse">
+<rect width="16" height="16" fill="#fff2cb"/>
+<path d="M4 0v16M0 4h16" stroke="#e95f56" stroke-width="8" opacity=".42"/>
+</pattern>
+<linearGradient id="silk" x2="0" y2="1">
+<stop stop-color="#fffbd1" stop-opacity=".42"/><stop offset=".6" stop-color="#ffeaae" stop-opacity=".05"/><stop offset="1" stop-color="#a33425" stop-opacity=".3"/>
+</linearGradient></defs>
+<path d="M20 9H250Q258 9 259 19L269 76Q271 86 256 86H15Q0 86 2 76L11 19Q12 9 20 9" fill="#573e24" opacity=".35"/>
+<path id="base" d="M22 5H248Q256 5 257 15L267 72Q269 82 255 82H15Q1 82 3 72L13 15Q14 5 22 5Z" fill="url(#cloth)" stroke="#963c2c" stroke-width="2"/>
+<path d="M22 6H248Q255 6 256 15L266 72Q268 81 255 81H15Q2 81 4 72L14 15Q15 6 22 6Z" fill="url(#silk)" stroke="#fff0ad" stroke-width="2"/>
+<path d="M23 10H247Q251 10 252 16L261 71Q262 77 254 77H16Q8 77 9 71L18 16Q19 10 23 10Z" stroke="#cf5343" stroke-dasharray="3 2" fill="none"/>
+</svg>

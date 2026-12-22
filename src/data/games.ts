@@ -31,12 +31,12 @@ export const games: GameListing[] = [
     },
     {
         slug: "mira-adventures",
-        title: "Mira Magical Adventures",
+        title: "Mira’s Magical Adventures",
         description:
-            "Help Mira find three lost rabbits and bring them home. A Vietnamese adventure game for children.",
+            "Help Mira bring three lost rabbits home, then find and count carrots for their picnic. A Vietnamese adventure for children.",
         href: "/game/mira-adventures/",
         image: miraAdventuresImg,
-        imageAlt: "Mira, Chief Labrador, and three rabbits on a meadow",
+        imageAlt: "Mira and Chief Labrador join the rabbit family for a carrot picnic",
         published: true,
     },
 ];
