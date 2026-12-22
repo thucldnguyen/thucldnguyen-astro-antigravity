@@ -12,10 +12,11 @@
     "test:e2e:headless": "node scripts/run-e2e.mjs --mode headless",
     "test:e2e:distributed": "node scripts/run-e2e.mjs --instances 3",
     "check:urls": "node scripts/check-published-urls.mjs",
-    "postbuild": "npm run test:comments && npm run test:homepage && npm run test:search && npm run check:urls",
+    "postbuild": "npm run test:comments && npm run test:homepage && npm run test:search && npm run test:blogroll && npm run check:urls",
     "test:comments": "node --test tests/comments-privacy.test.mjs tests/audit-fixes.test.mjs",
     "test:homepage": "node --experimental-strip-types --test tests/homepage-posts.test.ts",
-    "test:search": "node --experimental-strip-types --test tests/search.test.ts tests/search-index-build.test.ts"
+    "test:search": "node --experimental-strip-types --test tests/search.test.ts tests/search-index-build.test.ts",
+    "test:blogroll": "node --experimental-strip-types --test tests/blogroll.test.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
