@@ -18,7 +18,7 @@ test("documented builds stay newest first even if the source list is reversed", 
 	const listed = listProjects([...projects].reverse());
 	assert.deepEqual(
 		listed.map((project) => project.id),
-		["mira-cartoon-studio", "rio-farm", "geoguru", "bug-triage-agent"],
+		["rio-farm", "mira-cartoon-studio", "geoguru", "bug-triage-agent"],
 	);
 	const dates = listed.map((project) => project.date);
 	assert.deepEqual(
@@ -51,16 +51,20 @@ test("Mira Cartoon Studio uses only the cartoon-studio post", () => {
 	]);
 });
 
-test("riofarm.vn keeps the live site URL stated in the OpenClaw post", () => {
+test("Rio Farm keeps the live site and the repo stated in the later post", () => {
 	const project = byId("rio-farm");
-	assert.equal(project.name, "riofarm.vn");
-	assert.equal(project.date, "2026-02-19");
-	assert.equal(project.dateLabel, "Feb 16–19, 2026");
+	assert.equal(project.name, "Rio Farm");
+	assert.equal(project.date, "2026-12-20");
+	assert.equal(project.dateLabel, "Dec 20, 2026");
 	assert.equal(
 		project.summary,
-		"My sister-in-law's macadamia farm site in Lâm Hà. I rebuilt it from Gatsby to Astro 5 in four days from Telegram: nine products, twelve blog posts, and a working cart.",
+		"My sister-in-law's macadamia farm site in Lâm Hà. In February I rebuilt riofarm.vn from Gatsby to Astro 5 in four days from Telegram. A later write-up covers the redesign, language switcher, and checkout fixes.",
 	);
 	assert.deepEqual(project.posts, [
+		{
+			href: "/blog/6-3-astra-gpt-dot-rio-farm/",
+			label: "6.3 Astra Had the Eye. GPT Dot Shipped the Website.",
+		},
 		{
 			href: "/blog/openclaw-riofarm-demo/",
 			label:
@@ -71,8 +75,12 @@ test("riofarm.vn keeps the live site URL stated in the OpenClaw post", () => {
 		href: "https://riofarm.vn",
 		label: "riofarm.vn",
 	});
-	assert.equal(project.repo, undefined);
+	assert.deepEqual(project.repo, {
+		href: "https://github.com/thucldnguyen/Riofarm-astro",
+		label: "Riofarm-astro",
+	});
 	assert.deepEqual(project.sources, [
+		"src/content/blog/2026-12-20-6-3-astra-gpt-dot-rio-farm.md",
 		"src/content/blog/2026-02-18-openclaw-riofarm-demo.mdx",
 	]);
 });
@@ -93,13 +101,13 @@ test("GeoGuru links to the launch post and the on-site game", () => {
 		},
 	]);
 	assert.deepEqual(project.url, {
-		href: "/game/",
+		href: "/game/geoguru/",
 		label: "Play GeoGuru",
 	});
 	assert.equal(project.repo, undefined);
 	assert.deepEqual(project.sources, [
 		"src/content/blog/2026-02-02-launching-geoguru.mdx",
-		"src/pages/game/index.astro",
+		"src/pages/game/geoguru/index.astro",
 	]);
 });
 
@@ -185,8 +193,8 @@ test("the built /projects/ page has the title, social metadata, nav, and cards",
 	const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
 	assert.match(main, /<h1[^>]*>\s*Projects\s*<\/h1>/);
 	const order = [
+		"Rio Farm",
 		"Mira Cartoon Studio",
-		"riofarm.vn",
 		"GeoGuru",
 		"Bug Triage Agent",
 	];
@@ -197,12 +205,14 @@ test("the built /projects/ page has the title, social metadata, nav, and cards",
 		previous = index;
 	}
 	assert.match(main, /href="\/blog\/ai-cartoon-studio-for-my-daughter\/"/);
+	assert.match(main, /href="\/blog\/6-3-astra-gpt-dot-rio-farm\/"/);
 	assert.match(main, /href="\/blog\/openclaw-riofarm-demo\/"/);
 	assert.match(main, /href="https:\/\/riofarm\.vn"/);
+	assert.match(main, /href="https:\/\/github\.com\/thucldnguyen\/Riofarm-astro"/);
 	assert.match(main, /href="\/blog\/launching-geoguru\/"/);
-	assert.match(main, /href="\/game\/"/);
+	assert.match(main, /href="\/game\/geoguru\/"/);
 	assert.match(main, /href="\/blog\/ai-first-pm\/"/);
-	assert.doesNotMatch(main, /github\.com/);
+	assert.doesNotMatch(main, /github\.com\/thucldnguyen"/);
 	assert.doesNotMatch(main, /Mirror Cartoon Studio/);
 
 	const indexXml = await readFile(resolve("dist/sitemap-index.xml"), "utf8");

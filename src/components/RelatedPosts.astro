@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import PostCard from "./PostCard.astro";
 import { blogSlug } from "../utils/publishedUrls";
+import { isPublishedBlogPost } from "../utils/searchIndex";
 import { slugifyTag } from "../utils/tags";
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
 const { currentSlug, tags } = Astro.props;
 
 // 1. Get all blog posts
-const allPosts = await getCollection("blog");
+const allPosts = (await getCollection("blog")).filter(isPublishedBlogPost);
 
 const otherPosts = allPosts.filter((post) => blogSlug(post) !== currentSlug);
 const currentTags = new Set(tags.map(slugifyTag).filter(Boolean));

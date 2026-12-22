@@ -1,0 +1,66 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import AnalyticsScripts from "../components/AnalyticsScripts.astro";
+import { SITE_TITLE } from "../consts";
+
+const query = Astro.url.searchParams.get("q") ?? "";
+const pageTitle = "Search";
+const pageDescription = "Search published blog posts and thoughts on Thuc Nguyen's site.";
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+	<head>
+		<BaseHead title={`${pageTitle} | ${SITE_TITLE}`} description={pageDescription} />
+	</head>
+	<body
+		class="bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100"
+	>
+		<Header />
+		<main id="search-page" class="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+			<h1 class="mb-3 text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+				Search
+			</h1>
+			<p class="mb-8 text-lg text-slate-600 dark:text-slate-400">
+				Published blog posts and thoughts. From any other page, use the search icon or press Ctrl K or ⌘K.
+			</p>
+			<form action="/search/" method="get" role="search">
+				<label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" for="page-search-input">
+					Search
+				</label>
+				<input
+					id="page-search-input"
+					name="q"
+					type="search"
+					value={query}
+					enterkeyhint="search"
+					placeholder="Try a title, tag, or phrase"
+					autocomplete="off"
+					autocapitalize="off"
+					spellcheck="false"
+					aria-autocomplete="list"
+					aria-controls="page-search-results"
+					class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 outline-none ring-violet-500 placeholder:text-slate-400 focus:ring-2 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500"
+				/>
+			</form>
+			<p id="page-search-status" class="mt-4 text-sm text-slate-500 dark:text-slate-400" role="status" aria-live="polite">
+			</p>
+			<div
+				id="page-search-results"
+				role="listbox"
+				aria-label="Search results"
+				class="mt-2"
+			>
+			</div>
+			<noscript>
+				<p class="mt-6 text-slate-600 dark:text-slate-300">
+					Search runs in your browser and needs JavaScript.
+				</p>
+			</noscript>
+		</main>
+		<Footer />
+		<AnalyticsScripts />
+	</body>
+</html>

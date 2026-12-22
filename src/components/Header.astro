@@ -3,21 +3,22 @@ import { SITE_TITLE } from "../consts";
 import HeaderLink from "./HeaderLink.astro";
 import ThemeIcon from "./ThemeIcon.astro";
 import LiquidBackground from "./LiquidBackground.astro";
+import SearchDialog from "./SearchDialog.astro";
 ---
 
 <header class="glass-header">
 	<nav
 		class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
 	>
-		<div class="text-2xl font-bold tracking-tight">
+		<div class="shrink-0 text-2xl font-bold tracking-tight">
 			<a
 				href="/"
-				class="text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400 transition-colors flex items-center gap-2"
+				class="whitespace-nowrap text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400 transition-colors flex items-center gap-2"
 			>
 				{SITE_TITLE}
 			</a>
 		</div>
-		<div class="hidden md:flex gap-8 text-sm font-medium">
+		<div class="hidden md:flex gap-4 text-sm font-medium lg:gap-8">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog/">Blog</HeaderLink>
 			<HeaderLink href="/tags/">Tags</HeaderLink>
@@ -27,7 +28,37 @@ import LiquidBackground from "./LiquidBackground.astro";
 			<HeaderLink href="/about/">About</HeaderLink>
 			<HeaderLink href="/contact/">Contact</HeaderLink>
 		</div>
-		<div class="flex items-center gap-4">
+		<div class="flex shrink-0 items-center gap-2 sm:gap-4">
+			<a
+				href="/search/"
+				id="search-open"
+				class="inline-flex items-center gap-1.5 rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 max-[389px]:hidden dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+				aria-label="Search posts and thoughts"
+				aria-keyshortcuts="Control+K Meta+K"
+				aria-expanded="false"
+				aria-controls="search-dialog"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					fill="none"
+					viewBox="0 0 24 24"
+					stroke-width="1.5"
+					stroke="currentColor"
+					class="h-5 w-5"
+					aria-hidden="true"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+					></path>
+				</svg>
+				<kbd
+					id="search-kbd"
+					class="hidden rounded border border-slate-200 px-1.5 py-0.5 text-[10px] font-medium leading-none text-slate-400 lg:inline dark:border-slate-700 dark:text-slate-500"
+					>⌘K</kbd
+				>
+			</a>
 			<a
 				href="https://github.com/thucldnguyen"
 				target="_blank"
@@ -88,6 +119,13 @@ import LiquidBackground from "./LiquidBackground.astro";
 	<nav
 		class="flex flex-col items-center gap-8 text-2xl font-bold tracking-tight z-10"
 	>
+		<button
+			type="button"
+			id="mobile-search-open"
+			class="text-slate-800 dark:text-slate-100 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
+		>
+			Search
+		</button>
 		<a
 			href="/"
 			class="mobile-link text-slate-800 dark:text-slate-100 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
@@ -201,7 +239,14 @@ import LiquidBackground from "./LiquidBackground.astro";
 	// Support View Transitions
 	document.addEventListener("astro:after-swap", setupMobileMenu);
 </script>
+<SearchDialog />
 <LiquidBackground />
 <style>
-	/* Custom styles can still go here if needed, but Tailwind handles most */
+	/* ThemeIcon adds its own left margin. Below the desktop nav, that extra
+	   gap plus the search button leaves too little room for the site name. */
+	@media (max-width: 767px) {
+		header :global(#theme-toggle) {
+			margin-left: 0;
+		}
+	}
 </style>

@@ -51,12 +51,16 @@ export const projects: Project[] = [
 	},
 	{
 		id: "rio-farm",
-		name: "riofarm.vn",
-		date: "2026-02-19",
-		dateLabel: "Feb 16–19, 2026",
+		name: "Rio Farm",
+		date: "2026-12-20",
+		dateLabel: "Dec 20, 2026",
 		summary:
-			"My sister-in-law's macadamia farm site in Lâm Hà. I rebuilt it from Gatsby to Astro 5 in four days from Telegram: nine products, twelve blog posts, and a working cart.",
+			"My sister-in-law's macadamia farm site in Lâm Hà. In February I rebuilt riofarm.vn from Gatsby to Astro 5 in four days from Telegram. A later write-up covers the redesign, language switcher, and checkout fixes.",
 		posts: [
+			{
+				href: "/blog/6-3-astra-gpt-dot-rio-farm/",
+				label: "6.3 Astra Had the Eye. GPT Dot Shipped the Website.",
+			},
 			{
 				href: "/blog/openclaw-riofarm-demo/",
 				label:
@@ -67,7 +71,14 @@ export const projects: Project[] = [
 			href: "https://riofarm.vn",
 			label: "riofarm.vn",
 		},
-		sources: ["src/content/blog/2026-02-18-openclaw-riofarm-demo.mdx"],
+		repo: {
+			href: "https://github.com/thucldnguyen/Riofarm-astro",
+			label: "Riofarm-astro",
+		},
+		sources: [
+			"src/content/blog/2026-12-20-6-3-astra-gpt-dot-rio-farm.md",
+			"src/content/blog/2026-02-18-openclaw-riofarm-demo.mdx",
+		],
 	},
 	{
 		id: "geoguru",
@@ -83,12 +94,12 @@ export const projects: Project[] = [
 			},
 		],
 		url: {
-			href: "/game/",
+			href: "/game/geoguru/",
 			label: "Play GeoGuru",
 		},
 		sources: [
 			"src/content/blog/2026-02-02-launching-geoguru.mdx",
-			"src/pages/game/index.astro",
+			"src/pages/game/geoguru/index.astro",
 		],
 	},
 	{

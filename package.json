@@ -12,30 +12,31 @@
     "test:e2e:headless": "node scripts/run-e2e.mjs --mode headless",
     "test:e2e:distributed": "node scripts/run-e2e.mjs --instances 3",
     "check:urls": "node scripts/check-published-urls.mjs",
-    "postbuild": "npm run test:comments && npm run test:homepage && npm run test:projects && npm run check:urls",
+    "postbuild": "npm run test:comments && npm run test:homepage && npm run test:projects && npm run test:search && npm run check:urls",
     "test:comments": "node --test tests/comments-privacy.test.mjs tests/audit-fixes.test.mjs",
     "test:homepage": "node --experimental-strip-types --test tests/homepage-posts.test.ts",
-    "test:projects": "node --experimental-strip-types --test tests/projects.test.ts"
+    "test:projects": "node --experimental-strip-types --test tests/projects.test.ts",
+    "test:search": "node --experimental-strip-types --test tests/search.test.ts tests/search-index-build.test.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdoc": "^2.1.6",
-    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/netlify": "^8.2.15",
     "@astrojs/react": "^7.1.10",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource/inter": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
     "@fontsource/playfair-display": "^5.3.1",
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.10",
-    "@netlify/blobs": "^11.1.12",
-    "@netlify/functions": "^6.1.2",
+    "@netlify/blobs": "^11.1.15",
+    "@netlify/functions": "^7.1.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "astro": "^7.5.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.6",
@@ -44,7 +45,11 @@
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/typography": "^0.5.19"
+  },
+  "overrides": {
+    "glob": "^14.0.9",
+    "tar": "^8.1.12"
   }
 }

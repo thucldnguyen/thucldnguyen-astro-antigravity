@@ -73,6 +73,16 @@ function isExternal(link: ProjectLink) {
 											{project.url.label}
 										</a>
 									)}
+									{project.repo && (
+										<a
+											href={project.repo.href}
+											class="text-violet-700 underline decoration-violet-300 underline-offset-4 hover:decoration-current dark:text-violet-300"
+											target="_blank"
+											rel="noopener noreferrer"
+										>
+											{project.repo.label}
+										</a>
+									)}
 								</div>
 							</article>
 						</li>
