@@ -1,5 +1,6 @@
 import type { ImageMetadata } from "astro";
 import geoGuruImg from "../assets/GeoGuru.png";
+import miraAdventuresImg from "../assets/MiraAdventures.jpg";
 
 export type GameListing = {
     slug: string;
@@ -15,9 +16,7 @@ export type GameListing = {
 /**
  * Games hub catalog. Add a new game here after its page exists under /game/<slug>/.
  *
- * Mira Magical Adventures is reserved at /game/mira-adventures/. Keep it
- * unpublished until src/pages/game/mira-adventures/index.astro and the game
- * files are in the repo, then set published: true and supply a share image.
+ * Mira Magical Adventures is served from public/game/mira-adventures/.
  */
 export const games: GameListing[] = [
     {
@@ -33,9 +32,12 @@ export const games: GameListing[] = [
     {
         slug: "mira-adventures",
         title: "Mira Magical Adventures",
-        description: "A magical adventure game.",
+        description:
+            "Help Mira find three lost rabbits and bring them home. A Vietnamese adventure game for children.",
         href: "/game/mira-adventures/",
-        published: false,
+        image: miraAdventuresImg,
+        imageAlt: "Mira, Chief Labrador, and three rabbits on a meadow",
+        published: true,
     },
 ];
 
