@@ -1,0 +1,85 @@
+---
+/**
+ * Search modal. Render this outside <header>: the header's backdrop-filter
+ * would otherwise trap position:fixed to the header box.
+ */
+---
+
+<div
+	id="search-dialog"
+	class="fixed inset-0 z-[120] flex items-start justify-center px-4 pt-[12vh]"
+	role="dialog"
+	aria-modal="true"
+	aria-labelledby="search-dialog-title"
+	hidden
+>
+	<button
+		type="button"
+		class="absolute inset-0 bg-slate-900/50 dark:bg-slate-950/70"
+		data-search-close
+		aria-label="Close search"
+		tabindex="-1"></button>
+	<div
+		class="relative z-10 flex max-h-[min(32rem,70vh)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95"
+	>
+		<div class="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+			<p id="search-dialog-title" class="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">
+				Search
+			</p>
+			<button
+				type="button"
+				class="rounded-md px-2 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+				data-search-close
+			>
+				Esc
+			</button>
+		</div>
+		<div class="px-4 py-3">
+			<label class="sr-only" for="search-input">Search blog posts and thoughts</label>
+			<input
+				id="search-input"
+				type="search"
+				enterkeyhint="search"
+				placeholder="Search blog posts and thoughts"
+				autocomplete="off"
+				autocapitalize="off"
+				spellcheck="false"
+				aria-autocomplete="list"
+				aria-controls="search-results"
+				class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none ring-violet-500 placeholder:text-slate-400 focus:ring-2 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500"
+			/>
+		</div>
+		<p id="search-status" class="sr-only" role="status" aria-live="polite"></p>
+		<div
+			id="search-results"
+			role="listbox"
+			aria-label="Search results"
+			class="min-h-0 flex-1 overflow-y-auto px-2 pb-2"
+		>
+		</div>
+		<p class="border-t border-slate-200 px-4 py-2 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+			↑↓ to move, Enter to open, Esc to close
+		</p>
+	</div>
+</div>
+
+<script>
+	import "../scripts/site-search.ts";
+</script>
+
+<style>
+	:global(html.search-lock) {
+		overflow: hidden;
+	}
+
+	:global(.search-result mark) {
+		border-radius: 0.15rem;
+		background: rgb(237 233 254);
+		color: inherit;
+		padding: 0 0.12em;
+	}
+
+	:global(.dark .search-result mark) {
+		background: rgb(91 33 182 / 0.55);
+	}
+</style>

@@ -2,9 +2,10 @@ import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { blogPath } from '../utils/publishedUrls';
+import { isPublishedBlogPost } from '../utils/searchIndex';
 
 export async function GET(context) {
-	const posts = (await getCollection('blog')).sort(
+	const posts = (await getCollection('blog')).filter(isPublishedBlogPost).sort(
 		(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 	);
 	return rss({
