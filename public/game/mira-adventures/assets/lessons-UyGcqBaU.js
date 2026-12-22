@@ -1,0 +1,1 @@
+var e=[[`Left`,`a12`,`left`],[`Right`,`a10`,`right`],[`Up`,`stone`,`forward`],[`Down`,`a11`,`backward`]];export{e as t};

@@ -68,7 +68,7 @@ export function cleanMarkdownBody(source: string): string {
 		const src = srcName ? imports.get(srcName) : undefined;
 		return src ? `![${alt}](${src})` : alt ? `![${alt}]` : "";
 	});
-	text = text.replace(/^[ \t]*<GameCTA\s*\/>[ \t]*$/gm, "[Play GeoGuru](/game/)");
+	text = text.replace(/^[ \t]*<GameCTA\s*\/>[ \t]*$/gm, "[Play GeoGuru](/game/geoguru/)");
 	text = text.replace(/^[ \t]*<\/?div\b[^>]*>[ \t]*$/gm, "");
 	return text.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }

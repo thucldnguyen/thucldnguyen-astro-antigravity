@@ -141,7 +141,7 @@ test("mdx imports and components become markdown", () => {
 	assert.doesNotMatch(markdown, /<BlogImage/);
 	assert.doesNotMatch(markdown, /<div/);
 	assert.match(markdown, /Hello\./);
-	assert.match(markdown, /\[Play GeoGuru\]\(\/game\/\)/);
+	assert.match(markdown, /\[Play GeoGuru\]\(\/game\/geoguru\/\)/);
 	assert.match(markdown, /^!\[A prompt\]\(\.\.\/\.\.\/assets\/chat-gap-analysis-1\.jpg\)$/m);
 });
 

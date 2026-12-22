@@ -49,6 +49,12 @@
   [headers.values]
     Cache-Control = "no-cache, no-store, must-revalidate"
 
+# Mira's worker lives under the game folder, never at /.
+[[headers]]
+  for = "/game/mira-adventures/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
 # Cache llms.txt files for 1 day
 [[headers]]
   for = "/llms*.txt"
@@ -113,6 +119,25 @@
 [[redirects]]
   from = "/sitemap.xml"
   to = "/sitemap-index.xml"
+  status = 301
+
+# Geo Guru moved from /game/ to /game/geoguru/. /game/ is now the games hub,
+# so those hub URLs stay in place. Keep a trailing-slash canonical for the game.
+[[redirects]]
+  from = "/game/geoguru"
+  to = "/game/geoguru/"
+  status = 301
+
+# Mira Magical Adventures is a static folder under /game/mira-adventures/.
+# Keep trailing slashes so relative assets and the parent page resolve.
+[[redirects]]
+  from = "/game/mira-adventures"
+  to = "/game/mira-adventures/"
+  status = 301
+
+[[redirects]]
+  from = "/game/mira-adventures/parent"
+  to = "/game/mira-adventures/parent/"
   status = 301
 
 

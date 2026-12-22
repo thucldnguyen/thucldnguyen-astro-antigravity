@@ -94,7 +94,7 @@ test("built markdown files match published posts and skip drafts", () => {
 	assert.match(ai, /Company Kickoff/);
 	const geo = readFileSync(path.join(dist, "blog/launching-geoguru.md"), "utf8");
 	assert.match(geo, /Thuan Ho/);
-	assert.match(geo, /\[Play GeoGuru\]\(\/game\/\)/);
+	assert.match(geo, /\[Play GeoGuru\]\(\/game\/geoguru\/\)/);
 	const openclaw = readFileSync(path.join(dist, "blog/openclaw-riofarm-demo.md"), "utf8");
 	assert.match(openclaw, /!\[The prompt: Thuc asks what info to add/);
 });

@@ -1,29 +1,70 @@
 ---
+import { Image } from "astro:assets";
 import BaseHead from "../../components/BaseHead.astro";
-import geoGuruImg from "../../assets/GeoGuru.png";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import AnalyticsScripts from "../../components/AnalyticsScripts.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
-import GameComponent from "../../components/GeoGuru/Game.astro";
+import { SITE_TITLE } from "../../consts";
+import { publishedGames } from "../../data/games";
 ---
 
 <!doctype html>
 <html lang="en" class="no-js">
     <head>
         <BaseHead
-            title={`GeoGuru - ${SITE_TITLE}`}
-            description="Test your geography knowledge!"
-            image={geoGuruImg}
-            imageAlt="GeoGuru"
+            title={`Games | ${SITE_TITLE}`}
+            description="Play games built by Thuc Nguyen."
         />
     </head>
     <body
         class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col"
     >
         <Header />
-        <main class="flex-1 flex flex-col items-center justify-center">
-            <GameComponent />
+        <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-1">
+            <section>
+                <div class="mb-12 text-center">
+                    <h1
+                        class="text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl mb-4"
+                    >
+                        Games
+                    </h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-400">
+                        Play games that live on this site.
+                    </p>
+                </div>
+                <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {
+                        publishedGames.map((game) => (
+                            <li>
+                                <article class="group relative flex flex-col h-full overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5">
+                                    {game.image && (
+                                        <div class="aspect-[3/2] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+                                            <Image
+                                                src={game.image}
+                                                alt={game.imageAlt || game.title}
+                                                width={720}
+                                                height={480}
+                                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                            />
+                                        </div>
+                                    )}
+                                    <div class="p-6 flex flex-col flex-1">
+                                        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2 transition-colors group-hover:text-primary">
+                                            <a href={game.href}>
+                                                <span class="absolute inset-0" />
+                                                {game.title}
+                                            </a>
+                                        </h2>
+                                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                                            {game.description}
+                                        </p>
+                                    </div>
+                                </article>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
         </main>
         <Footer />
         <AnalyticsScripts />

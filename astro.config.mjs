@@ -20,6 +20,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+      customPages: ['https://thucldnguyen.com/game/mira-adventures/'],
       filter: (page) => !page.endsWith(".md"),
     }),
     react(),
