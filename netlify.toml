@@ -95,6 +95,13 @@
   to = "/sitemap-index.xml"
   status = 301
 
+# Geo Guru moved from /game/ to /game/geoguru/. /game/ is now the games hub,
+# so those hub URLs stay in place. Keep a trailing-slash canonical for the game.
+[[redirects]]
+  from = "/game/geoguru"
+  to = "/game/geoguru/"
+  status = 301
+
 
 # Old tag URLs that contained spaces (e.g. /tags/Public%20Safety/ and the
 # /tags/public%20safety/ path Netlify lowercases it to) -> hyphenated slugs.
