@@ -15,8 +15,9 @@ interface HomepagePost {
  * Pick homepage sections from the site's published blog collection.
  *
  * Callers pass the same published entries the blog index lists.
- * `draft: true` is unpublished. Future dates and filenames that start with
- * `_` stay in both sections.
+ * Drafts are filtered out before this runs. There is no future-date filter,
+ * so both sections follow that same published set. Filenames that start with
+ * `_` stay public.
  *
  * Featured posts stay in Latest posts when they are among the newest entries.
  * Featuring a post highlights it; it does not remove it from the chronological list.

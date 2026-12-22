@@ -24,6 +24,11 @@ export default config({
             'Show this post in Featured writings on the homepage. The section lists at most the three newest featured posts.',
           defaultValue: false,
         }),
+        draft: fields.checkbox({
+          label: 'Draft',
+          description: 'Unpublished. Drafts are omitted from the site, search, and raw Markdown.',
+          defaultValue: false,
+        }),
         description: fields.text({ label: 'Description', multiline: true }),
         heroImage: fields.text({ label: 'Hero Image' }),
         featuredImage: fields.text({ label: 'Featured Image' }),

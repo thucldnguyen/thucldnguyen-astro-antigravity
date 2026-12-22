@@ -14,6 +14,8 @@ const blog = defineCollection({
 			date: z.coerce.date(),
 			// Hand-picked homepage highlight. Missing means not featured.
 			featured: z.boolean().default(false),
+			// Unpublished. Hidden from pages, RSS, search, and raw Markdown.
+			draft: z.boolean().optional().default(false),
 			pubDate: z.coerce.date().optional(),
 			updatedDate: z.coerce.date().optional(),
 			featuredImage: z.union([image(), z.string()]).optional(),
@@ -23,8 +25,6 @@ const blog = defineCollection({
 			tags: z.array(z.string()).optional(),
 			slug: z.string().optional(),
 			template: z.string().optional(),
-			// Unpublished. Hidden from pages, RSS, and raw Markdown.
-			draft: z.boolean().optional(),
 		}),
 });
 

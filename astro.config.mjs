@@ -21,7 +21,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       customPages: ['https://thucldnguyen.com/game/mira-adventures/'],
-      filter: (page) => !page.endsWith(".md"),
+      filter: (page) => !page.endsWith(".md") && !page.includes("search-index.json"),
     }),
     react(),
     markdoc(),
