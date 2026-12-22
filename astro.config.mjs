@@ -17,7 +17,15 @@ import keystatic from '@keystatic/astro';
 export default defineConfig({
   site: 'https://thucldnguyen.com',
   output: 'static', // Static by default, Keystatic routes handled by adapter
-  integrations: [mdx(), sitemap(), react(), markdoc(), keystatic()],
+  integrations: [
+    mdx(),
+    sitemap({
+      customPages: ['https://thucldnguyen.com/game/mira-adventures/'],
+    }),
+    react(),
+    markdoc(),
+    keystatic(),
+  ],
 
   markdown: {
     processor: unified({ rehypePlugins: [rehypeLazyImg] }),
