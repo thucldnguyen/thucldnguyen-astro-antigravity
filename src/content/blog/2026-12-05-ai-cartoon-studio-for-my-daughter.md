@@ -141,6 +141,10 @@ My first attempt at cut-out animation looked broken. The characters moved, but I
 
 It was horrifying. The result looked more like a character from a horror movie than the little superhero my daughter had designed. Definitely not something I wanted to show a three-year-old.
 
+![Six original Blender renders of Mira: full-body everyday and superhero designs, a side profile, and laughing, blinking and worried expressions](../../assets/ai-cartoon-studio-for-my-daughter/mira-blender-prototype-collage.webp)
+
+*The actual Blender experiments: everyday and superhero outfits, a side view, and three facial expressions.*
+
 I was chasing the wrong goal. I already had a visual style that worked. Why was I trying to rebuild Mira from scratch when all I wanted was to make her world come alive?
 
 After a few more experiments, I went back to a simpler approach: keep the illustrations I liked, animate selectively, and spend the effort on the moments that make the story engaging. I didn't need an elaborate 3D production pipeline or another expensive software license. I needed motion that served the story, without burning through my AI token budget every time I produced an episode.
