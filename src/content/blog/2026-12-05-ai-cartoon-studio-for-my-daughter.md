@@ -4,12 +4,18 @@ title: "I Built an AI Cartoon Studio for My 3-Year-Old. Generating Cartoons Was 
 slug: ai-cartoon-studio-for-my-daughter
 date: 2026-12-05
 pubDate: 2026-12-05
+updatedDate: 2026-12-23
 featured: true
 heroImage: ../../assets/ai-cartoon-studio-for-my-daughter/episode-5-lightning-strike.webp
 heroImageAlt: "Mira flies toward Linh Dương’s balloon and fires a bolt of lightning from her hammer."
 description: "I built a reusable AI cartoon production pipeline for my three-year-old daughter using ChatGPT, ElevenLabs, Codex, and Remotion. The hardest problems weren't technical. They were storytelling, consistency, and creative judgment."
 tags: ["AI", "Product Management", "Side Projects", "Fatherhood", "Creativity"]
 ---
+
+<aside class="not-prose my-8 rounded-xl border border-sky-200 bg-sky-50 px-5 py-4 text-sm leading-relaxed text-slate-800 dark:border-sky-900 dark:bg-slate-800 dark:text-slate-100" aria-label="Article update">
+  Originally published on <time datetime="2026-12-05">December 5, 2026</time>. Updated on <time datetime="2026-12-23">December 23, 2026</time> with my experiments in animating episode five.
+  <a class="block mt-2 font-semibold text-sky-800 underline dark:text-sky-300" href="#december-update">Jump to the December update and watch the new episode ↓</a>
+</aside>
 
 My toughest product critic is three years old.
 
@@ -124,3 +130,29 @@ AI makes it cheap enough to create something for an audience of one. For me, tha
 That's a pretty damn good use of AI.
 
 This is one of the projects in my [personal AI agents guide](/topics/personal-ai-agents/), alongside experiments with OpenClaw and managed assistants. I also wrote about [how GPT Dot drafted this post from a one-line ask](/blog/grok-bot-shopping-gpt-dot-blog/).
+
+---
+
+<h2 id="december-update" style="scroll-margin-top: 7rem;">December Update: From Still Images to Animation</h2>
+
+After seeing some incredible AI-animated videos on TikTok, I had high hopes for 6.3 Astra. I wanted to take episode five, *Mira and the Kidnapper*, beyond a series of beautiful still images and turn it into a cartoon with actual movement.
+
+My first attempt at cut-out animation looked broken. The characters moved, but I couldn't get past how sloppy the result looked. So I tried something more ambitious: asked Astra to build a 3D model of Mira in Blender.
+
+It was horrifying. The result looked more like a character from a horror movie than the little superhero my daughter had designed. Definitely not something I wanted to show a three-year-old.
+
+I was chasing the wrong goal. I already had a visual style that worked. Why was I trying to rebuild Mira from scratch when all I wanted was to make her world come alive?
+
+After a few more experiments, I went back to a simpler approach: keep the illustrations I liked, animate selectively, and spend the effort on the moments that make the story engaging. I didn't need an elaborate 3D production pipeline or another expensive software license. I needed motion that served the story, without burning through my AI token budget every time I produced an episode.
+
+The new version is far more engaging than the original slideshow. And it's a process I can see myself using again for episode six, seven, and beyond.
+
+**The lesson for me: more sophisticated technology is not necessarily a better creative tool.** I can use one of the most capable AI models I've ever tried and still arrive at a fairly simple solution. The freedom to experiment is wonderful, but knowing when to stop experimenting matters just as much.
+
+### Watch episode five (version 2)
+
+<div class="not-prose mx-auto my-8" style="width:100%;max-width:400px;aspect-ratio:9 / 16;">
+  <iframe src="https://www.tiktok.com/player/v1/7722339230047063316?autoplay=0" title="Mira and the Kidnapper, episode 5 version 2, animated cartoon" width="360" height="640" style="width:100%;height:100%;display:block;border:0;border-radius:12px;" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+[Watch on TikTok if the embedded video doesn't load](https://vt.tiktok.com/ZSG3acyH3/).
