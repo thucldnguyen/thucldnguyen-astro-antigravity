@@ -153,6 +153,10 @@ Even that simpler approach produced some AI slop. The bear and rabbit seemed to 
 
 I pointed out these problems to Astra in a single prompt. To my surprise, it understood what was physically wrong. It brought the two characters down to earth and gave them realistic shadows, paved an asphalt road under the car, and made the car drive away on all four wheels.
 
+![Two episode frames after the animation correction: the bear and rabbit standing on the ground with contact shadows circled in red, and the police car driving on an asphalt road](../../assets/ai-cartoon-studio-for-my-daughter/astra-spatial-reasoning-fixes.webp)
+
+*The corrected scenes: grounded characters with shadows, and a police car on a proper road.*
+
 That's what impressed me about 6.3 Astra. I could describe what looked wrong, and it figured out how to fix the scene. In my experience, its visual and spatial reasoning was better even than Opus 5.5. Despite that disastrous Blender experiment, I think Astra is a really good model. My only complaint is the cost.
 
 The new version is far more engaging than the original slideshow. And it's a process I can see myself using again for episode six, seven, and beyond.
