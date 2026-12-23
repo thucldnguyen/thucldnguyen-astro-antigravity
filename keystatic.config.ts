@@ -26,7 +26,7 @@ export default config({
         }),
         draft: fields.checkbox({
           label: 'Draft',
-          description: 'Unpublished. Drafts are omitted from the site and from search.',
+          description: 'Unpublished. Drafts are omitted from the site, search, and raw Markdown.',
           defaultValue: false,
         }),
         description: fields.text({ label: 'Description', multiline: true }),

@@ -1,8 +1,7 @@
 import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { blogPath } from '../utils/publishedUrls';
-import { isPublishedBlogPost } from '../utils/searchIndex';
+import { blogPath, isPublishedBlogPost } from '../utils/publishedUrls';
 
 export async function GET(context) {
 	const posts = (await getCollection('blog')).filter(isPublishedBlogPost).sort(

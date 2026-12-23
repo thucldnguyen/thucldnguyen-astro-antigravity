@@ -2,8 +2,7 @@
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import BlogPost from "../../layouts/BlogPost.astro";
 import AuthorCard from "../../components/AuthorCard.astro";
-import { blogSlug } from "../../utils/publishedUrls";
-import { isPublishedBlogPost } from "../../utils/searchIndex";
+import { blogSlug, isPublishedBlogPost } from "../../utils/publishedUrls";
 
 export async function getStaticPaths() {
 	const posts = (await getCollection("blog")).filter(isPublishedBlogPost);

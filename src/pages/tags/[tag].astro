@@ -7,7 +7,7 @@ import AnalyticsScripts from "../../components/AnalyticsScripts.astro";
 import { getCollection } from "astro:content";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
 import { groupByTag } from "../../utils/tags";
-import { isPublishedBlogPost } from "../../utils/searchIndex";
+import { isPublishedBlogPost } from "../../utils/publishedUrls";
 
 export async function getStaticPaths() {
     const allPosts = (await getCollection("blog")).filter(isPublishedBlogPost);
