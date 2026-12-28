@@ -19,9 +19,13 @@ tags: ["AI", "Fatherhood", "Side Projects", "Creativity"]
     .shot-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
-I wanted to make a 3D cartoon for my daughter. I had already [built an AI cartoon studio for her](/blog/ai-cartoon-studio-for-my-daughter/), and those episodes were beautiful illustrations with Vietnamese narration. I got curious about real 3D anyway. This is the story behind the cartoon I mentioned in [my weekly journal](/blog/christmas-eve-and-a-week-off/).
+Five days ago, in the [December update to my cartoon studio post](/blog/ai-cartoon-studio-for-my-daughter/#december-update), I wrote down a lesson: more sophisticated technology is not necessarily a better creative tool, and knowing when to stop experimenting matters just as much.
 
-The rules were mine, and they were strict. An old Intel MacBook. $0 extra spend. No rented computers, no AI video generators, and no manual work by me. The agents do every step. The episode is about 3.5 minutes and 60 shots, and the Vietnamese voiceover stays exactly as it was. The pictures have to follow the words, never the other way around.
+Apparently, I learned absolutely nothing.
+
+I wanted to make a 3D cartoon for my daughter anyway, and I spent the next few days building a full 3D pipeline. She wanted to fly, shoot lightning, and defeat a kidnapper, and soon her dad was spending his vacation on skeletal animation, physics engines, and automated visual checks. This is the story behind the cartoon I mentioned in [my weekly journal](/blog/christmas-eve-and-a-week-off/).
+
+The rules were mine, and they were strict. An old Intel MacBook. $0 extra spend beyond my existing AI subscriptions. No rented computers, no AI video generators, and no manual work by me: no hand animation or modeling, though I still did plenty of creative direction and QA. The episode is about 3.5 minutes and 60 shots, and the Vietnamese voiceover stays exactly as it was. The pictures have to follow the words, never the other way around.
 
 ## Stiff puppets, then horror
 
@@ -47,9 +51,9 @@ Even 6.3 Astra had an early character sheet I would call slop. Astra is still th
 
 *Three close-ups from an early 6.3 Astra character review. Not the finished cartoon, but Astra was the one that kept getting better.*
 
-## Floating animals and a shrinking police car
+## Floating animals, a shrinking police car, and medieval clothes
 
-The models weren't the only problem. The bear and the rabbit floated near the seesaw instead of sitting on it. A police car parked on someone's lawn slowly shrank and disappeared into oblivion. The police dog grabbed the headphones by the empty air in the middle.
+Some of these problems weren't new. In my [earlier illustrated animation experiments](/blog/ai-cartoon-studio-for-my-daughter/#december-update), the bear and the rabbit seemed to float above the ground, and a police car parked on the lawn slowly shrank and vanished instead of driving away. The 3D build had its own problems, like the police dog grabbing the headphones by the empty air in the middle.
 
 Then the characters started looking like they belonged in a medieval RPG. Everyone had the same body from a fantasy game, so everyone had a chubby belly and medieval clothes. Nobody moved their lips.
 
@@ -69,6 +73,8 @@ At one point I asked why it had to be so hard. I wasn't asking for Hollywood too
 
 That was the turning point. We stopped asking AI to sculpt a cute character from nothing, and started asking it to assemble what open-source game developers had already built. [Three.js](https://threejs.org/) gave us a real 3D world in code, which the AI could edit more easily than objects in Blender. KayKit gave us ready-made characters and moves. My daughter looked like a toy at first, but nobody was scared.
 
+I have no animation background, and Three.js, Rapier and KayKit already existed. What changed is that AI agents let an outsider like me put decades of game-dev community work together. I wonder how much expert knowledge in open source is now usable by people outside those specialties.
+
 Opus 5.6 deserves credit here. It helped design the architecture of this video production pipeline, found open-source libraries, and thoroughly tested them before proposing anything. I like that due diligence. The physics engine, [Rapier](https://rapier.rs/), was Opus 5.6's suggestion, and it dramatically improved the 3D world of this cartoon.
 
 There was a funny catch. With real weights, the heavier bear sank and stayed down, so there was no seesaw game. Physics follows weight, not the story. Our rule became: physics moves loose things, and we direct the characters.
@@ -79,11 +85,13 @@ There was a funny catch. With real weights, the heavier bear sank and stayed dow
 
 ## What finally worked
 
-After all of that, we got a roughly 3.5-minute 3D cartoon I'm genuinely proud of. It ran locally on my Mac, for $0 extra, and the voiceover was left untouched. The peak is the climax, when my daughter defeats the goat with her hammer and it explodes. It isn't a Pixar movie. There was a lot of human direction, looking, and complaining.
+After all of that, we got a roughly 3.5-minute 3D cartoon I'm genuinely proud of. It ran locally on my Mac, with no new spending, and the voiceover was left untouched. The peak is the climax, when my daughter strikes the goat's cannon with her hammer and the cannon explodes. It isn't a Pixar movie. There was a lot of human direction, looking, and complaining.
 
-Meanwhile I kept a parallel 2D pipeline, MotionStudio, improving the illustrated version of the same episode. The 3D approach looks richer and costs more effort. The 2D approach is easier to repeat. For the next episode, I'll let the two compete, for an audience of one little girl.
+The takeaway is simple. AI is bad at sculpting a cute face from nothing. It is good at assembling, adjusting, and directing parts that already exist. Taste was still my job: I could say "horrifying," "medieval," and "not cute enough," and that moved the project.
 
-The takeaway is simple. AI is bad at sculpting a cute face from nothing. It is good at assembling, adjusting, and directing parts that already exist. Taste was my job. I can't model or animate, but I could say "horrifying," "medieval," and "not cute enough," and that moved the project.
+Meanwhile I kept improving the illustrated version of the same episode in a parallel 2D pipeline, MotionStudio. So I now have two competing animation pipelines, one in 2D and one in 3D. For the next episode, I'll compare their cost, quality, and scalability before deciding which one to keep building on.
+
+Somehow, on vacation, I set up an R&D department, complete with competing technology stacks and a roadmap. My entire addressable market is one little girl, and she's a pretty demanding customer.
 
 ## Watch the 3D cartoon
 
