@@ -51,9 +51,17 @@ Opus 5.6 deserves credit here. It helped design the architecture of this video p
 
 There was a funny catch. With real weights, the heavier bear sank and stayed down, so there was no seesaw game. Physics follows weight, not the story. Our rule became: physics moves loose things, and we direct the characters.
 
-![Four clay-style facial expressions: happy, surprised, angry, and determined.](../../assets/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/neon-clay-character-sheet.webp)
+One version of my daughter had a head shaped like a pear. In another, I couldn't figure out where her chin had gone. By this point I'd have been delighted to borrow somebody else's physics engine. I was a little pickier about borrowing somebody else's daughter.
 
-*Four expressions from a later clay-style model, after we stopped sculpting from scratch and started assembling.*
+So we took the illustration I liked and studied her face from three angles. We measured how far apart her eyes sat, how much her nose stuck out in profile, even the width of her jaw at three different heights. That last one probably sounds excessive unless you've just been looking for a chin.
+
+Then we took that painstakingly modeled little smile off her face.
+
+We replaced it with a mouth we could animate. Rhubarb Lip Sync analyzed the Vietnamese recording we already had. Our code refined the timing and assigned the mouth movements to whoever was speaking. At 1:47, my daughter flies in and calls out, 'Thỏ! Gấu! Mình tới giải cứu hai bạn đây!' Same recording I'd been listening to throughout the project. Now I could see her saying it.
+
+<img src="/blog-media/head-comparison.webp" alt="Three columns compare my daughter's cartoon head. Before, pear-shaped: a front view with both arms raised, and a flying pose. Before, chinless: a front view and a flying pose, with pigtails and almost no chin. After, the canonical head: a front view and the same flying pose, now with a defined chin and bangs. The last two columns share the same body, camera and background." width="1488" height="982" loading="lazy" decoding="async" />
+
+*Same body, same camera. Just a different head.*
 
 ## What finally worked
 
