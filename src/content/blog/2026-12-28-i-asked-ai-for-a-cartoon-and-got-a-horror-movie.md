@@ -57,6 +57,10 @@ Some of these problems weren't new. In my [earlier illustrated animation experim
 
 Then the characters started looking like they belonged in a medieval RPG. Everyone had the same body from a fantasy game, so everyone had a chubby belly and medieval clothes. Nobody moved their lips.
 
+<img src="/blog-media/early-slop-collage.webp" alt="Collage of earlier cartoon experiments: at the top, a 3D face of my daughter grinning with fangs. Below, three clay-style scenes where the characters wear matching belted tunics." width="1600" height="1382" loading="lazy" decoding="async" />
+
+*Earlier slop. The fanged grin, and the clay cast in matching medieval tunics.*
+
 There were smaller jokes too. In one early hand experiment, the fingers were parallel cylinders on a round palm, so posing her hand near her ear to listen made her look like she was throwing a punch. Later, the characters got mitten hands, and the automated check that counts five fingers on every visible hand solemnly logged NOT_ASSESSABLE on all 60 shots. Very thorough. Completely useless.
 
 <div class="not-prose shot-grid cols-3">
