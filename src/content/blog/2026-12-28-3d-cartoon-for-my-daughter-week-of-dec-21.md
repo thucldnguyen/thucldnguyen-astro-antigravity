@@ -6,7 +6,7 @@ date: 2026-12-28
 pubDate: 2026-12-28
 draft: false
 heroImage: ../../assets/3d-cartoon-week-of-dec-21/hero.webp
-heroImageAlt: "Four frames from my daughter's 3D cartoon: the goat villain in a hot-air balloon above the rabbit and the bear, my daughter as a superhero flying toward the balloon, the police dog holding headphones, and the happy ending on the grass."
+heroImageAlt: "Four frames from my daughter's 3D cartoon: the goat villain in a hot-air balloon above the rabbit and the bear, my daughter as a superhero flying toward the balloon, the climax where she strikes the goat's cannon with her hammer and it explodes, and the happy ending on the grass."
 description: "A vacation week of swimming, running and lifting, a 3D cartoon I made for my daughter, a kitchen island that showed me how good 6.3 Astra is at spatial reasoning, and the good feeling of knocking things off the to-do list."
 tags: ["AI", "Fatherhood", "Life", "Reflection"]
 ---
@@ -26,6 +26,8 @@ None of these sessions was special on its own. What felt good was how normal the
 Most of my AI time went to my daughter, and the centerpiece was a 3D cartoon.
 
 Earlier in the week I kept building the game I made for her with 6.3 Astra, and I wrote about it on this blog. Later in the week I moved on to 3D: making 3D models for her cartoons, then a full 3D cartoon. You can watch it at the bottom of this post.
+
+The peak of the cartoon is the climax, when my daughter defeats the goat with her hammer. I used a library to simulate the explosion, and getting that moment right took real thought and effort.
 
 I find this kind of work relaxing. At work I think about customers, roadmaps, and deadlines. Here, my audience is one little girl who loves rabbits and wants to fly. There's no business case. I just get to make something and watch her react to it.
 
