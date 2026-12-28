@@ -19,7 +19,7 @@ tags: ["AI", "Fatherhood", "Side Projects", "Creativity"]
     .shot-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
-I wanted to make a 3D cartoon for my daughter. I had already [built an AI cartoon studio for her](/blog/ai-cartoon-studio-for-my-daughter/), and those episodes were beautiful illustrations with Vietnamese narration. I got curious about real 3D anyway. This is the story behind the cartoon I mentioned in [my weekly journal](/blog/3d-cartoon-for-my-daughter-week-of-dec-21/).
+I wanted to make a 3D cartoon for my daughter. I had already [built an AI cartoon studio for her](/blog/ai-cartoon-studio-for-my-daughter/), and those episodes were beautiful illustrations with Vietnamese narration. I got curious about real 3D anyway. This is the story behind the cartoon I mentioned in [my weekly journal](/blog/christmas-eve-and-a-week-off/).
 
 The rules were mine, and they were strict. An old Intel MacBook. $0 extra spend. No rented computers, no AI video generators, and no manual work by me. The agents do every step. The episode is about 3.5 minutes and 60 shots, and the Vietnamese voiceover stays exactly as it was. The pictures have to follow the words, never the other way around.
 
