@@ -22,9 +22,9 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdoc": "^2.1.6",
     "@astrojs/markdown-remark": "^7.4.0",
-    "@astrojs/mdx": "^8.2.0",
-    "@astrojs/netlify": "^8.2.15",
-    "@astrojs/react": "^7.1.10",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/netlify": "^8.3.0",
+    "@astrojs/react": "^7.1.11",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource/inter": "^5.3.2",
@@ -36,7 +36,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.6",
@@ -50,6 +50,12 @@
   },
   "overrides": {
     "glob": "^14.0.9",
-    "tar": "^8.1.12"
+    "tar": "^8.1.12",
+    "postcss-selector-parser": "6.1.6",
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    },
+    "minimatch": "^11.0.8"
   }
 }
