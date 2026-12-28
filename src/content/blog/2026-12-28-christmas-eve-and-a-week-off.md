@@ -6,7 +6,7 @@ date: 2026-12-28
 pubDate: 2026-12-28
 draft: false
 heroImage: ../../assets/christmas-eve-and-a-week-off/hero.webp
-heroImageAlt: "A dark, warm journal cover with the words \"Weekly Journal\", \"Christmas Eve, and a Week Off\", and \"December 21 – 27\" in cream and gold type."
+heroImageAlt: "A selfie of my wife and me at the restaurant table on our Christmas Eve date, with the beef Wellington on the plate in front of us."
 description: "A week off at home: swimming, running and lifting, a Christmas Eve date with my wife that became the highlight of my vacation, and the good feeling of knocking things off the house to-do list."
 tags: ["Life", "Family", "Fatherhood", "Reflection"]
 ---
@@ -19,6 +19,12 @@ tags: ["Life", "Family", "Fatherhood", "Reflection"]
   @media (min-width: 720px) {
     .shot-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
   }
+  /* The pool collage is a tall portrait: full width on phones, modest on desktop. */
+  .pool-photo { margin: 2rem 0 0.6rem; }
+  .pool-photo img { width: 100%; height: auto; display: block; margin: 0 !important; }
+  @media (min-width: 720px) {
+    .pool-photo { max-width: 400px; margin-left: auto; margin-right: auto; }
+  }
 </style>
 I'm taking two weeks off until the new year. I wrote last week that I don't need to go anywhere to recharge, and this past week proved it again.
 
@@ -28,6 +34,12 @@ When I look back at December 21 to 27, a few things stand out. I had a lot of ti
 
 I swam three times, went for a run of about 4.3 km, and hit the gym once to lift.
 
+<div class="not-prose pool-photo">
+  <img src="/blog-media/pool-swim.webp" alt="A pool selfie of me with two other swimmers, above a Garmin card reading Pool Swim, Dec 24, 1,000 m, 1:02:52 total time, 2:44 per 100 m." width="1080" height="1920" loading="lazy" decoding="async" />
+</div>
+
+*Christmas Eve morning at the pool, 1,000 m.*
+
 None of these sessions was special on its own. What felt good was how normal they became. On a regular work week, exercise is something I squeeze in. Last week it was simply part of the day, like school drop-off or lunch. I want to remember that feeling, because it's easy to lose once work starts again.
 
 ## Christmas Eve with my wife
@@ -35,6 +47,10 @@ None of these sessions was special on its own. What felt good was how normal the
 On Thursday, Christmas Eve, I had a date with my wife. It had been so long since the last time we had time together, and it was amazing.
 
 We had beef Wellington, which was delicious, and I was thoroughly satisfied with that meal. Then we went on and watched Avengers: Doomsday together. It's quite an exciting movie.
+
+<img src="/blog-media/wellington.webp" alt="A close-up of the beef Wellington on a white plate, with mashed potato, greens and two small jugs of sauce." width="1600" height="901" loading="lazy" decoding="async" />
+
+*The beef Wellington. Worth the wait.*
 
 My wife took half a day off and joined me, and we were so grateful to have that time together. My parents were amazing, too. The nannies had to end their shift early because it was Christmas Eve, so my parents stepped in and took care of the kids, so we could finish watching our movie and get home around 7:30 PM.
 
