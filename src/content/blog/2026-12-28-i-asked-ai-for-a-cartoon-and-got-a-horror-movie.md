@@ -11,14 +11,6 @@ description: "I wanted a 3D cartoon for my daughter, on an old laptop and with n
 tags: ["AI", "Fatherhood", "Side Projects", "Creativity"]
 ---
 
-<style>
-  .shot-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 2rem 0 0.6rem; }
-  .shot-grid img { width: 100%; height: auto; display: block; margin: 0 !important; border-radius: 16px; }
-  @media (min-width: 720px) {
-    .shot-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-    .shot-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-  }
-</style>
 Five days ago, in the [December update to my cartoon studio post](/blog/ai-cartoon-studio-for-my-daughter/#december-update), I wrote down a lesson: more sophisticated technology is not necessarily a better creative tool, and knowing when to stop experimenting matters just as much.
 
 Apparently, I learned absolutely nothing.
@@ -33,23 +25,11 @@ The first attempts were stiff puppets. One early version had odd anatomy, the sa
 
 Then came the horror phase. Gemini Neon, despite all the hype, creates terrible 3D models. The creepiest baby head I have ever seen came out of it, straight out of a horror movie. One head was a squashed grey ball with blank eyes. Another plan was to stretch a realistic child's head into cartoon proportions, and the result had bulging eyes and a bumpy skull. A later version had a beard from the side and fangs from the front. I was trying to make something my little girl would love, and I kept getting something that could give her nightmares.
 
-<div class="not-prose shot-grid cols-3">
-  <img src="/blog-media/horror-reference.webp" alt="The cute reference character I wanted." width="645" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/horror-grey-head.webp" alt="The blank grey horror head that came back." width="646" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/horror-overlay.webp" alt="A pale overlay of the reference character and the grey head." width="645" height="640" loading="lazy" decoding="async" />
-</div>
+<img src="/blog-media/slop-collage.webp" alt="Collage of six labeled early failures: a blank grey horror face, an early Astra superhero head, a grinning face with fangs, clay characters in matching medieval tunics, an early 3D face, and a grey clay sculpt." width="1600" height="2737" loading="lazy" decoding="async" />
 
-*One of the horror heads. The cute character I wanted, the grey head that came back, and a pale overlay of the two.*
+*The early slop, collected. A horror face, fangs, medieval tunics, and a grey clay sculpt.*
 
 Even 6.3 Astra had an early character sheet I would call slop. Astra is still the best of the models I used. It was surprisingly good at fixing problems once I pointed them out, and its spatial reasoning kept impressing me. Neon was the disappointment.
-
-<div class="not-prose shot-grid cols-3">
-  <img src="/blog-media/astra-front.webp" alt="Front view of the early 3D superhero head from the 6.3 Astra character review." width="640" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/astra-three-quarter.webp" alt="Three-quarter view of the early 3D superhero head from the 6.3 Astra character review." width="632" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/astra-side.webp" alt="Side view of the early 3D superhero head from the 6.3 Astra character review." width="640" height="640" loading="lazy" decoding="async" />
-</div>
-
-*Three close-ups from an early 6.3 Astra character review. Not the finished cartoon, but Astra was the one that kept getting better.*
 
 ## Floating animals, a shrinking police car, and medieval clothes
 
@@ -57,19 +37,7 @@ Some of these problems weren't new. In my [earlier illustrated animation experim
 
 Then the characters started looking like they belonged in a medieval RPG. Everyone had the same body from a fantasy game, so everyone had a chubby belly and medieval clothes. Nobody moved their lips.
 
-<img src="/blog-media/early-slop-collage.webp" alt="Collage of earlier cartoon experiments: at the top, a 3D face of my daughter grinning with fangs. Below, three clay-style scenes where the characters wear matching belted tunics." width="1600" height="1382" loading="lazy" decoding="async" />
-
-*Earlier slop. The fanged grin, and the clay cast in matching medieval tunics.*
-
 There were smaller jokes too. In one early hand experiment, the fingers were parallel cylinders on a round palm, so posing her hand near her ear to listen made her look like she was throwing a punch. Later, the characters got mitten hands, and the automated check that counts five fingers on every visible hand solemnly logged NOT_ASSESSABLE on all 60 shots. Very thorough. Completely useless.
-
-<div class="not-prose shot-grid cols-3">
-  <img src="/blog-media/compare-reference.webp" alt="The cute 2D reference face." width="645" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/compare-early-3d.webp" alt="An early 3D face." width="646" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/compare-clay.webp" alt="The grey clay sculpt." width="645" height="640" loading="lazy" decoding="async" />
-</div>
-
-*The 2D reference I wanted, an early 3D face, and the grey clay sculpt. Close in costume, far away in charm.*
 
 ## Stop sculpting, start assembling
 
