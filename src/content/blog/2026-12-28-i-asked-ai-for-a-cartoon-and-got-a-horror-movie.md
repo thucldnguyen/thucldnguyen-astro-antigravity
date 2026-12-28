@@ -11,14 +11,6 @@ description: "I wanted a 3D cartoon for my daughter, on an old laptop and with n
 tags: ["AI", "Fatherhood", "Side Projects", "Creativity"]
 ---
 
-<style>
-  .shot-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 2rem 0 0.6rem; }
-  .shot-grid img { width: 100%; height: auto; display: block; margin: 0 !important; border-radius: 16px; }
-  @media (min-width: 720px) {
-    .shot-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-    .shot-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-  }
-</style>
 Five days ago, in the [December update to my cartoon studio post](/blog/ai-cartoon-studio-for-my-daughter/#december-update), I wrote down a lesson: more sophisticated technology is not necessarily a better creative tool, and knowing when to stop experimenting matters just as much.
 
 Apparently, I learned absolutely nothing.
@@ -33,23 +25,11 @@ The first attempts were stiff puppets. One early version had odd anatomy, the sa
 
 Then came the horror phase. Gemini Neon, despite all the hype, creates terrible 3D models. The creepiest baby head I have ever seen came out of it, straight out of a horror movie. One head was a squashed grey ball with blank eyes. Another plan was to stretch a realistic child's head into cartoon proportions, and the result had bulging eyes and a bumpy skull. A later version had a beard from the side and fangs from the front. I was trying to make something my little girl would love, and I kept getting something that could give her nightmares.
 
-<div class="not-prose shot-grid cols-3">
-  <img src="/blog-media/horror-reference.webp" alt="The cute reference character I wanted." width="645" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/horror-grey-head.webp" alt="The blank grey horror head that came back." width="646" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/horror-overlay.webp" alt="A pale overlay of the reference character and the grey head." width="645" height="640" loading="lazy" decoding="async" />
-</div>
+<img src="/blog-media/slop-collage.webp" alt="Collage of six labeled early failures: a blank grey horror face, an early Astra superhero head, a grinning face with fangs, clay characters in matching medieval tunics, an early 3D face, and a grey clay sculpt." width="1600" height="2737" loading="lazy" decoding="async" />
 
-*One of the horror heads. The cute character I wanted, the grey head that came back, and a pale overlay of the two.*
+*The early slop, collected. A horror face, fangs, medieval tunics, and a grey clay sculpt.*
 
 Even 6.3 Astra had an early character sheet I would call slop. Astra is still the best of the models I used. It was surprisingly good at fixing problems once I pointed them out, and its spatial reasoning kept impressing me. Neon was the disappointment.
-
-<div class="not-prose shot-grid cols-3">
-  <img src="/blog-media/astra-front.webp" alt="Front view of the early 3D superhero head from the 6.3 Astra character review." width="640" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/astra-three-quarter.webp" alt="Three-quarter view of the early 3D superhero head from the 6.3 Astra character review." width="632" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/astra-side.webp" alt="Side view of the early 3D superhero head from the 6.3 Astra character review." width="640" height="640" loading="lazy" decoding="async" />
-</div>
-
-*Three close-ups from an early 6.3 Astra character review. Not the finished cartoon, but Astra was the one that kept getting better.*
 
 ## Floating animals, a shrinking police car, and medieval clothes
 
@@ -58,14 +38,6 @@ Some of these problems weren't new. In my [earlier illustrated animation experim
 Then the characters started looking like they belonged in a medieval RPG. Everyone had the same body from a fantasy game, so everyone had a chubby belly and medieval clothes. Nobody moved their lips.
 
 There were smaller jokes too. In one early hand experiment, the fingers were parallel cylinders on a round palm, so posing her hand near her ear to listen made her look like she was throwing a punch. Later, the characters got mitten hands, and the automated check that counts five fingers on every visible hand solemnly logged NOT_ASSESSABLE on all 60 shots. Very thorough. Completely useless.
-
-<div class="not-prose shot-grid cols-3">
-  <img src="/blog-media/compare-reference.webp" alt="The cute 2D reference face." width="645" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/compare-early-3d.webp" alt="An early 3D face." width="646" height="640" loading="lazy" decoding="async" />
-  <img src="/blog-media/compare-clay.webp" alt="The grey clay sculpt." width="645" height="640" loading="lazy" decoding="async" />
-</div>
-
-*The 2D reference I wanted, an early 3D face, and the grey clay sculpt. Close in costume, far away in charm.*
 
 ## Stop sculpting, start assembling
 
@@ -79,9 +51,17 @@ Opus 5.6 deserves credit here. It helped design the architecture of this video p
 
 There was a funny catch. With real weights, the heavier bear sank and stayed down, so there was no seesaw game. Physics follows weight, not the story. Our rule became: physics moves loose things, and we direct the characters.
 
-![Four clay-style facial expressions: happy, surprised, angry, and determined.](../../assets/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/neon-clay-character-sheet.webp)
+One version of my daughter had a head shaped like a pear. In another, I couldn't figure out where her chin had gone. By this point I'd have been delighted to borrow somebody else's physics engine. I was a little pickier about borrowing somebody else's daughter.
 
-*Four expressions from a later clay-style model, after we stopped sculpting from scratch and started assembling.*
+So we took the illustration I liked and studied her face from three angles. We measured how far apart her eyes sat, how much her nose stuck out in profile, even the width of her jaw at three different heights. That last one probably sounds excessive unless you've just been looking for a chin.
+
+Then we took that painstakingly modeled little smile off her face.
+
+We replaced it with a mouth we could animate. Rhubarb Lip Sync analyzed the Vietnamese recording we already had. Our code refined the timing and assigned the mouth movements to whoever was speaking. At 1:47, my daughter flies in and calls out, 'Thỏ! Gấu! Mình tới giải cứu hai bạn đây!' Same recording I'd been listening to throughout the project. Now I could see her saying it.
+
+<img src="/blog-media/head-comparison.webp" alt="Three columns compare my daughter's cartoon head. Before, pear-shaped: a front view with both arms raised, and a flying pose. Before, chinless: a front view and a flying pose, with pigtails and almost no chin. After, the canonical head: a front view and the same flying pose, now with a defined chin and bangs. The last two columns share the same body, camera and background." width="1488" height="982" loading="lazy" decoding="async" />
+
+*Same body, same camera. Just a different head.*
 
 ## What finally worked
 
