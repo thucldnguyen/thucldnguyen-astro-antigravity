@@ -6,11 +6,19 @@ date: 2026-12-28
 pubDate: 2026-12-28
 draft: false
 heroImage: ../../assets/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/hero.webp
-heroImageAlt: "On the left, an early grey 3D head with blank eyes, next to the cute reference character. On the right, a frame from the finished 3D cartoon: my daughter as a superhero strikes the goat's cannon with her hammer and it explodes."
+heroImageAlt: "Before and after: on the left, an early grey 3D head with blank eyes. On the right, a frame from the finished 3D cartoon, where my daughter as a superhero strikes the goat's cannon with her hammer and it explodes."
 description: "I wanted a 3D cartoon for my daughter, on an old laptop and with no extra budget. The AI kept handing me horror-movie characters. It got good when I stopped asking it to sculpt and started asking it to assemble."
 tags: ["AI", "Fatherhood", "Side Projects", "Creativity"]
 ---
 
+<style>
+  .shot-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 2rem 0 0.6rem; }
+  .shot-grid img { width: 100%; height: auto; display: block; margin: 0 !important; border-radius: 16px; }
+  @media (min-width: 720px) {
+    .shot-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .shot-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
 I wanted to make a 3D cartoon for my daughter. I had already [built an AI cartoon studio for her](/blog/ai-cartoon-studio-for-my-daughter/), and those episodes were beautiful illustrations with Vietnamese narration. I got curious about real 3D anyway. This is the story behind the cartoon I mentioned in [my weekly journal](/blog/3d-cartoon-for-my-daughter-week-of-dec-21/).
 
 The rules were mine, and they were strict. An old Intel MacBook. $0 extra spend. No rented computers, no AI video generators, and no manual work by me. The agents do every step. The episode is about 3.5 minutes and 60 shots, and the Vietnamese voiceover stays exactly as it was. The pictures have to follow the words, never the other way around.
@@ -21,27 +29,39 @@ The first attempts were stiff puppets. One early version had odd anatomy, the sa
 
 Then came the horror phase. Gemini Neon, despite all the hype, creates terrible 3D models. The creepiest baby head I have ever seen came out of it, straight out of a horror movie. One head was a squashed grey ball with blank eyes. Another plan was to stretch a realistic child's head into cartoon proportions, and the result had bulging eyes and a bumpy skull. A later version had a beard from the side and fangs from the front. I was trying to make something my little girl would love, and I kept getting something that could give her nightmares.
 
-![Early 3D head study: the cute reference character on the left, a blank grey head in the middle, and a pale overlay of the two.](../../assets/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/neon-horror-head.webp)
+<div class="not-prose shot-grid cols-3">
+  <img src="/blog-media/horror-reference.webp" alt="The cute reference character I wanted." width="645" height="640" loading="lazy" decoding="async" />
+  <img src="/blog-media/horror-grey-head.webp" alt="The blank grey horror head that came back." width="646" height="640" loading="lazy" decoding="async" />
+  <img src="/blog-media/horror-overlay.webp" alt="A pale overlay of the reference character and the grey head." width="645" height="640" loading="lazy" decoding="async" />
+</div>
 
-*One of the horror heads. The cute character I wanted is on the left. The grey head in the middle is what came back.*
+*One of the horror heads. The cute character I wanted, the grey head that came back, and a pale overlay of the two.*
 
 Even 6.3 Astra had an early character sheet I would call slop. Astra is still the best of the models I used. It was surprisingly good at fixing problems once I pointed them out, and its spatial reasoning kept impressing me. Neon was the disappointment.
 
-![Early character review sheet with turnaround views, close-ups, and action poses of the little superhero.](../../assets/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/astra-character-review-sheet.webp)
+<div class="not-prose shot-grid cols-3">
+  <img src="/blog-media/astra-front.webp" alt="Front view of the early 3D superhero head from the 6.3 Astra character review." width="640" height="640" loading="lazy" decoding="async" />
+  <img src="/blog-media/astra-three-quarter.webp" alt="Three-quarter view of the early 3D superhero head from the 6.3 Astra character review." width="632" height="640" loading="lazy" decoding="async" />
+  <img src="/blog-media/astra-side.webp" alt="Side view of the early 3D superhero head from the 6.3 Astra character review." width="640" height="640" loading="lazy" decoding="async" />
+</div>
 
-*An early character review sheet from 6.3 Astra. Not the finished cartoon, but Astra was the one that kept getting better.*
+*Three close-ups from an early 6.3 Astra character review. Not the finished cartoon, but Astra was the one that kept getting better.*
 
 ## Floating animals and a shrinking police car
 
 The models weren't the only problem. The bear and the rabbit floated near the seesaw instead of sitting on it. A police car parked on someone's lawn slowly shrank and disappeared into oblivion. The police dog grabbed the headphones by the empty air in the middle.
 
-Then the characters started looking like they belonged in a medieval RPG. Everyone had the same body from a fantasy game, so everyone had a chubby belly and medieval clothes. Nobody moved their lips. And when my daughter ran, her skirt flew up and there was nothing underneath. All dresses now come with shorts.
+Then the characters started looking like they belonged in a medieval RPG. Everyone had the same body from a fantasy game, so everyone had a chubby belly and medieval clothes. Nobody moved their lips.
 
 There were smaller jokes too. In one early hand experiment, the fingers were parallel cylinders on a round palm, so posing her hand near her ear to listen made her look like she was throwing a punch. Later, the characters got mitten hands, and the automated check that counts five fingers on every visible hand solemnly logged NOT_ASSESSABLE on all 60 shots. Very thorough. Completely useless.
 
-![Turnaround sheet comparing the cute 2D reference character with washed-out 3D models and a grey clay sculpt.](../../assets/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/neon-turnaround-and-clay-sculpt.webp)
+<div class="not-prose shot-grid cols-3">
+  <img src="/blog-media/compare-reference.webp" alt="The cute 2D reference face." width="645" height="640" loading="lazy" decoding="async" />
+  <img src="/blog-media/compare-early-3d.webp" alt="An early 3D face." width="646" height="640" loading="lazy" decoding="async" />
+  <img src="/blog-media/compare-clay.webp" alt="The grey clay sculpt." width="645" height="640" loading="lazy" decoding="async" />
+</div>
 
-*The 2D reference I wanted, above, and the 3D versions that came back, below. Close in costume, far away in charm.*
+*The 2D reference I wanted, an early 3D face, and the grey clay sculpt. Close in costume, far away in charm.*
 
 ## Stop sculpting, start assembling
 
@@ -53,9 +73,9 @@ Opus 5.6 deserves credit here. It helped design the architecture of this video p
 
 There was a funny catch. With real weights, the heavier bear sank and stayed down, so there was no seesaw game. Physics follows weight, not the story. Our rule became: physics moves loose things, and we direct the characters.
 
-![Clay-style character sheet with turnaround views, action poses, facial expressions, and hand poses.](../../assets/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/neon-clay-character-sheet.webp)
+![Four clay-style facial expressions: happy, surprised, angry, and determined.](../../assets/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/neon-clay-character-sheet.webp)
 
-*A later clay-style sheet, after we stopped sculpting from scratch and started assembling.*
+*Four expressions from a later clay-style model, after we stopped sculpting from scratch and started assembling.*
 
 ## What finally worked
 

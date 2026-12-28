@@ -6,11 +6,20 @@ date: 2026-12-28
 pubDate: 2026-12-28
 draft: false
 heroImage: ../../assets/3d-cartoon-week-of-dec-21/hero.webp
-heroImageAlt: "Four frames from my daughter's 3D cartoon: the goat villain in a hot-air balloon above the rabbit and the bear, my daughter as a superhero flying toward the balloon, the climax where she strikes the goat's cannon with her hammer and it explodes, and the happy ending on the grass."
+heroImageAlt: "Frames from my daughter's 3D cartoon: the goat villain in a hot-air balloon, my daughter as a superhero flying toward the balloon, the climax in the center where she strikes the goat's cannon with her hammer and it explodes, the police chief Labrador she adores, and the happy ending on the grass."
 description: "A vacation week of swimming, running and lifting, a 3D cartoon I made for my daughter, a kitchen island that showed me how good 6.3 Astra is at spatial reasoning, and the good feeling of knocking things off the to-do list."
 tags: ["AI", "Fatherhood", "Life", "Reflection"]
 ---
 
+<style>
+  .shot-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 2rem 0 0.6rem; }
+  .shot-grid img { width: 100%; height: auto; display: block; margin: 0 !important; border-radius: 16px; }
+  /* Keep the two island views stacked and full width so both cards share one width and one rhythm. */
+  .shot-grid.cols-2 { grid-template-columns: 1fr; max-width: 100%; }
+  @media (min-width: 720px) {
+    .shot-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
 I'm taking two weeks off until the new year. I wrote last week that I don't need to go anywhere to recharge, and this past week proved it again.
 
 When I look back at December 21 to 27, three things stand out. I had a lot of time to exercise. I got to play around with AI, and the highlight was a 3D cartoon I made for my daughter. And we made good progress on our house.
@@ -27,7 +36,7 @@ Most of my AI time went to my daughter, and the highlight was a 3D cartoon I mad
 
 Earlier in the week I kept building the game I made for her with 6.3 Astra, and I wrote about it on this blog. Later in the week I moved on to 3D: making 3D models for her cartoons, then a full 3D cartoon. The peak is the climax, when my daughter defeats the goat with her hammer and it explodes. Getting there took a lot of bad first tries, including characters that looked straight out of a horror movie. I wrote the full story separately: [I asked AI for a cartoon and got a horror movie](/blog/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/). You can also watch the cartoon at the bottom of this post.
 
-I find this kind of work relaxing. At work I think about customers, roadmaps, and deadlines. Here, my audience is one little girl who loves rabbits and wants to fly. There's no business case. I just get to make something and watch her react to it.
+I find this kind of work relaxing. At work I think about customers, roadmaps, and deadlines. Here, my audience is my daughter, and she adores the police chief Labrador. That's why I put the Labrador in this cartoon. There's no business case. I just get to make something and watch her react to it.
 
 ## A kitchen island and 6.3 Astra's spatial reasoning
 
@@ -35,7 +44,10 @@ AI also helped with the house, and this is where I was thoroughly impressed by t
 
 I described our kitchen island to it: on the left, three drawers; on the right, just a door that opens to two shelves, with no drawers; no door handles; plus the dimensions I wanted. To my surprise, it generated a very spatially accurate, proportionate 3D rendering, using JavaScript behind the scenes to do the actual work.
 
-![3D rendering of our kitchen island with the 80 cm table, shown compact and extended, with three drawers on the left and a door to two shelves on the right.](../../assets/3d-cartoon-week-of-dec-21/kitchen-island-80cm.webp)
+<div class="not-prose shot-grid cols-2">
+  <img src="/blog-media/island-compact.webp" alt="Kitchen island with the 80 cm table, compact: three drawers on the left and a door to two shelves on the right." width="1200" height="1160" loading="lazy" decoding="async" />
+  <img src="/blog-media/island-extended.webp" alt="The same kitchen island with the 80 cm table extended." width="1170" height="942" loading="lazy" decoding="async" />
+</div>
 
 *The 3D rendering 6.3 Astra made of our kitchen island, with the 80 cm table my wife and I wanted.*
 
@@ -43,7 +55,7 @@ Then came the width. The manufacturer said 70 cm would be enough, but my wife an
 
 The manufacturer was impressed too. He asked me what kind of AI I used. My guess is that he has tried AI himself and found the results hit and miss. That question speaks volumes about how good 6.3 Astra is.
 
-The other AI change last week was less playful. On Monday I moved my house construction project from Mies, the OpenClaw agent I've been running on a Raspberry Pi, to a dedicated assistant. OpenClaw has been useful, but I find it cumbersome to maintain. I also asked for the whole project, including the construction diary, the photos, and the to-do list, to live on Google Drive instead of inside one assistant. If I ever run out of credit on one tool, another one should be able to pick up where it left off.
+The other AI change last week was less playful. On Monday I moved my house construction project from Mies, the OpenClaw agent I've been running on a Raspberry Pi, to Grok Bot. I already run Miri, my chief of staff on Grok Bot, and I created a separate Grok Bot just for building the house. OpenClaw has been useful, but I find it cumbersome to maintain. I also asked for the whole project, including the construction diary, the photos, and the to-do list, to live on Google Drive instead of inside one assistant. If I ever run out of credit on one tool, another one should be able to pick up where it left off.
 
 That taught me something about how I want to use these tools. The assistant matters less than the context. Photos of the wiring inside our walls will still matter years from now, long after whichever tool helped me organize them is gone.
 
