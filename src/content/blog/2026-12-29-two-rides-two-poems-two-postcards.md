@@ -139,7 +139,7 @@ For readers who don't speak Vietnamese: I went looking for two old family neighb
 
 My mom read the poem and absolutely loved it.
 
-I made one small family edit. In the first draft, Mira and Mino asked about "quê mình" (our hometown). I changed their question to "quê bố" (Dad's hometown), because my mom grew up in Tân Định, while their mom, Xuyến, is from Lâm Hà. The draft also said the two sides of my family were separated by bridges. In real life, it was a single street, Điện Biên Phủ. Only someone who lived those memories would catch that.
+I made one small family edit. In the first draft, a future Mira and Mino would ask about "quê mình" (our hometown). I changed their question to "quê bố" (Dad's hometown), because my mom grew up in Tân Định, while their mom, Xuyến, is from Lâm Hà. The draft also said the two sides of my family were separated by bridges. In real life, it was a single street, Điện Biên Phủ. Only someone who lived those memories would catch that.
 
 <figure class="not-prose photo-collage">
   <img src="/blog-media/two-rides-two-poems-two-postcards/saigon-2026-12-28-collage.webp" alt="Six photos from my day in Saigon: my morning run, Chợ Bình Tây with my red Rebel, Lê Hồng Phong High School, Cư xá Đô Thành, Chợ Tân Định and the pink Tân Định church." width="1600" height="2641" loading="lazy" decoding="async" />
