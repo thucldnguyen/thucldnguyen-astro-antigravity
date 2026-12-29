@@ -13,7 +13,7 @@ tags: ["AI", "Game Development", "Fatherhood", "Product Management", "Side Proje
 
 This morning I had a 3D game for my daughter.
 
-I didn't build it alone. I built it with Gemini Neon, and part of it happened while I was traveling. The Gemini agent kept working on my MacBook, and the game got finished. It runs on my phone, on my MacBook, and in a desktop browser.
+I didn't build it alone. I built it with Gemini Neon, and part of it happened while I was traveling to Tây Ninh, about 85 km from my home. The Gemini agent kept working on my MacBook, and the game got finished. It runs on my phone, on my MacBook, and in a desktop browser.
 
 That still feels a little mind-blowing to me.
 
