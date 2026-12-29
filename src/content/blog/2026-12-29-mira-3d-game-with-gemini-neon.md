@@ -7,13 +7,13 @@ pubDate: 2026-12-29
 draft: false
 heroImage: ../../assets/mira-3d-game-with-gemini-neon/hero.webp
 heroImageAlt: "The start screen of Mira's Magical Adventures 3D: the 3D superhero Mira runs with her lightning hammer under a rainbow, beside a cottage, a windmill and three rabbits, with the button BẮT ĐẦU CHƠI!"
-description: "I built a 3D game for my daughter Mira with Gemini Neon and Astra, partly while traveling. Here are the snags we hit and what I learned about building with AI and testing my own work."
-tags: ["AI", "Game Development", "Fatherhood", "Product Management", "Side Projects"]
+description: "I built a 3D game in Godot for my daughter Mira with Gemini Neon and Astra, partly while traveling. Here are the snags we hit and what I learned about building with AI and testing my own work."
+tags: ["AI", "Game Development", "Godot", "Blender", "Fatherhood", "Product Management", "Side Projects"]
 ---
 
 While I was traveling to Tây Ninh, about 85 km from home, Gemini Neon and Astra kept building my daughter's 3D game on my MacBook. We finished it this morning. It's the first 3D game I've ever made, and it runs on my phone, my MacBook and a desktop browser.
 
-My three-year-old, Mira, picked flying and lightning as her superpowers in the [AI cartoon studio](/blog/ai-cartoon-studio-for-my-daughter/) I built earlier this month. Her [first 3D cartoon looked like a horror movie](/blog/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/). Last week, her character started [flying through a 2D game](/blog/mira-magical-adventures-with-6-3-astra/). Now her character is in 3D with the same rabbits from our cartoons, in *Mira và ba chú thỏ đi lạc* (Mira and the Three Lost Rabbits).
+My three-year-old, Mira, picked flying and lightning as her superpowers in the [AI cartoon studio](/blog/ai-cartoon-studio-for-my-daughter/) I built earlier this month. Her [first 3D cartoon looked like a horror movie](/blog/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/). Last week, her character started [flying through a 2D game](/blog/mira-magical-adventures-with-6-3-astra/). Now her character is in 3D with the same rabbits from our cartoons, in *Mira và ba chú thỏ đi lạc* (Mira and the Three Lost Rabbits). We built it in Godot 4.8 with Jolt Physics, and the same project exports as a Mac app and a browser game.
 
 [**Play Mira's Magical Adventures 3D →**](/game/mira-adventures-3d/)
 
@@ -25,9 +25,9 @@ Astra later used that exact phrase in its report, after I'd forgotten saying it.
 
 Next we tried the animated superhero from our 3D cartoon. Its face didn't look like my daughter. It wasn't the head we had approved for the cartoon.
 
-So we brought over the exact character from the studio, with the approved head and hammer, and gave it animations from free open-source packs. A character can cross a map while looking perfectly frozen, so we checked that the 3D character's legs actually moved when it walked and ran.
+So we brought over the exact character from the studio, with the approved head and hammer, and adapted 12 free, open-source animations from KayKit and Quaternius to its 60-bone skeleton. A character can cross a map while looking perfectly frozen, so we checked that the 3D character's legs actually moved when it walked and ran.
 
-Then the cape. It looked frozen, like a wall on the 3D character's back. Instead of heavy cloth physics, we used a small shader-driven cape that ripples when the character stands still, streams back when it runs and billows when it flies.
+Then the cape. It looked frozen, like a wall on the 3D character's back. Instead of heavy cloth physics, we used a 160-triangle cape animated by a custom vertex shader. It ripples when the character stands still, streams back when it runs and billows when it flies.
 
 ![Superhero Mira seen from behind, flying above Mother Rabbit's cottage with her purple cape flowing, while the fly button reads HẠ CÁNH](../../assets/mira-3d-game-with-gemini-neon/flight.webp)
 
@@ -43,6 +43,8 @@ The rabbit could get home on its own, with almost no reason to need my daughter.
 
 We rebuilt the valley more than twice as big and started each rabbit behind a ridge, out of sight of home. A butterfly guides Mira's character along winding paths marked by red mushrooms, yellow flowers and a windmill. A three-year-old can't rely on written directions yet, but she can recognize a mushroom.
 
+Ready-made assets saved us from modeling the scenery: the cottage and windmill came from KayKit's Medieval Hexagon Pack, and the trees, plants and animated spider, frog and bee came from Quaternius.
+
 ![Mira standing in the courtyard facing Mother Rabbit's cottage, with Mother Rabbit by the door and the caption "Mẹ Thỏ: Mira ơi, ba bạn thỏ con đi lạc mất rồi! Con giúp cô tìm các bạn nhé!"](../../assets/mira-3d-game-with-gemini-neon/cottage-start.webp)
 
 *Mother Rabbit asks Mira's character to find her three lost babies.*
@@ -55,17 +57,19 @@ I didn't know what was causing most problems. I just told the agents what felt w
 
 **Her hands.** Lightning was on Enter, too far from my daughter's hands. Her right hand uses the arrow keys and her left uses Space to fly. We moved lightning next to Space, to Z, F and Shift.
 
-**Her choices.** At first the hammer zapped creatures automatically, which took the fun away. Now it only does that in the opening tutorial. After that, my daughter has to hit each creature three times herself. The spider chases Mira's game character and can bite it, but the character has no health bar and never dies. It flashes red and hops back. I also asked why the electricity couldn't crawl over the hammer before it struck. Now it crackles around the hammer, and fireworks and a rainbow appear when the rabbits get home.
+**Her choices.** At first the hammer zapped creatures automatically, which took the fun away. Now it only does that in the opening tutorial. After that, my daughter has to hit each creature three times herself. The spider chases Mira's game character and can bite it, but the character has no health bar and never dies. It flashes red and hops back. I also asked why the electricity couldn't crawl over the hammer before it struck. Now it crackles around the hammer, and fireworks and a rainbow appear when the rabbits get home. We disabled the Effekseer plugin in the released game and used only the engine's built-in effects.
 
-**The stutter hunt.** Fixing stutters took the longest. The cartoon models were made for rendering videos, not for running live, and Mira's 3D model alone was about 373,000 polygons. The prototype ran at around 21 to 30 frames per second and froze on takeoff, lightning and hits. Cutting the characters down by about 87 percent helped.
+**The stutter hunt.** Fixing stutters took the longest. The cartoon models were made for rendering videos, not for running live, and Mira's 3D model alone was about 373,000 polygons. The prototype ran at around 21 to 30 frames per second and froze on takeoff, lightning and hits. Cutting the characters' polygons by about 87 percent with a Blender script helped, while preserving their smooth shapes and cute faces.
 
-Strangely, the browser version felt smoother than the Mac app. The Mac app used Apple's old OpenGL driver, while the browser used Metal. We switched the Mac game to a newer renderer.
+Strangely, the browser version felt smoother than the Mac app. The Mac app used Apple's old OpenGL driver, while the browser used Metal. We switched the Mac game to the Forward Mobile renderer, which uses Vulkan and MoltenVK to draw through Metal, and kept a separate compatibility renderer for the web.
 
 Flight and lightning froze on first use because their effects were only prepared then. Now those effects get ready behind the start screen. The first spider bite froze the game because of the red glow that turned on around the 3D Mira at that moment. Another stutter, which looked like a spider problem, came from that character's costume. Near the mushrooms, we replaced a magic stone's real-time lights with a simple halo. In the end, the game felt dramatically smoother.
 
-**The phone.** On my wide phone screen held sideways, the start button painted into the illustration drifted away from the real button, so we separated the art from the buttons.
+**The browser and the phone.** The browser version couldn't use the fonts or emoji installed on my Mac, so Vietnamese letters and the rabbit portraits broke. We bundled the Be Vietnam Pro font and replaced the emoji with 12 SVG icons.
 
-In the last bug, the 3D Mira could fly but never land. One tap on the phone also counted as a mouse click, so the character landed and took off again in the same moment. Now one button says BAY (fly) on the ground and HẠ CÁNH (land) in the air.
+On my wide phone screen held sideways, the start button painted into the illustration drifted away from the real button, so we separated the art from the buttons.
+
+In the last bug, the 3D Mira could fly but never land. One tap on the phone also counted as a mouse click because the engine emulates the mouse from touch (`emulate_mouse_from_touch`), so the character landed and took off again in the same moment. Now one button says BAY (fly) on the ground and HẠ CÁNH (land) in the air.
 
 On my MacBook, the on-screen arrows, BAY and SẤM SÉT buttons also light up when the matching keys are pressed. They act as a keyboard trainer, showing a three-year-old what her fingers just pressed.
 
@@ -73,7 +77,7 @@ On my MacBook, the on-screen arrows, BAY and SẤM SÉT buttons also light up wh
 
 *Touch controls for both thumbs in a phone browser held sideways.*
 
-For phones and desktop browsers, the game is just static files added to my existing Astro blog on Netlify, with no game server and no extra hosting cost.
+For phones and desktop browsers, Godot's WebGL 2 export is just static files, including `index.wasm` and `index.pck`, added to my existing Astro blog on Netlify, with no game server and no extra hosting cost. The [game's source code is on GitHub](https://github.com/thucldnguyen/mira-magical-adventures-3d).
 
 ## What the tests missed
 
