@@ -3,10 +3,13 @@ template: blog-post
 title: "Who Investigates the Future? Humans Verifying AI Findings"
 slug: /blog/future-of-police-investigation
 date: 2026-04-20 08:30
-description: "Future police investigators will not watch everything. They verify AI findings: what to watch first, what connects, and what humans still must decide."
+featured: true
+description: "Too much evidence, not enough eyes: future police investigators will verify AI findings about what to watch first and what connects."
 heroImage: ../../assets/police-investigator.png
 tags: ["Public Safety", "AI", "Product Management", "Evidence"]
 ---
+
+*Opinions are my own. Everything referenced here is public information.*
 
 Policing has come a long way on evidence capture and storage.
 
@@ -14,11 +17,9 @@ Now a different challenge emerges: help humans find what matters inside an ever-
 
 Digital evidence now shows up in roughly [90% of criminal cases](https://pmc.ncbi.nlm.nih.gov/articles/PMC10311201/). One Colorado DA office went from [24,000 hours of video in 2022 to 41,000 in 2025](https://www.cpr.org/2026/01/02/overwhelming-digital-evidence-body-cam-footage/). A single routine vehicular homicide can generate [90 hours of body-worn and dashcam footage](https://www.cpr.org/2026/01/02/overwhelming-digital-evidence-body-cam-footage/).
 
-Consider the math. Even at 2x speed, that is 45 hours of scrubbing to find the 2-3 minutes that matter in court. That ratio is the problem.
+Consider the math. Even at 2x speed, that is 45 hours of scrubbing to find the 2-3 minutes that matter in court.
 
-The next era of policing is not defined by a shortage of evidence. 
-
-Instead, a crazy amount of it.
+This is the central problem in my work: **too much evidence, not enough eyes.**
 
 **Investigations are shifting from humans analyzing evidence to humans verifying AI findings.**
 
@@ -170,6 +171,6 @@ More time answering the only question that matters:
 
 **What actually happened?**
 
-The last decade in public safety was about capturing everything. The next decade is about knowing what deserves attention first.
+The last decade in public safety was about capturing everything. The next decade is about knowing what deserves attention first, because investigators will still face the same constraint: **too much evidence, not enough eyes.**
 
 The starting point is narrow: AI-assisted triage for multicam critical incidents. The destination is an evidence platform that reasons. The gap between them is where the most important product work in public safety happens over the next five years.

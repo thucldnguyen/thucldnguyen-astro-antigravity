@@ -3,6 +3,7 @@ template: blog-post
 title: "I Built a 3D Game for My Three-Year-Old With Gemini Neon and Astra"
 slug: mira-3d-game-with-gemini-neon
 date: 2026-12-29
+featured: true
 pubDate: 2026-12-29
 draft: false
 heroImage: ../../assets/mira-3d-game-with-gemini-neon/hero.webp
@@ -95,6 +96,16 @@ The first test of the butterfly guide passed because the simulated player alread
 
 **Get more than one account, then check the game.** Both agents helped build the game, so I compared their accounts, checked the logs and played it myself.
 
-The [game is live](/game/mira-adventures-3d/) and listed in my [games collection](/game/). I'm showing it to friends and family first, before the toughest tester gets the phone.
+## My daughter's first playtest
 
-Both agents can build, test and report on the game, and even grade each other's work. Neither replaces my taste as a dad who knows what makes the game entertaining for my daughter. When I asked, "So why are you lost?" the rabbits could already get home. The hammer worked when it cast lightning by itself. Neither version was broken. But I wanted Mira to rescue rabbits that needed her, reach lightning with her small left hand and choose when to strike. Those choices came from knowing her. When she finally plays, only she can tell us whether she understands the butterfly.
+My daughter Mira played the game. She loves it and its 3D visuals, and the mission makes a lot of sense to her. She learned to use the lightning and flight abilities quite well. She still struggles with the arrow keys, so she needed quite some hand holding.
+
+She defeated the bee and the frog just fine. Neither creature scared her much, so she was calm enough to remember her lightning strikes. The big black crawling spider frightened her. I don't know what to make of that yet. I helped her defeat the spider, and she was completely okay with it.
+
+The [game is live](/game/mira-adventures-3d/) and listed in my [games collection](/game/).
+
+Both agents can build, test and report on the game, and even grade each other's work. Neither replaces my taste as a dad who knows what makes the game entertaining for my daughter, or her own reaction when she plays. When I asked, "So why are you lost?" the rabbits could already get home. The hammer worked when it cast lightning by itself. Neither version was broken. But I wanted Mira to rescue rabbits that needed her, reach lightning with her small left hand and choose when to strike. Those choices came from knowing her.
+
+Too much guidance, too much paternalism is annoying in game design, especially for a three-year-old. A voice kept reminding my daughter to use her lightning strikes, so we removed it in the latest update. She rejected that nagging voice wholeheartedly, in words that basically meant "hell no, don't tell me what to do":
+
+"Hông đâu!"
