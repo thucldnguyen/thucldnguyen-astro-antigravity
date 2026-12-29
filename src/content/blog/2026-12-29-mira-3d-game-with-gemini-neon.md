@@ -87,9 +87,11 @@ The first spider bite froze the game for a split second. Gemini found that the r
 
 Near the mushrooms it stuttered again. Gemini traced this one to a magic stone that used the only real-time lights in the valley. The stone kept its glow, but with a simple halo instead of a real light.
 
-**The phone.** Gemini put together the Mac app, the web version and the touch controls. I played the game on my phone. On a tall phone screen, the start button painted into the illustration drifted away from the real button. We separated the art from the buttons.
+**The phone.** Gemini put together the Mac app, the web version and the touch controls. I played the game on my phone. On a wide 20:9 phone screen, held sideways, the start button painted into the illustration drifted away from the real button. We separated the art from the buttons.
 
 Then the last bug. She could fly, but she could never land. One tap on the phone was also counted as a mouse click, so she landed and took off again in the same moment. Now one button says BAY on the ground and HẠ CÁNH in the air. Fly, and land.
+
+The on-screen arrows and the BAY and SẤM SÉT buttons aren't only for touch. On my MacBook, they also light up the moment the matching keys are pressed, like a keyboard trainer that shows a three-year-old what her fingers just pressed.
 
 ![The game running in a phone-sized landscape browser, with Mira flying, touch controls for BAY and SẤM SÉT on the left, arrow buttons on the right, and a Toàn màn hình button at the top](../../assets/mira-3d-game-with-gemini-neon/mobile-flight.webp)
 
@@ -122,6 +124,8 @@ The second player could only see where the butterfly was relative to Mira. It st
 **Get more than one account, then check the game.** I asked Gemini and Astra to write down what happened separately. Both had worked on the game. Astra could tell me exactly how it had managed to fool its own butterfly test. Gemini could tell me what happened when the spider made the game hitch. When their accounts differed, I had the code, the logs and a game I could open on my phone. A passing test only tells you what the test checked, no matter which builder wrote it.
 
 **The notes drift.** A handoff file is only useful while it matches the product. Someone still has to read the real thing.
+
+For phones and desktop browsers, the 3D game is just static files, mainly `index.wasm` and `index.pck`, added to my existing Astro blog on Netlify. There's no game server and no extra hosting cost.
 
 The game is live, and you can [play it here](/game/mira-adventures-3d/) or find it in the [games collection](/game/). I'm showing it to friends and family first, before the toughest tester gets the phone.
 
