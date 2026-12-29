@@ -3,6 +3,7 @@ template: blog-post
 title: "I Asked AI for a Cartoon and Got a Horror Movie"
 slug: i-asked-ai-for-a-cartoon-and-got-a-horror-movie
 date: 2026-12-28
+featured: true
 pubDate: 2026-12-28
 draft: false
 heroImage: ../../assets/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/hero.webp

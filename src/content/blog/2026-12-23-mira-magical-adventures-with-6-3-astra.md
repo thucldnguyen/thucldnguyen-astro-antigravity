@@ -4,7 +4,7 @@ title: "I Built Mira’s Magical Adventures With 6.3 Astra"
 slug: mira-magical-adventures-with-6-3-astra
 date: 2026-12-23
 pubDate: 2026-12-23
-featured: true
+featured: false
 heroImage: ../../assets/MiraAdventures.jpg
 heroImageAlt: "Superhero Mira, Chief Labrador and the rabbit family at a carrot picnic, against the illustrated valley from the game."
 description: "My three-year-old went from watching herself fly in AI cartoons to flying through her own game. Getting there meant bad first drafts, running out of 6.3 Astra tokens, a disappointing 6.2 Sol detour, and a much more rewarding way to spend my vacation."
