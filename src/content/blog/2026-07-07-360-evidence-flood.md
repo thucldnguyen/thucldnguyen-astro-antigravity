@@ -3,6 +3,7 @@ template: blog-post
 title: "The 360° Evidence Flood Is Coming. More Pixels Won't Save You."
 slug: /blog/360-evidence-flood
 date: 2026-07-07
+featured: true
 pubDate: 2026-07-07
 heroImage: ../../assets/360-video-flood.png
 description: "Retailers are retrofitting stores with fisheye cameras and piping footage straight to police. Without AI, everyone drowns in their own gold mine."
