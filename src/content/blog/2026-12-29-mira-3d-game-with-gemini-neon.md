@@ -101,4 +101,6 @@ The first test of the butterfly guide passed because the simulated player alread
 
 The game is live, and you can [play it here](/game/mira-adventures-3d/) or find it in the [games collection](/game/). I'm showing it to friends and family first, before the toughest tester gets the phone.
 
-Two agents can build a world for one small player and write a report about it. Neither of them can tell me what Mira thinks the first time she sees the butterfly.
+Both agents can build the game, test it, and report back to me. They can even grade each other's work. Neither one replaces my taste as a dad who knows what makes the game entertaining for my daughter.
+
+The rabbits could already get home when I asked, "So why are you lost?" The hammer worked when it cast lightning by itself. Neither version was broken. But I wanted Mira to rescue rabbits that needed her, reach lightning with her small left hand, and choose when to strike. Those choices came from knowing her. And when she finally plays, only she can tell us whether she understands the butterfly.
