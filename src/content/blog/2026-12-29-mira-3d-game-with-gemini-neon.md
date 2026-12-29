@@ -11,7 +11,7 @@ description: "I built a 3D game in Godot for my daughter Mira with Gemini Neon a
 tags: ["AI", "Game Development", "Godot", "Blender", "Fatherhood", "Product Management", "Side Projects"]
 ---
 
-While I was traveling to Tây Ninh, about 85 km from home, Gemini Neon and Astra kept building my daughter's 3D game on my MacBook. We finished it this morning. It's the first 3D game I've ever made, and it runs on my phone, my MacBook and a desktop browser.
+While I was traveling to Tây Ninh, about 85 km from home, Gemini Neon and Astra kept building my daughter's 3D game on my MacBook. We finished it this morning. It's the first 3D game I've ever made, and being able to play it on my phone, my MacBook and a desktop browser is just mind-blowing.
 
 My three-year-old, Mira, picked flying and lightning as her superpowers in the [AI cartoon studio](/blog/ai-cartoon-studio-for-my-daughter/) I built earlier this month. Her [first 3D cartoon looked like a horror movie](/blog/i-asked-ai-for-a-cartoon-and-got-a-horror-movie/). Last week, her character started [flying through a 2D game](/blog/mira-magical-adventures-with-6-3-astra/). Now her character is in 3D with the same rabbits from our cartoons, in *Mira và ba chú thỏ đi lạc* (Mira and the Three Lost Rabbits). We built it in Godot 4.8 with Jolt Physics, and the same project exports as a Mac app and a browser game.
 
