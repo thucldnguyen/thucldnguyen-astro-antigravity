@@ -2,7 +2,7 @@
 <html lang="vi">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
 		<title>Mira's Magical Adventures 3D</title>
 		<meta name="description" content="Bay qua Thung Lũng Cầu Vồng cùng siêu anh hùng Mira, dùng búa sấm sét giải cứu ba bạn thỏ con đi lạc trong thế giới 3D!">
 		<link rel="canonical" href="https://thucldnguyen.com/game/mira-adventures-3d/">
@@ -84,6 +84,83 @@ body {
 
 #status-splash.use-filter--false {
 	image-rendering: pixelated;
+}
+
+/* Mobile Fullscreen & Auto-Landscape Controls */
+#mira-fs-btn {
+	display: none;
+	position: fixed;
+	top: max(10px, env(safe-area-inset-top));
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 40;
+	padding: 7px 16px;
+	border-radius: 999px;
+	border: 2px solid #ffd54f;
+	background: rgba(34, 18, 66, 0.86);
+	color: #fff9e6;
+	font: 700 13px/1.2 system-ui, -apple-system, sans-serif;
+	cursor: pointer;
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+	-webkit-tap-highlight-color: transparent;
+}
+#mira-rotate-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	background: linear-gradient(160deg, #1a1036 0%, #2d1b5c 55%, #162a4a 100%);
+	color: #fff9e6;
+	font-family: system-ui, -apple-system, sans-serif;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 28px;
+	gap: 16px;
+}
+#mira-rotate-overlay h2 {
+	margin: 0;
+	font-size: 22px;
+	color: #ffe066;
+}
+#mira-rotate-overlay p {
+	margin: 0;
+	font-size: 15px;
+	opacity: 0.92;
+	max-width: 300px;
+	line-height: 1.45;
+}
+#mira-rotate-go {
+	padding: 14px 26px;
+	border-radius: 999px;
+	border: 3px solid #ffe066;
+	background: linear-gradient(180deg, #ff512f 0%, #d9261c 100%);
+	color: #ffffff;
+	font: 800 16px/1.2 system-ui, -apple-system, sans-serif;
+	box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45);
+	cursor: pointer;
+}
+#mira-rotate-skip {
+	background: transparent;
+	border: 1.5px solid rgba(255, 255, 255, 0.45);
+	color: rgba(255, 255, 255, 0.85);
+	border-radius: 999px;
+	padding: 8px 18px;
+	font: 600 13px/1.2 system-ui, -apple-system, sans-serif;
+	cursor: pointer;
+}
+@media (pointer: coarse) {
+	#mira-fs-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+}
+@media (pointer: coarse) and (orientation: portrait) {
+	#mira-rotate-overlay:not([data-dismissed="true"]) {
+		display: flex;
+	}
 }
 
 #status-progress, #status-notice {
@@ -234,6 +311,67 @@ const engine = new Engine(GODOT_CONFIG);
 		}, displayFailureNotice);
 	}
 }());
+		</script>
+		<button id="mira-fs-btn" type="button" aria-label="Toàn màn hình và xoay ngang">Toàn màn hình</button>
+		<div id="mira-rotate-overlay" role="dialog" aria-label="Xoay ngang điện thoại">
+			<h2>Xoay ngang điện thoại!</h2>
+			<p>Chơi Mira Siêu Anh Hùng bằng hai ngón cái sẽ dễ và rộng hơn ở màn hình ngang.</p>
+			<button id="mira-rotate-go" type="button">Toàn màn hình &amp; Xoay ngang</button>
+			<button id="mira-rotate-skip" type="button">Chơi ngay</button>
+		</div>
+		<script>
+			(function () {
+				var fsBtn = document.getElementById("mira-fs-btn");
+				var overlay = document.getElementById("mira-rotate-overlay");
+				var goBtn = document.getElementById("mira-rotate-go");
+				var skipBtn = document.getElementById("mira-rotate-skip");
+
+				function enterFullscreenLandscape() {
+					var el = document.documentElement;
+					var req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+					var p = req ? req.call(el) : null;
+					var lockLandscape = function () {
+						if (screen.orientation && screen.orientation.lock) {
+							screen.orientation.lock("landscape").catch(function () {});
+						}
+					};
+					if (p && typeof p.then === "function") {
+						p.then(lockLandscape).catch(lockLandscape);
+					} else {
+						lockLandscape();
+					}
+					if (overlay) {
+						overlay.setAttribute("data-dismissed", "true");
+					}
+				}
+
+				function toggleFullscreen() {
+					var isFs = document.fullscreenElement || document.webkitFullscreenElement;
+					if (isFs) {
+						var ex = document.exitFullscreen || document.webkitExitFullscreen;
+						if (ex) ex.call(document);
+					} else {
+						enterFullscreenLandscape();
+					}
+				}
+
+				if (fsBtn) {
+					fsBtn.addEventListener("click", toggleFullscreen);
+				}
+				if (goBtn) {
+					goBtn.addEventListener("click", enterFullscreenLandscape);
+				}
+				if (skipBtn && overlay) {
+					skipBtn.addEventListener("click", function () {
+						overlay.setAttribute("data-dismissed", "true");
+					});
+				}
+				document.addEventListener("fullscreenchange", function () {
+					if (!fsBtn) return;
+					var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+					fsBtn.textContent = isFs ? "Thoát toàn màn hình" : "Toàn màn hình";
+				});
+			})();
 		</script>
 		<script>
 			if (!window.__tnGaLoaded) {
