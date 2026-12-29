@@ -29,7 +29,7 @@ The two reports mostly agree. Where they don't, it got interesting.
 
 ## It started with the wrong Mira
 
-The first Mira couldn't move. According to Gemini, the early model had no skeleton, so she stood there like a statue.
+The first Mira couldn't move. The early model had no skeleton, so she stood there like a stiff statue.
 
 Then Gemini brought in the rigged superhero from our 3D cartoon. I looked at her and knew right away. That wasn't her face. It wasn't the head we had already approved for the cartoon.
 
