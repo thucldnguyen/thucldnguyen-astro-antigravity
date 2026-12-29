@@ -23,7 +23,7 @@ Mira is three. She picked her superpowers, flying and lightning, in the [AI cart
 
 ## It started with the wrong Mira
 
-The first Mira couldn't move. The early model had no skeleton, so she stood there like a stiff statue.
+The first Mira couldn't move. The early model had no skeleton, so I called her "frozen by Medusa."
 
 Next we tried the animated superhero from our 3D cartoon. I looked at her and knew right away. That wasn't her face. It wasn't the head we had already approved for the cartoon.
 
@@ -55,17 +55,17 @@ So we rebuilt the valley and made it more than twice as big. Now each rabbit sta
 
 Most of my notes were plain observations. I didn't know the cause. I just knew what felt wrong.
 
-The cape looks like a wall. Enter is too hard for her left hand. Why is the browser smoother than my Mac? It stutters near the mushrooms. She can fly, but she can't land on my phone.
+"The cape looks like a wall." "Enter is too hard for her left hand." "Why is the browser smoother than my Mac?" "It stutters near the mushrooms." "She can't land on my phone."
 
 **Her hands.** Lightning was on Enter. Her right hand is on the arrow keys and her left hand is on Space to fly, so Enter was awkward. Lightning moved to keys next to Space, like Z, F and Shift.
 
-**Her choices.** At first the hammer zapped creatures automatically. That took the fun away. Now the hammer only casts lightning by itself in the opening tutorial. After that, creatures need three hits she makes herself. The spider chases her and can bite her, but she has no health bar and never dies. She flashes red, hops back, and tries again. I also wanted to see the electricity run over her hammer before it struck. Now it crackles around the hammer, and fireworks and a rainbow appear when the rabbits get home.
+**Her choices.** At first the hammer zapped creatures automatically. That took the fun away. Now the hammer only casts lightning by itself in the opening tutorial. After that, creatures need three hits she makes herself. The spider chases her and can bite her, but she has no health bar and never dies. She flashes red, hops back, and tries again. I also asked why the electricity couldn't crawl over the hammer before it struck. Now it crackles around the hammer, and fireworks and a rainbow appear when the rabbits get home.
 
 **The stutter hunt.** This was the longest part. The cartoon models were made for rendering videos, not for running live. Mira alone was about 373,000 polygons. The prototype ran at around 21 to 30 frames per second and froze on takeoff, lightning and hits. Cutting the characters down by about 87 percent helped.
 
 Then a strange one. The browser version felt smoother than the Mac app. The Mac app was using Apple's old OpenGL driver, while the browser used Metal. We switched the Mac game to a newer renderer.
 
-The other stutters hid in surprising places. Flight and lightning froze the first time because their effects were only prepared when first used, so now those effects get ready behind the start screen. The first spider bite froze the game because of the red glow on Mira, which turned on at the moment of the bite. A stutter that looked like a spider problem came from Mira's costume. Near the mushrooms, a magic stone used real-time lights. We replaced those with a simple halo.
+The other stutters hid in surprising places. Flight and lightning froze the first time because their effects were only prepared when first used, so now those effects get ready behind the start screen. The first spider bite froze the game because of the red glow on Mira, which turned on at the moment of the bite. A stutter that looked like a spider problem came from Mira's costume. Near the mushrooms, a magic stone used real-time lights. We replaced those with a simple halo. In the end, the game felt dramatically smoother.
 
 **The phone.** I played the game on my phone. On a wide phone screen held sideways, the start button painted into the illustration drifted away from the real button. We separated the art from the buttons.
 
