@@ -1,6 +1,7 @@
 import type { ImageMetadata } from "astro";
 import geoGuruImg from "../assets/GeoGuru.png";
 import miraAdventuresImg from "../assets/MiraAdventures.jpg";
+import miraAdventures3dImg from "../assets/MiraAdventures3D.png";
 
 export type GameListing = {
     slug: string;
@@ -37,6 +38,16 @@ export const games: GameListing[] = [
         href: "/game/mira-adventures/",
         image: miraAdventuresImg,
         imageAlt: "Mira and Chief Labrador join the rabbit family for a carrot picnic",
+        published: true,
+    },
+    {
+        slug: "mira-adventures-3d",
+        title: "Mira’s Magical Adventures 3D",
+        description:
+            "Fly over Rainbow Valley, zap mischievous critters with Mira’s thunder hammer, and rescue three lost baby rabbits in 3D!",
+        href: "/game/mira-adventures-3d/",
+        image: miraAdventures3dImg,
+        imageAlt: "Superhero Mira with her thunder hammer and three baby rabbits in Rainbow Valley",
         published: true,
     },
 ];

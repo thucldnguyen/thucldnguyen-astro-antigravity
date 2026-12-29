@@ -127,6 +127,12 @@
   to = "/game/mira-adventures/parent/"
   status = 301
 
+# Mira Magical Adventures 3D (Godot WebGL build under /game/mira-adventures-3d/).
+[[redirects]]
+  from = "/game/mira-adventures-3d"
+  to = "/game/mira-adventures-3d/"
+  status = 301
+
 
 # Old tag URLs that contained spaces (e.g. /tags/Public%20Safety/ and the
 # /tags/public%20safety/ path Netlify lowercases it to) -> hyphenated slugs.
