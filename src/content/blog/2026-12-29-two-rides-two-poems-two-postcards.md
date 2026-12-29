@@ -63,13 +63,16 @@ tags: ["Life", "Family", "Fatherhood", "AI", "Reflection"]
   }
   .postcard { margin: 2rem auto 0.6rem; }
   .postcard img { width: 100%; height: auto; display: block; margin: 0 !important; border-radius: 16px; box-shadow: 0 8px 24px rgb(15 23 42 / 0.12); }
+  .photo-collage { margin: 2.5rem auto 2.5rem; padding: 0; }
+  .photo-collage img { width: 100%; height: auto; display: block; margin: 0 !important; border-radius: 0; box-shadow: none; }
+  .photo-collage figcaption { margin-top: 0.65rem; text-align: center; font-size: 0.95rem; font-style: italic; line-height: 1.5; }
   /* Phones: let the poem card use the article's side padding so no verse line wraps. */
   @media (max-width: 719px) {
     .poem { margin-left: -1.5rem; margin-right: -1.5rem; padding-left: 0.5rem; padding-right: 0.5rem; }
-    .postcard { margin-left: -1rem; margin-right: -1rem; }
+    .postcard, .photo-collage { margin-left: -1rem; margin-right: -1rem; }
   }
   @media (min-width: 720px) {
-    .postcard { max-width: 560px; }
+    .postcard, .photo-collage { max-width: 560px; }
     .poem { padding: 2.5rem 2.5rem 2.25rem; }
     .poem .poem-stanza { font-size: 1.25rem; }
   }
@@ -136,13 +139,25 @@ For readers who don't speak Vietnamese: I went looking for two old family neighb
 
 My mom read the poem and absolutely loved it.
 
-I made one small family edit. The first draft asked the kids where "quê mình" was, our hometown. I changed it to "quê bố", Dad's hometown. My mom grew up in Tân Định, but my kids' mom, Xuyến, is from Lâm Hà. The draft also said the two sides of my family were separated by bridges. In real life, it was a single street, Điện Biên Phủ. Only someone who lived those memories would catch that.
+I made one small family edit. In the first draft, Mira and Mino asked about "quê mình" (our hometown). I changed their question to "quê bố" (Dad's hometown), because my mom grew up in Tân Định, while their mom, Xuyến, is from Lâm Hà. The draft also said the two sides of my family were separated by bridges. In real life, it was a single street, Điện Biên Phủ. Only someone who lived those memories would catch that.
+
+<figure class="not-prose photo-collage">
+  <img src="/blog-media/two-rides-two-poems-two-postcards/saigon-2026-12-28-collage.webp" alt="Six photos from my day in Saigon: my morning run, Chợ Bình Tây with my red Rebel, Lê Hồng Phong High School, Cư xá Đô Thành, Chợ Tân Định and the pink Tân Định church." width="1600" height="2641" loading="lazy" decoding="async" />
+  <figcaption>My own photos from a day spent out in the city, instead of sitting at home chatting with AI.</figcaption>
+</figure>
 
 ## December 29: Một ngày Tây Ninh
 
 This morning I [built a 3D game for Mira](/blog/mira-3d-game-with-gemini-neon/). Then I took my Honda Rebel 500 on a 180 km round trip to Tây Ninh.
 
-The grilled beef at Bò Tơ Nón Lá was excellent, and the dipping sauces and fresh herbs made me want to go back. The roads were surprisingly beautiful, and so were the colorful Cao Đài temples. I drank fresh coconut water and ran 4 km around Xuân Hồng Park. Then I headed straight home to pick Mira up from school.
+The grilled beef at Bò Tơ Nón Lá was excellent, and the dipping sauces and fresh herbs made me want to go back. The roads were surprisingly beautiful, and so were the colorful Cao Đài temples.
+
+<figure class="not-prose photo-collage">
+  <img src="/blog-media/two-rides-two-poems-two-postcards/tay-ninh-2026-12-29-collage.webp" alt="Six photos from my day in Tây Ninh: me with my red Honda Rebel 500, grilled beef at Bò Tơ Nón Lá, the thatched restaurant, a Cao Đài temple and my run at Xuân Hồng Park." width="1600" height="2861" loading="lazy" decoding="async" />
+  <figcaption>More real moments from Tây Ninh, before I rode home to pick up Mira.</figcaption>
+</figure>
+
+I drank fresh coconut water and ran 4 km around Xuân Hồng Park. Then I headed straight home to pick Mira up from school.
 
 <div class="not-prose postcard">
   <img src="/blog-media/two-rides-two-poems-two-postcards/tayninh-postcard.webp" alt="Illustrated postcard titled \"Một ngày Tây Ninh\", dated 29.12.2026, with \"Mô tô 180 km\" and \"Chạy bộ 4 km\". A purple route runs from An Sương to Tân Ninh across green countryside, surrounded by a Cao Đài temple, the thatched hut and tabletop grill at Bò Tơ Nón Lá, a coconut, my red Rebel with my face in the mirror, me running, and Mira in a yellow dress running into my arms at the school gate." width="1122" height="1402" loading="lazy" decoding="async" />
