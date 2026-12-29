@@ -81,6 +81,8 @@ tags: ["Life", "Family", "Fatherhood", "AI", "Reflection"]
 
 I'm on staycation, and the last two days, December 28 and 29, gave me two rides I want to keep. Gemini helped me plan both. I went out and lived them. Then I came home with my stories, my photos and the route on my phone, and ChatGPT and I turned each day into a Vietnamese poem and an illustrated postcard. That helped me end both days on a high note.
 
+ChatGPT and Gemini are my workhorses for writing code, while Grok Bot is my writer and referee, helping me strike the right balance between too much detail and too little.
+
 ## December 28: Về quê giữa Sài Gòn
 
 I used to sit in my high school waiting for the bell so I could get out. On December 28, I was the guy standing outside, wishing I could go back in.
