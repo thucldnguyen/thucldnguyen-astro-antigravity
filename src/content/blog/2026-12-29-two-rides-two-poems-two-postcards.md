@@ -79,13 +79,17 @@ tags: ["Life", "Family", "Fatherhood", "AI", "Reflection"]
   .dark .poem .poem-date { color: #a8a29e; }
 </style>
 
-I'm on staycation, and the last two days, December 28 and 29, gave me two rides I want to keep. Gemini helped me plan both. I went out and lived them. Then I came home with my stories, my photos and the route on my phone, and ChatGPT and I turned each day into a Vietnamese poem and an illustrated postcard. That helped me end both days on a high note.
+On my staycation, I went exploring Ho Chi Minh City to find myself as a kid. I wanted to connect with the little boy I used to be.
+
+What brought tears to my eyes was that I still live in Ho Chi Minh City, just in a different part of the city. I'm busy with work and childcare, so I rarely go to the places that were once the world to me: where I was born, where my dad was born, and where my mom was born. They're all in the same city, a few kilometers away.
+
+For other people, their hometown is far, far away, so it makes sense that they don't visit it much. My hometown is right there, but I still rarely go. It breaks my heart.
+
+On December 28 and 29, I took two rides I want to keep. Gemini helped me plan both. I went out and lived them. Then I came home with my stories, my photos and the route on my phone, and ChatGPT and I turned each day into a Vietnamese poem and an illustrated postcard. That helped me end both days on a high note.
 
 ChatGPT and Gemini are my workhorses for writing code, while Grok Bot is my writer and referee, helping me strike the right balance between too much detail and too little.
 
 ## December 28: Về quê giữa Sài Gòn
-
-I used to sit in my high school waiting for the bell so I could get out. On December 28, I was the guy standing outside, wishing I could go back in.
 
 That morning I ran 8 km. In the afternoon I took my red Rebel on a 40 km ride through my childhood. I stopped for dumplings in Chợ Lớn, near Bình Tây Market, then rode to my old high school, Lê Hồng Phong. From there I went to Cư xá Đô Thành, where my father's family lived, and to Tân Định, my mother's old neighborhood, with its pink church.
 

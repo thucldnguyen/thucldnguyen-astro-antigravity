@@ -41,7 +41,9 @@ export async function buildShareImage(image, prod = false) {
 	do {
 		buffer = await sharp(fsPath, { failOn: "none" })
 			.rotate()
-			.resize(WIDTH, HEIGHT, { fit: "cover", position: "centre" })
+			.resize(WIDTH, HEIGHT, fsPath.replace(/\\/g, "/").endsWith("/assets/two-rides-two-poems-two-postcards/hero.webp")
+				? { fit: "contain", background: "#f4eddd" }
+				: { fit: "cover", position: "centre" })
 			.flatten({ background: "#ffffff" })
 			.jpeg({ quality, mozjpeg: true })
 			.toBuffer();
