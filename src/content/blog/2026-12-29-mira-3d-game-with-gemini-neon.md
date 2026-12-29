@@ -7,7 +7,7 @@ pubDate: 2026-12-29
 draft: false
 heroImage: ../../assets/mira-3d-game-with-gemini-neon/hero.webp
 heroImageAlt: "The start screen of Mira's Magical Adventures 3D: superhero Mira runs with her lightning hammer under a rainbow, beside a cottage, a windmill and three rabbits, with the button BẮT ĐẦU CHƠI!"
-description: "I built a 3D game for my daughter Mira with Gemini Neon and Astra, partly while traveling. Both agents wrote down what happened separately. Here's what their reports taught me about building with AI and testing my own work."
+description: "I built a 3D game for my daughter Mira with Gemini Neon and Astra, partly while traveling. Both agents wrote down what happened separately. Here's what I learned about building with AI and testing my own work."
 tags: ["AI", "Game Development", "Fatherhood", "Product Management", "Side Projects"]
 ---
 
@@ -23,7 +23,7 @@ Mira is three. Earlier this month I wrote about [building an AI cartoon studio f
 
 [**Play Mira's Magical Adventures 3D →**](/game/mira-adventures-3d/)
 
-I had never made a 3D game before. So when I wanted to write about this, I didn't want only my memory of it. I asked both agents to report on the build. Each wrote its own report, and Astra hadn't read Gemini's.
+I had never made a 3D game before. When I decided to write about this, I asked both agents to write down what happened. Each wrote its own report, and Astra hadn't read Gemini's.
 
 The two reports mostly agree. Where they don't, it got interesting.
 
@@ -45,7 +45,7 @@ Then the cape. It looked frozen, like a wall on her back. Instead of heavy cloth
 
 ## Why are you lost?
 
-Astra remembers one moment best. We already had a playable world. The rabbits could follow Mira, cross a bridge and get home.
+One question from me changed the whole valley. We already had a playable world. The rabbits could follow Mira, cross a bridge and get home.
 
 I asked Astra to imagine standing where a lost rabbit stood.
 
@@ -65,7 +65,7 @@ Astra also made a butterfly to guide Mira along the way.
 
 ## The snags we hit together
 
-Most of what I reported was plain observation. I didn't know the cause. I just knew what felt wrong.
+Most of my notes were plain observations. I didn't know the cause. I just knew what felt wrong.
 
 The cape looks like a wall. Enter is too hard for her left hand. Why is the browser smoother than my Mac? It stutters near the mushrooms. She can fly, but she can't land on my phone.
 
@@ -99,11 +99,11 @@ The on-screen arrows and the BAY and SẤM SÉT buttons aren't only for touch. O
 
 ## Two reports from two builders
 
-Gemini's report says the finished Mac build runs at a locked 60 frames per second, with no stutter on flight, lightning or a spider bite.
+Gemini measured the finished Mac build at a locked 60 frames per second, with no stutter on flight, lightning or a spider bite. That measurement came from an automated run of about four seconds on my MacBook.
 
-Astra read the same project and was more careful. The later Mac logs it looked at ran between 58.3 and 60.0 frames per second, over short runs of a few seconds. A saved screenshot tour reported 48.0, and that includes the cost of taking the screenshots. An earlier 60-second run averaged 41.1. Astra's point is that these runs used different scenes and lengths, so they don't prove an exact speedup. And none of them measures the phone.
+Astra checked the other Mac logs. Later short runs, also a few seconds long, landed between 58.3 and 60.0 frames per second. A screenshot tour averaged 48.0, and that includes the cost of taking the screenshots. An earlier 60-second run averaged 41.1. These runs used different scenes and lengths, so they don't prove an exact speedup. And none of them measured the phone.
 
-Astra also hadn't tested my phone and hadn't checked the public link. Playing it on my phone is my part of the story.
+Astra hadn't tested the game on my phone or checked the public link. I played it on my phone myself.
 
 At my request, Astra had set up a shared backlog and a handoff script in the project. They recorded the current task, who owned it and what to check next. When my Codex credits ran out, Gemini used those notes to keep going without me explaining the whole game again.
 
@@ -121,7 +121,7 @@ The second player could only see where the butterfly was relative to Mira. It st
 
 **Design for the one player.** Every good change came back to a three-year-old. Keys near her left hand. Landmarks instead of words. A spider that bites but can't kill her. A rabbit that actually needs her.
 
-**Get more than one account, then check the game.** I asked Gemini and Astra to write down what happened separately. Both had worked on the game. Astra could tell me exactly how it had managed to fool its own butterfly test. Gemini could tell me what happened when the spider made the game hitch. When their accounts differed, I had the code, the logs and a game I could open on my phone. A passing test only tells you what the test checked, no matter which builder wrote it.
+**Get more than one account, then check the game.** I asked Gemini and Astra to write down what happened separately. Both had worked on the game. Astra had written the butterfly test that fooled itself. Gemini had fixed the hitch that came with the first spider bite. When their accounts differed, I had the code, the logs and a game I could open on my phone. A passing test only tells you what the test checked, no matter which builder wrote it.
 
 **The notes drift.** A handoff file is only useful while it matches the product. Someone still has to read the real thing.
 
