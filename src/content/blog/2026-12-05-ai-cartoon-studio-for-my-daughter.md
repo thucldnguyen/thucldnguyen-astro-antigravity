@@ -170,3 +170,13 @@ The new version is far more engaging than the original slideshow. And it's a pro
 </div>
 
 [Watch on TikTok if the embedded video doesn't load](https://vt.tiktok.com/ZSG3acyH3/).
+
+### Watch episode five (version 3)
+
+Version 3 has smoother scene transitions. Thỏ (the rabbit), Gấu (the bear) and Labrador no longer jump to different positions between scenes. I used three.js to define the physical location of each cartoon character in the scene.
+
+<div class="not-prose mx-auto my-8" style="width:100%;max-width:400px;aspect-ratio:9 / 16;">
+  <iframe src="https://www.tiktok.com/player/v1/7723921869220482325?autoplay=0" title="Mira and the Kidnapper, episode 5 version 3, animated cartoon" width="360" height="640" style="width:100%;height:100%;display:block;border:0;border-radius:12px;" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+[Watch on TikTok if the embedded video doesn't load](https://vt.tiktok.com/ZSth1MCuH/).
