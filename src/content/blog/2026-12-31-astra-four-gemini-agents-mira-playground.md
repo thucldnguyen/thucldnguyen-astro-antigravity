@@ -1,6 +1,6 @@
 ---
 template: blog-post
-title: "How Astra Put Four Gemini Agents to Work on My Daughter’s 3D Game"
+title: "I really hate to be a human API between models."
 slug: astra-four-gemini-agents-mira-playground
 date: 2026-12-31
 featured: true
@@ -8,19 +8,29 @@ pubDate: 2026-12-31
 draft: false
 heroImage: ../../assets/astra-four-gemini-agents-mira-playground/hero.webp
 heroImageAlt: "An illustration of superhero Mira watering a sprout on my MacBook keyboard as a rabbit, a train and a treehouse spill out of the screen"
-description: "GPT Astra 6.3 used my MacBook to put four Gemini Neon agents to work in parallel. My daughter Mira got a garden, a toy hunt, a train and a treehouse."
+description: "I was tired of copying prompts between Codex and Antigravity. Then Astra used my MacBook to brief four Gemini agents building games for my daughter, Mira."
 tags: ["AI", "Game Development", "Godot", "Fatherhood", "Product Management", "Side Projects"]
 ---
 
-I asked Astra to give me four prompts. I had four more games I wanted to build for my three-year-old daughter, Mira, and plenty of Gemini credits left. I was going to open Antigravity and paste each prompt into a different conversation.
+> I don't want to be your human API, like basically copying prompt from you and passing it over to Gemini.
 
-Astra switched over to Antigravity and did it for me.
+That’s what I told Astra while we were building a 3D game for my three-year-old daughter, Mira. I had Codex open on my MacBook. Gemini was running in Antigravity on the very same MacBook. Somehow I was the one carrying messages between them.
+
+My proposed fix was a folder.
+
+> Like put it in a subfolder and with all the markdowns so that Gemini can read it. Like you guys are living in the same folder on my MacBook. Like passing the baton between you two should be easy. And you guys should not make me do all the like messenger work
+
+A little later, I decided to add four more games. I had plenty of Gemini credits left, so I asked Astra for four briefs and a prompt for each agent.
+
+There I was, volunteering to copy and paste again.
+
+**Astra switched over to Antigravity and did it for me.**
 
 It found the Gemini conversation that had just finished working on the picnic game, changed the effort setting from High to Medium and gave it the garden. Then it opened three more conversations, gave each one a different game and went back to check that all four had started working.
 
-All of this happened on the same MacBook where I was running Codex. I had told Astra earlier, “I don't want to be your human API.” I had been thinking of a shared Markdown file.
+Here’s what I said when I saw what it had done.
 
-This was so much better.
+> Then you were smart enough to use computer use to trigger all four new Gemini agents without me copying anything. Yeah, I really hate to be a human API between models. So this is spot on.
 
 [**Play all six games in Mira's Magical Adventures 3D →**](/game/mira-adventures-3d/)
 
@@ -40,7 +50,7 @@ So we fixed the camera in place. Now when she presses the up arrow, she walks up
 
 There was also a surprisingly long discussion about whose fault it was that the food was scattered around. The agents kept volunteering the monkey. I like monkeys. Why does it have to be anybody's fault?
 
-## Four games on one MacBook
+## How the agents handed work to each other
 
 By then we had Rabbit Rescue and Animal Picnic. I wanted four more activities and I was getting impatient doing them one at a time. I'd also run out of Codex usage once already, while I still had plenty of capacity in Antigravity.
 
@@ -107,6 +117,8 @@ Keeping those pictures in memory brought Home down to 15 or 16 milliseconds in t
 
 I made a mistake in the 2D game by treating each activity as a stage. This time I asked for a buffet. Mira can leave a half-built treehouse, go find a toy, water a carrot and come back to the house. She doesn't owe me a completed level.
 
-I had four AI agents working in parallel because I didn't want to wait for one game to finish before starting the next one.
+The funny thing is that I still had a lot to say to all five agents. Why does the monkey get blamed? How is Mira supposed to know the plant needs watering again? Why can I change the rules of a game by walking across a train platform?
 
-I suppose Mira and I have that in common.
+Those are the conversations I wanted to have. Getting the train instructions from one window on my MacBook to another was the part I wanted to quit.
+
+I got my wish. I didn't copy a single one of those four prompts.
