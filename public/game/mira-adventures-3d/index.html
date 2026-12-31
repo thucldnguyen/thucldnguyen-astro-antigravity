@@ -58,7 +58,7 @@ body {
 }
 
 #status {
-	background-color: #242424;
+	background-color: #231d47;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -190,6 +190,42 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
+	<link rel="author" href="credits.txt">
+<style>
+#status,body{background:#231d47}
+#status-splash,#status-progress{visibility:hidden}
+#mira-load{position:fixed;inset:0;background:#231d47;display:grid;place-items:center;z-index:99}
+#mira-load div{width:46vw;height:max(16px,4vh);border-radius:999px;background:#40316b;border:2px solid #ffcf42;overflow:hidden;box-sizing:border-box}
+#mira-load span{display:block;height:100%;background:#ffca30;border-radius:999px}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const status=document.getElementById('status'), download=document.getElementById('status-progress');
+ if(!status || !download)return;
+ const cover=document.createElement('div');
+ cover.id='mira-load';
+ cover.innerHTML='<div><span></span></div>';
+ document.body.append(cover);
+ let high=1;
+ window.miraProgress=value=>{
+   high=Math.max(high,value);
+   cover.querySelector('span').style.width=high+'%';
+ };
+ const observer=new MutationObserver(update);
+ function update(){
+   if(document.getElementById('status-notice')?.style.display==='block'){
+     observer.disconnect();
+     cover.remove();
+     return;
+   }
+   if(!status.isConnected)observer.disconnect();
+   window.miraProgress(status.isConnected?Math.max(0,download.position)*50:50);
+ }
+ observer.observe(document.body,{childList:true,attributes:true,subtree:true,attributeFilter:['value','max']});
+ observer.observe(document.getElementById('status-notice'),{attributes:true});
+ update();
+});
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -201,14 +237,14 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":37091112,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":37332732,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
