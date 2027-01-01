@@ -141,27 +141,12 @@ body {
 	box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45);
 	cursor: pointer;
 }
-#mira-rotate-skip {
-	background: transparent;
-	border: 1.5px solid rgba(255, 255, 255, 0.45);
-	color: rgba(255, 255, 255, 0.85);
-	border-radius: 999px;
-	padding: 8px 18px;
-	font: 600 13px/1.2 system-ui, -apple-system, sans-serif;
-	cursor: pointer;
-}
-@media (pointer: coarse) {
-	#mira-fs-btn {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-	}
-}
-@media (pointer: coarse) and (orientation: portrait) {
-	#mira-rotate-overlay:not([data-dismissed="true"]) {
-		display: flex;
-	}
-}
+#mira-rotate-overlay[data-active] { display:flex; z-index: 70; }
+#mira-rotate-overlay svg { width:min(55vw, 220px); color:#ffcf42; }
+#mira-rotate-go svg { width:42px; vertical-align:middle; color:white; }
+#mira-rotate-go[hidden], #mira-fs-btn[hidden] { display:none; }
+body.mira-touch #mira-fs-btn:not([hidden]) { display:inline-flex; }
+body.mira-touch:has(#mira-load) #mira-fs-btn { visibility:hidden; }
 
 #status-progress, #status-notice {
 	display: none;
@@ -244,7 +229,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":31902744,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":31960472,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -350,64 +335,58 @@ const engine = new Engine(GODOT_CONFIG);
 		</script>
 		<button id="mira-fs-btn" type="button" aria-label="Toàn màn hình và xoay ngang">Toàn màn hình</button>
 		<div id="mira-rotate-overlay" role="dialog" aria-label="Xoay ngang điện thoại">
-			<h2>Xoay ngang điện thoại!</h2>
-			<p>Chơi Mira Siêu Anh Hùng bằng hai ngón cái sẽ dễ và rộng hơn ở màn hình ngang.</p>
-			<button id="mira-rotate-go" type="button">Toàn màn hình &amp; Xoay ngang</button>
-			<button id="mira-rotate-skip" type="button">Chơi ngay</button>
+			<svg viewBox="0 0 220 160" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<rect x="6" y="9" width="64" height="118" rx="12" opacity=".55"/>
+				<path d="M90 20 Q161 7 164 58 M144 42 L164 61 L180 38"/>
+				<rect x="84" y="82" width="128" height="70" rx="12" fill="#473879"/>
+				<path d="M130 111h1 M164 111h1 M134 125q13 13 26 0" stroke="white"/>
+			</svg>
+			<h2>Mira ơi, xoay ngang điện thoại nhé!</h2>
+			<button id="mira-rotate-go" type="button">
+				<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+					<path d="M4 15V4H15 M25 4H36V15 M36 25V36H25 M15 36H4V25"/>
+				</svg> Toàn màn hình
+			</button>
 		</div>
 		<script>
-			(function () {
-				var fsBtn = document.getElementById("mira-fs-btn");
-				var overlay = document.getElementById("mira-rotate-overlay");
-				var goBtn = document.getElementById("mira-rotate-go");
-				var skipBtn = document.getElementById("mira-rotate-skip");
-
-				function enterFullscreenLandscape() {
-					var el = document.documentElement;
-					var req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
-					var p = req ? req.call(el) : null;
-					var lockLandscape = function () {
-						if (screen.orientation && screen.orientation.lock) {
-							screen.orientation.lock("landscape").catch(function () {});
-						}
-					};
-					if (p && typeof p.then === "function") {
-						p.then(lockLandscape).catch(lockLandscape);
-					} else {
-						lockLandscape();
-					}
-					if (overlay) {
-						overlay.setAttribute("data-dismissed", "true");
-					}
-				}
-
-				function toggleFullscreen() {
-					var isFs = document.fullscreenElement || document.webkitFullscreenElement;
-					if (isFs) {
-						var ex = document.exitFullscreen || document.webkitExitFullscreen;
-						if (ex) ex.call(document);
-					} else {
-						enterFullscreenLandscape();
-					}
-				}
-
-				if (fsBtn) {
-					fsBtn.addEventListener("click", toggleFullscreen);
-				}
-				if (goBtn) {
-					goBtn.addEventListener("click", enterFullscreenLandscape);
-				}
-				if (skipBtn && overlay) {
-					skipBtn.addEventListener("click", function () {
-						overlay.setAttribute("data-dismissed", "true");
-					});
-				}
-				document.addEventListener("fullscreenchange", function () {
-					if (!fsBtn) return;
-					var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-					fsBtn.textContent = isFs ? "Thoát toàn màn hình" : "Toàn màn hình";
-				});
-			})();
+		(() => {
+			const fs = document.getElementById('mira-fs-btn');
+			const go = document.getElementById('mira-rotate-go');
+			const overlay = document.getElementById('mira-rotate-overlay');
+			const canvas = document.getElementById('canvas');
+			const root = document.documentElement;
+			const request = root.requestFullscreen || root.webkitRequestFullscreen;
+			const touch = matchMedia('(pointer: coarse)').matches ||
+				(navigator.maxTouchPoints > 0 && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent));
+			if (!touch) return;
+			document.body.classList.add('mira-touch');
+			const full = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+			const sync = window.miraSyncOrientation = () => {
+				const portrait = innerHeight >= innerWidth;
+				overlay.toggleAttribute('data-active', portrait);
+				canvas.inert = portrait;
+				fs.hidden = portrait || !request;
+				go.hidden = full() || !request;
+				fs.textContent = full() ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+				fs.setAttribute('aria-label', fs.textContent);
+				window.miraSetPortrait?.(portrait);
+			};
+			async function enter() {
+				try {
+					await request.call(root);
+					await screen.orientation?.lock?.('landscape');
+				} catch { /* Manual rotation still works on browsers without locking. */ }
+				sync();
+			}
+			go.addEventListener('click', enter);
+			fs.addEventListener('click', () => {
+				if (!full()) return enter();
+				(document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+			});
+			for (const type of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(type, sync);
+			for (const type of ['resize','orientationchange','pageshow']) window.addEventListener(type, sync);
+			sync();
+		})();
 		</script>
 		<script>
 			if (!window.__tnGaLoaded) {
