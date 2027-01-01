@@ -28,10 +28,7 @@ function escapeRegExp(value: string): string {
 	return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/**
- * Fixture data lives only in this test. Production `blogroll` stays empty
- * until Thuc adds blogs he actually reads.
- */
+/** Fixture data lives only in this test. */
 const fixtures: BlogrollEntry[] = [
 	{
 		name: "Tom & Jerry",
@@ -184,7 +181,7 @@ test("production blogroll is real data, not fixture hosts", () => {
 test("built /blogroll/ page renders the list or an intentional empty state", () => {
 	const file = path.join(root, "dist/blogroll/index.html");
 	assert.ok(existsSync(file), "dist/blogroll/index.html is produced by npm run build");
-	const html = readFileSync(file, "utf8");
+	const html = readFileSync(file, "utf8").replaceAll("&#39;", "'");
 
 	assert.match(html, /<title>Blogroll \| Thuc Nguyen<\/title>/);
 	assert.match(html, /rel="canonical" href="https:\/\/thucldnguyen\.com\/blogroll\/"/);
@@ -214,6 +211,14 @@ test("built /blogroll/ page renders the list or an intentional empty state", () 
 			assert.ok(html.includes(escapeHtml(entry.name)), entry.name);
 			assert.ok(html.includes(escapeHtml(entry.url)), entry.url);
 			if (entry.note) assert.ok(html.includes(escapeHtml(entry.note)), entry.note);
+			if (entry.relatedPost) {
+				assert.ok(html.includes(`href="${escapeHtml(entry.relatedPost.url)}"`), entry.relatedPost.url);
+				assert.ok(html.includes(escapeHtml(entry.relatedPost.title)), entry.relatedPost.title);
+				assert.ok(
+					existsSync(path.join(root, "dist", entry.relatedPost.url, "index.html")),
+					`related post ${entry.relatedPost.url} is published`,
+				);
+			}
 			if (entry.feedUrl) assert.ok(html.includes(escapeHtml(entry.feedUrl)), entry.feedUrl);
 		}
 		assert.match(html, /class="[^"]*blogroll-entry/);
