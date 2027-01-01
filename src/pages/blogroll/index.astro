@@ -88,6 +88,15 @@ const groups = groupBlogroll(blogroll);
 											{entry.note?.trim() && (
 												<p class="mt-2 text-slate-600 dark:text-slate-400">{entry.note.trim()}</p>
 											)}
+											{entry.relatedPost && (
+												<p class="mt-2 text-slate-600 dark:text-slate-400">
+													Related post:{" "}
+													<a
+														href={entry.relatedPost.url}
+														class="text-violet-700 underline underline-offset-4 dark:text-violet-300"
+													>{entry.relatedPost.title}</a>
+												</p>
+											)}
 										</li>
 									))}
 								</ul>
