@@ -3,11 +3,10 @@ template: blog-post
 title: "Your AI Coding Agent Is Only as Good as Yesterday's Spec"
 slug: ai-coding-agent-yesterdays-spec
 date: 2027-01-01
-featured: true
 pubDate: 2027-01-01
 draft: false
 heroImage: ../../assets/ai-coding-agent-yesterdays-spec/hero.webp
-heroImageAlt: "Abstract editorial illustration of crisp white architectural blueprint lines drifting apart from a warm amber and teal geometric core on a dark slate background"
+heroImageAlt: "In a software factory, robotic arms assemble glowing code modules on a conveyor beneath a blueprint whose yellowed, torn section shows an outdated design. Scanner gates test the modules with a green check and a red warning flag, while a human inspector compares the old blueprint with a finished module."
 description: "A new study of 257 OpenSpec repositories shows how fast specs drift from code and stay stale. Here is why I treat specifications as a selective risk-management investment, not a universal methodology."
 tags: ["AI", "Product Management", "Software Engineering", "Spec-Driven Development"]
 ---
