@@ -62,6 +62,26 @@
     Cache-Control = "public, max-age=86400"
     Content-Type = "text/plain; charset=utf-8"
 
+# Raw Markdown for readers and AI tools. Netlify * matches one path segment,
+# so /blog/post.md and /blog/section/post.md are separate rules.
+[[headers]]
+  for = "/blog/*.md"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Type = "text/markdown; charset=utf-8"
+
+[[headers]]
+  for = "/blog/*/*.md"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Type = "text/markdown; charset=utf-8"
+
+[[headers]]
+  for = "/thoughts/*.md"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Type = "text/markdown; charset=utf-8"
+
 # Feed readers import this file. .opml is not a default Netlify media type,
 # and X-Content-Type-Options: nosniff means the browser will not guess.
 [[headers]]

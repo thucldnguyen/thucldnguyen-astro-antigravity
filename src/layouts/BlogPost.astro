@@ -10,6 +10,7 @@ import Lightbox from "../components/Lightbox.astro";
 import { getReadingTime } from "../utils/readingTime";
 import TagList from "../components/TagList.astro";
 import ShareButtons from "../components/ShareButtons.astro";
+import CopyMarkdown from "../components/CopyMarkdown.astro";
 import RelatedPosts from "../components/RelatedPosts.astro";
 import Comments from "../components/Comments.astro";
 import AnimateOnScroll from "../components/AnimateOnScroll.astro";
@@ -35,6 +36,10 @@ const {
 const resolvedImage = heroImage || featuredImage || image || bannerImage;
 const heroAlt = heroImageAlt || title;
 const canonicalURL = canonicalPageUrl(Astro.url.pathname, Astro.site ?? Astro.url);
+const slugParam = Astro.params.slug;
+const postSlug = Array.isArray(slugParam) ? slugParam.join("/") : slugParam;
+const markdownPath = postSlug ? `/blog/${postSlug}.md` : undefined;
+const markdownURL = markdownPath ? new URL(markdownPath, Astro.site ?? Astro.url) : undefined;
 const authorURL = new URL("/about/", canonicalURL).href;
 
 let heroSrc: string;
@@ -68,6 +73,7 @@ const heroURL = new URL(heroSrc, Astro.site ?? Astro.url).href;
 			preloadImage={false}
 		/>
 		<link rel="preload" as="image" href={heroSrc} fetchpriority="high" />
+		{markdownURL && <link rel="alternate" type="text/markdown" href={markdownURL.href} title="Markdown version" />}
 		<meta property="article:published_time" content={date.toISOString()} />
 		{updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
 		<meta property="article:author" content={authorURL} />
@@ -158,11 +164,14 @@ const heroURL = new URL(heroSrc, Astro.site ?? Astro.url).href;
 							class="my-8 h-px border-0 bg-slate-200 dark:bg-slate-800"
 						/>
 
-						<ShareButtons
-							title={title}
-							description={description}
-							url={canonicalURL.href}
-						/>
+						<div class="not-prose flex flex-wrap items-center gap-x-4 gap-y-3">
+							<ShareButtons
+								title={title}
+								description={description}
+								url={canonicalURL.href}
+							/>
+							{markdownPath && <CopyMarkdown path={markdownPath} />}
+						</div>
 
 						<Comments />
 

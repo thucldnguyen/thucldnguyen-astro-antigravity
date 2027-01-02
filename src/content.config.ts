@@ -14,7 +14,7 @@ const blog = defineCollection({
 			date: z.coerce.date(),
 			// Hand-picked homepage highlight. Missing means not featured.
 			featured: z.boolean().default(false),
-			// Unpublished drafts stay off the site and out of search.
+			// Unpublished. Hidden from pages, RSS, search, and raw Markdown.
 			draft: z.boolean().optional().default(false),
 			pubDate: z.coerce.date().optional(),
 			updatedDate: z.coerce.date().optional(),

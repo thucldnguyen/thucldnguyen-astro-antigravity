@@ -1,4 +1,6 @@
-import { blogPath } from "./publishedUrls.ts";
+import { blogPath, isPublishedBlogPost } from "./publishedUrls.ts";
+
+export { isPublishedBlogPost };
 
 export type SearchEntryType = "Blog" | "Thought";
 
@@ -47,11 +49,6 @@ interface IndexableThought {
 }
 
 const SNIPPET_RADIUS = 90;
-
-/** A post is public when it is not explicitly marked as a draft. */
-export function isPublishedBlogPost(post: { data: { draft?: boolean } }): boolean {
-	return post.data.draft !== true;
-}
 
 /** Turn markdown into the text a reader would search. */
 export function toPlainText(value: string): string {
