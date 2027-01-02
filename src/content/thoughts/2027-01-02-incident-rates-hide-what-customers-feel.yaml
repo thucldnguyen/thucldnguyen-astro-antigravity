@@ -1,4 +1,0 @@
-title: "Show me the actual number of incidents"
-content: >-
-  Coming from QA, I want to see the total number of incidents, not just incidents per pull request. That rate can drop just because a team splits its work into smaller pull requests.
-publishedAt: 2027-01-02T04:10:00.000Z

@@ -47,7 +47,7 @@ const pageDescription = "Random thoughts, quick updates, and micro-posts";
                         </p>
                     </div>
                 ) : (
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-4">
                         {thoughts.map((thought) => (
                             <ThoughtCard thought={thought} />
                         ))}
