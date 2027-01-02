@@ -19,7 +19,7 @@ const contentWithLinks = content.replace(
 );
 ---
 
-<article class="thought-card glass-card">
+<article class:list={["thought-card", "glass-card", { "thought-card--text": !image }]}>
     <a href={thoughtUrl} class="thought-link">
         {
             image ? (
@@ -122,6 +122,25 @@ const contentWithLinks = content.replace(
                     inset 0 1px 1px rgba(255, 255, 255, 0.1);
             }
         }
+    }
+
+    .thought-card.thought-card--text {
+        padding: 0.75rem 1rem;
+        height: auto;
+        min-height: 0;
+        align-self: start;
+    }
+
+    .thought-card--text > .thought-link,
+    .thought-card--text > .thought-link > .thought-content {
+        flex: 0 0 auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .thought-card--text > .thought-meta {
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
     }
 
     .thought-content {
